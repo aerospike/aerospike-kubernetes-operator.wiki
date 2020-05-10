@@ -1,0 +1,36 @@
+![Aerospike Kubernetes Operator](https://raw.githubusercontent.com/wiki/citrusleaf/aerospike-kubernetes-operator/images/logo.png?token=ACEZOCXVZKCGOAPBJCLGI5S6WMPPY)
+
+# 
+
+- [[Home]]
+- [Deploy operator](Deploy-operator)
+- [Deploy Aerospike cluster](Deploy-Aerospike-cluster)
+- [Connecting to the Aerospike cluster](Connecting-to-the-Aerospike-cluster)
+- [[Configuration]]
+- [[Troubleshooting]]
+- [[Limitations]]
+
+### Management
+- [Scale up/down](Scaling)
+- [Aerospike version upgrade/downgrade](Version-change)
+- [Aerospike configuration change](Aerospike-configuration-change)
+
+### Storage
+- [Provisioning](Storage-provisioning)
+- [Data in memory](Data-in-memory)
+- [Data on SSD](Data-on-SSD)
+- [HDD storage with data in index](HDD-storage-with-data-in-index)
+- [HDD storage with data in memory](HDD-storage-with-data-in-memory)
+- [Shadow device](Shadow-device)
+
+### Security
+- [[TLS]]
+
+### XDR
+- [Enable XDR](XDR)
+
+### Resources
+- [Kubernetes](https://kubernetes.io/)
+- [Google Cloud](https://cloud.google.com/kubernetes-engine/docs/how-to/creating-a-cluster)
+- [MicroK8s](https://microk8s.io/)
+- [Minikube](https://github.com/kubernetes/minikube)

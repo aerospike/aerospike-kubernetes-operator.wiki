@@ -1,0 +1,64 @@
+## Configure persistent storage
+
+If your namespaces require persistent storage you need to set up the [storage classes](https://kubernetes.io/docs/concepts/storage/storage-classes/) to be used.
+
+These storage classes are used for dynamically provisioning the persistent storage demanded by users in aerospike CR configuration. Persistent storage on the pods will use these storage class provisioners to provision storage.
+
+See [Storage Provisioning](Storage-provisioning) for more details on configuring persistent storage.
+
+Create/tweak the sample storage_class.yaml to create the required storage classes.
+
+```sh
+$ kubectl apply -f deploy/storage_class.yaml
+```
+
+## Create secrets
+Create secrets to setup Aerospike authentication, TLS, and feature.conf. See [[TLS]] for more details.
+
+Aerospike secrets like TLS certificates, security credentials, and features.conf can be packaged in a single directory and converted to Kubernetes secrets like so
+
+```sh
+$ kubectl create secret generic aerospike-secret --from-file=deploy/secrets -n aerospike
+```
+
+Create a secret containing the password for Aerospike cluster admin user by passing the password from the command line.
+```sh
+$ kubectl create secret generic auth-secret --from-literal=password='admin123' -n aerospike
+```
+
+## Create Aerospike cluster Custom Resource (CR)
+Refer to the [[Configuration]] section for details of the Aerospike cluster CR. Sample Aerospike cluster CR files for different configurations can be found [here](https://github.com/citrusleaf/aerospike-kubernetes-operator/blob/master/deploy/samples/).
+
+This custom resource can be edited later on to make any changes/manage the Aerospike cluster.
+
+
+## Deploy Aerospike cluster
+
+Use the CR yaml file create above to deploy an Aerospike cluster.
+```sh
+$ kubectl apply -f deploy/samples/aerospike.com_v1alpha1_aerospikecluster_cr.yaml
+```
+
+> Note: Replace the file name with CR yaml file for your cluster.
+
+## Verify cluster status
+Ensure that the aerospike-kubernetes-operator creates a [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) for the CR.
+
+```sh
+$ kubectl get statefulset -n aerospike
+NAME      READY   AGE
+aerocluster   2/2     24s
+```
+
+Check the pods to confirm the status. This step may take time as the pod's provision resources, initialize, and are ready. Please wait for the pods to switch to the running state.
+
+```sh
+$ kubectl get pods -n aerospike
+NAME          READY   STATUS      RESTARTS   AGE
+aerocluster-0     1/1     Running     0          48s
+aerocluster-1     1/1     Running     0          48s
+```
+
+## Next
+ - [[Configuration]]
+ - [Connecting to the Aerospike cluster](Connecting-to-the-Aerospike-cluster)

@@ -1,0 +1,78 @@
+You will need a Kubernetes cluster and a few YAML formatted configuration files to deploy the operator.
+
+## Create a Kubernetes cluster
+
+### Google Cloud
+Create a Kubernetes cluster on Google Cloud using [this](https://cloud.google.com/kubernetes-engine/docs/how-to/creating-a-cluster) reference.
+
+### Prototyping / Testing
+
+Use any one of
+* [MicroK8s](https://microk8s.io/)
+* [Minikube](https://github.com/kubernetes/minikube)
+
+## Obtain the prerequisite files
+ The files for deploying the operator can be found [here](https://github.com/citrusleaf/aerospike-kubernetes-operator/tree/master/deploy/). It contains the CRDs and other resource files necessary to deploy the operator along with sample Aerospike cluster deployment resource files. The easiest way to obtain the operator resource files is to clone the operator repository.
+
+```sh
+$ git clone https://github.com/citrusleaf/aerospike-kubernetes-operator.git
+```
+
+The deploy folder has the prerequisite files.
+
+## Create a new namespace
+
+Create a new Kubernetes namespace for Aerospike. This will help in putting all aerospike related resource in a single logical space.
+
+```sh
+$ kubectl create namespace aerospike
+```
+
+## Register Aerospike CRDs
+Use the [aerospike.com_aerospikeclusters_crd.yaml](https://github.com/citrusleaf/aerospike-kubernetes-operator/blob/doc/deploy/crds/aerospike.com_aerospikeclusters_crd.yaml) file to register the operator's CRDs.
+
+```sh
+$ kubectl apply -f deploy/crds/aerospike.com_aerospikeclusters_crd.yaml
+```
+
+## Setup RBAC
+
+Setup [Role based access control (RBAC)](https://kubernetes.io/docs/reference/access-authn-authz/rbac/). RBAC helps in regulating access to the Kubernetes cluster and its resources based on the roles of individual users within your organization.
+
+```sh
+$ kubectl apply -f deploy/rbac.yaml
+```
+
+## Deploy operator
+Aerospike Kubernetes operator can be deployed by applying [deploy/operator.yaml](https://github.com/citrusleaf/aerospike-kubernetes-operator/blob/doc/deploy/operator.yaml) file. This file has a deployment object containing the operator specs. This object can be modified to change specs, e.g. the number of Pods, log level for the operator, and imagePullPolicy. This will create a deployment having the specified number of Pods for the operator. For the high availability of the operator `spec.replicas` can be set to more than 1 in `.yaml`. The Operator will automatically elect a leader among all replicas.
+
+```sh
+$ kubectl apply -f deploy/operator.yaml
+```
+
+## Verify operator is running
+```sh
+$ kubectl get pod -n aerospike
+NAME                                             READY   STATUS    RESTARTS   AGE
+aerospike-kubernetes-operator-5587bc7758-psn5t   1/1     Running   0          70s
+```
+This step could take some time initially as the operator image needs to be downloaded the first time.
+
+## Check operator logs
+
+Use the pod name obtained above to check the operator logs.
+```sh
+$ kubectl -n aerospike logs -f aerospike-kubernetes-operator-5587bc7758-psn5t
+
+t=2020-03-26T06:23:42+0000 lvl=info msg="Operator Version: 0.0.1" module=cmd caller=main.go:79
+t=2020-03-26T06:23:42+0000 lvl=info msg="Go Version: go1.13.4" module=cmd caller=main.go:80
+t=2020-03-26T06:23:42+0000 lvl=info msg="Go OS/Arch: linux/amd64" module=cmd caller=main.go:81
+t=2020-03-26T06:23:42+0000 lvl=info msg="Version of operator-sdk: v0.12.0+git" module=cmd caller=main.go:82
+t=2020-03-26T06:23:43+0000 lvl=info msg="Set sync period" module=cmd period=nil caller=main.go:183
+t=2020-03-26T06:23:43+0000 lvl=info msg="Registering Components" module=cmd caller=main.go:199
+....
+```
+
+## Next
+ - [Deploy Aerospike cluster](Deploy-Aerospike-cluster)
+ - [[Configuration]]
