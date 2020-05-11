@@ -1,4 +1,4 @@
-![Aerospike Kubernetes Operator](https://raw.githubusercontent.com/wiki/citrusleaf/aerospike-kubernetes-operator/images/logo.png?token=ACEZOCXVZKCGOAPBJCLGI5S6WMPPY)
+![Aerospike Kubernetes Operator](https://raw.githubusercontent.com/wiki/aerospike/aerospike-kubernetes-operator/images/logo.png?token=ACEZOCXVZKCGOAPBJCLGI5S6WMPPY)
 
 # 
 
