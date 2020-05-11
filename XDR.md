@@ -35,7 +35,7 @@ Following is the XDR specific config for aerospike cluster CR file.
           filesize: 2000000000
           data-in-memory: true
 ```
-Get full CR file [here](https://github.com/citrusleaf/aerospike-kubernetes-operator/tree/master/deploy/samples/xdr_src_cluster_cr.yaml).
+Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples/xdr_src_cluster_cr.yaml).
 
 ## Remote DC Credentials
 If destination cluster is security enabled then `aerospike-secret` created in this section should also have `security_credentials_DC1.txt` file for destination DC.

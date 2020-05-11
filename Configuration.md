@@ -1,6 +1,6 @@
 ## Custom Resource Definition and Custom Resource
 
-The operator [CRD](https://github.com/citrusleaf/aerospike-kubernetes-operator/blob/master/deploy/crds/aerospike.com_aerospikeclusters_crd.yaml) specifies the CR that the operator uses. The Aerospike cluster Custom Resource (CR) based on this CRD drives the deployment and management of Aerospike clusters. To create and deploy an Aerospike cluster, create a CR yaml file.
+The operator [CRD](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/crds/aerospike.com_aerospikeclusters_crd.yaml) specifies the CR that the operator uses. The Aerospike cluster Custom Resource (CR) based on this CRD drives the deployment and management of Aerospike clusters. To create and deploy an Aerospike cluster, create a CR yaml file.
 
 This custom resource can be edited later on to make any changes in the Aerospike cluster.
 
@@ -65,7 +65,7 @@ spec:
       cpu: 200m
 ```
 
-Other sample Aerospike Cluster CR objects can be found [here](https://github.com/citrusleaf/aerospike-kubernetes-operator/tree/master/deploy/samples)
+Other sample Aerospike Cluster CR objects can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples)
 
 ## Configuration
 The initial part of the CR selects the CRD and the namespace to use for the Aerospike cluster.
@@ -144,7 +144,7 @@ Configures the name of the secret to use and mount path to mount the secret file
 
 Provides the Aerospike Server configuration to use for the server process. It is a yaml form for specifying the configuration in **aerospike.conf** file.
 
-The schema depends on the Aerospike version deployed. Please check [config-schemas](https://github.com/citrusleaf/aerospike-kubernetes-operator/tree/master/docs/config-schemas) for JSON schemas for all supported versions.
+The schema depends on the Aerospike version deployed. Please check [config-schemas](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/docs/config-schemas) for JSON schemas for all supported versions.
 
 ## Next
 
