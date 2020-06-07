@@ -42,6 +42,18 @@ spec:
     secretName: aerospike-secret
     mountPath:  /etc/aerospike/secret
 
+  aerospikeAccessControl:
+    users:
+      admin:
+        secretName: auth-secret
+        roles:
+          - sys-admin
+          - user-admin
+    roles:
+      read-only:
+        privileges:
+          - read
+
   aerospikeConfig:
     service:
       feature-key-file: /etc/aerospike/secret/features.conf
@@ -93,8 +105,8 @@ The fields are described below
 | fileStorage           | No       | Structure |         | Required if you want to use mounted filesystem storage for namespaces or files mounted on external storage. See [File Storage](#file-storage) for  details                                |
 | multiPodPerHost       |          | Boolean   |         | Indicates if this configuration should run multiple pods per Kubernetes cluster host.                                                                                                          |
 | aerospikeConfigSecret | No       | Structure |         | The names of the Kubernetes secret containing files containing sensitive data like licenses, credentials, and certificates.See [Aerospike Config Secret](#aerospike-config-secret) for details. |
-| aerospikeAuthSecret   | No       | Structure |         | The name of the Kubernetes secret containing the password for the Aerospike Cluster admin user.                                                                                                |
-| aerospikeConfig       | Yes      | Map       |         | A free form map confirming to the configuration schema for the deployed Aerospike server version. See [Aerospike Config](#aerospike-config) for details                                        |
+| aerospikeAccessControl   | No       | Structure |         | Required if Aerospike security is enabled  See [Access Control](#aerospike-access-control) for  details                                                                                              |
+| aerospikeConfig       | Yes      | Map       |         | A free form map confirming to the configuration schema for the deployed Aerospike server version. See [Aerospike Config](#aerospike-config) for details.                                        |
 
 ## Block Storage
 The block storage section defines raw storage devices to provision and attach to the Aerospike cluster node container.
@@ -131,6 +143,32 @@ It contains the following fields.
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | mountPath            | Yes      | String    |         | The path on the container where this storage will be mounted.                                                                                                                           |
 | sizeInGB              | Yes      | Integer   |         | The size in GB (gigabytes) to provision for this device. |
+
+##  Aerospike Access Control
+
+Provides Aerospike [access control](https://www.aerospike.com/docs/operations/configure/security/access-control/index.html) configuration for the Aerospike cluster.
+
+| Field        | Required | Type   | Default | Description                           |
+|--------------|----------|--------|---------|---------------------------------------|
+| roles | Yes      | Map of Structures |         | A map from role name to [Role](#aerospike-role) structures with an entry for each role.|
+| users | Yes      | Map of Structures |         | A map from username to [User](#aerospike-user) structures with an entry for each user.|
+
+An entry for "admin" user having at least "sys-admin" and "user-admin" roles is mandatory.
+
+### Aerospike Role
+Configures roles to have in the Aerospile cluster.
+
+| Field                 | Required | Type      | Default | Description   |
+|-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| privileges            | Yes      | List of Strings    |         | The privileges to grant this role. |
+
+### Aerospike User
+Configures users to have for the aerospile cluster.
+
+| Field                 | Required | Type      | Default | Description   |
+|-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| secretName            | Yes      | String    |         | The name of the secret containing this user's password. |
+| roles            | Yes      | List of Strings    |         | The roles to grant this user. |
 
 ## Aerospike Config Secret
 Configures the name of the secret to use and mount path to mount the secret files on the container.
