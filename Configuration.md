@@ -105,7 +105,7 @@ The fields are described below
 | fileStorage           | No       | Structure |         | Required if you want to use mounted filesystem storage for namespaces or files mounted on external storage. See [File Storage](#file-storage) for  details                                |
 | multiPodPerHost       |          | Boolean   |         | Indicates if this configuration should run multiple pods per Kubernetes cluster host.                                                                                                          |
 | aerospikeConfigSecret | No       | Structure |         | The names of the Kubernetes secret containing files containing sensitive data like licenses, credentials, and certificates.See [Aerospike Config Secret](#aerospike-config-secret) for details. |
-| aerospikeAccessControl   | No       | Structure |         | Required if Aerospike security is enabled  See [Access Control](#aerospike-access-control) for  details                                                                                              |
+| aerospikeAccessControl   | No       | Structure |         | Required if Aerospike security is enabled. See [Access Control](#aerospike-access-control) for  details                                                                                              |
 | aerospikeConfig       | Yes      | Map       |         | A free form map confirming to the configuration schema for the deployed Aerospike server version. See [Aerospike Config](#aerospike-config) for details.                                        |
 
 ## Block Storage
@@ -150,8 +150,8 @@ Provides Aerospike [access control](https://www.aerospike.com/docs/operations/co
 
 | Field        | Required | Type   | Default | Description                           |
 |--------------|----------|--------|---------|---------------------------------------|
-| roles | Yes      | Map of Structures |         | A map from role name to [Role](#aerospike-role) structures with an entry for each role.|
-| users | Yes      | Map of Structures |         | A map from username to [User](#aerospike-user) structures with an entry for each user.|
+| roles | Yes      | Map of Structures |         | A map from role name to a [Role](#aerospike-role) structures with an entry for each role.|
+| users | Yes      | Map of Structures |         | A map from user name to a [User](#aerospike-user) structures with an entry for each user.|
 
 An entry for "admin" user having at least "sys-admin" and "user-admin" roles is mandatory.
 
