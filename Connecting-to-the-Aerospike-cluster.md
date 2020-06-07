@@ -36,8 +36,18 @@ Metadata:
  .
 
 Status:
-  Aerospike Auth Secret:
-    Secret Name:  auth-secret
+  Aerospike Access Control:
+    Roles:
+      Read - Only:
+        Privileges:
+          read
+    Users:
+      Admin:
+        Roles:
+          sys-admin
+          user-admin
+        Secret Name:  auth-secret
+  
   Aerospike Config:
     Logging:
       Any:   info
