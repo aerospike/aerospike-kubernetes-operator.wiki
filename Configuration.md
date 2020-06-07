@@ -150,20 +150,20 @@ Provides Aerospike [access control](https://www.aerospike.com/docs/operations/co
 
 | Field        | Required | Type   | Default | Description                           |
 |--------------|----------|--------|---------|---------------------------------------|
-| roles | Yes      | Map of Structures |         | A map from role name to a [Role](#aerospike-role) structures with an entry for each role.|
-| users | Yes      | Map of Structures |         | A map from user name to a [User](#aerospike-user) structures with an entry for each user.|
+| roles | Yes      | Map of Structures |         | A map from role name to a [Role](#aerospike-role) structure with an entry for each role.|
+| users | Yes      | Map of Structures |         | A map from user name to a [User](#aerospike-user) structure with an entry for each user.|
 
 An entry for "admin" user having at least "sys-admin" and "user-admin" roles is mandatory.
 
 ### Aerospike Role
-Configures roles to have in the Aerospile cluster.
+Configures roles to have in the Aerospike cluster.
 
 | Field                 | Required | Type      | Default | Description   |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | privileges            | Yes      | List of Strings    |         | The privileges to grant this role. |
 
 ### Aerospike User
-Configures users to have for the aerospile cluster.
+Configures users to have for the aerospike cluster.
 
 | Field                 | Required | Type      | Default | Description   |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
