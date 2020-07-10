@@ -14,7 +14,7 @@ Supported cloud providers
  * Google Cloud
 
 Supported Aerospike versions
- * 4.6.* to 4.9.*
+ * 4.6.* to 5.0.*
 
 
 ## Get started
