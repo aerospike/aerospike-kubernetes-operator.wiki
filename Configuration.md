@@ -121,7 +121,7 @@ The fields in this structure are described below.
 |-----------------------|----------|-------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | filesystemVolumePolicy          | No      | Structure            |         | [Volume policy](#volume-policy) for filesystem volumes|
 | blockVolumePolicy          | No      | Structure            |         | [Volume policy](#volume-policy) for block volumes|
-| Volumes          | No      | List of Structure            |         | List of [Volume](#volume) devices to attach to Aerospike pods.|
+| Volumes          | No      | List of Structure            |         | List of [Volumes](#volume) to attach to Aerospike pods.|
 
 ### Volume Policy
 Specifies persistent volumes policy to determine how new volumes are initialized.
@@ -144,7 +144,6 @@ The fields are
 | path            | Yes      | String    |         | The path on the pod where this block volume or filesystem volume will be attached. For block volumes, this will be the device path. For filesystem volumes, this will be the mount point.|
 | storageClass | Yes      | String |         | The name of the storage class to use. |
 | volumeMode | Yes      | Enum (filesystem. block) |         | Specified the mode this volume should be created with. Filesystem mode creates a pre-formatted filesystem and mounts it at the specified path. Block mode creates a raw device and attaches it the device path specifed above.  |
-
 | sizeInGB              | Yes      | Integer   |         | The size in GB (gigabytes) to provision for this device.|
 
 ##  Aerospike Access Control
@@ -164,7 +163,6 @@ Configures roles to have in the Aerospike cluster.
 | Field                 | Required | Type      | Default | Description   |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | name            | Yes      | Strings    |         | The name of this role. |
-
 | privileges            | Yes      | List of Strings    |         | The privileges to grant this role. |
 
 ### Aerospike User
@@ -173,7 +171,6 @@ Configures users to have for the aerospike cluster.
 | Field                 | Required | Type      | Default | Description   |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | name            | Yes      | Strings    |         | The name of this user. |
-
 | secretName            | Yes      | String    |         | The name of the secret containing this user's password. |
 | roles            | Yes      | List of Strings    |         | The roles to grant this user. |
 
