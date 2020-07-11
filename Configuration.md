@@ -131,8 +131,8 @@ The fields are
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | initMethod            | No      | Enum     | none        | Controls how the volumes are initialized wht the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
 
-For filesystem volumes, initMethod can be 'none' or 'deleteFiles'
-For block volumes, initMethod can be 'none' or 'dd' or 'blkdiscard'
+For filesystem volumes, initMethod can be 'none' or 'deleteFiles'.
+For block volumes, initMethod can be 'none', 'dd' or 'blkdiscard'.
 
 
 ### Volume
