@@ -4,16 +4,29 @@ For more details, visit [HDD Storage Engine with Data in Memory](https://www.aer
 
 ## Create the namespace configuration
 Following is the storage-specific config for the Aerospike cluster CR file.
-```sh
-  fileStorage:
-    - storageClass: ssd
-      volumeMounts:
-        - mountPath: /opt/aerospike/data
-          sizeInGB: 3
+```yaml
+  storage:
+    volumes:
+      - storageClass: ssd
+        path: /opt/aerospike
+        volumeMode: filesystem
+        sizeInGB: 1
+      - path: /opt/aerospike/data
+        storageClass: ssd
+        volumeMode: filesystem
+        sizeInGB: 3
+  .
+  .
+  .
   aerospikeConfig:
+    service:
+      feature-key-file: /etc/aerospike/secret/features.conf
+    security:
+      enable-security: true
     namespace:
       - name: test
         memory-size: 3000000000
+        replication-factor: 2
         storage-engine:
           file:
             - /opt/aerospike/data/test.dat
