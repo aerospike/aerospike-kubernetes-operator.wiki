@@ -5,16 +5,29 @@ For more details, visit [configuration of SSD Storage Engine](https://www.aerosp
 ## Create the namespace configuration
 Following is the Storage specific config for aerospike cluster CR file.
 
-```sh
-  blockStorage:
-    - storageClass: ssd
-      volumeDevices:
-        - devicePath: /test/dev/xvdf
-          sizeInGB: 2
+```yaml
+  storage:                                                                                                
+    volumes:                                                                                              
+      - storageClass: ssd                                                                                 
+        path: /opt/aerospike                                                                              
+        volumeMode: filesystem                                                                            
+        sizeInGB: 1                                                                                       
+      - path: /test/dev/xvdf                                                                              
+        storageClass: ssd                                                                                 
+        volumeMode: block                                                                                 
+        sizeInGB: 5                                                                                       
+ .
+ .
+ .                                                                                                          
   aerospikeConfig:
+    service:
+      feature-key-file: /etc/aerospike/secret/features.conf
+    security:
+      enable-security: true
     namespace:
       - name: test
         memory-size: 3000000000
+        replication-factor: 2
         storage-engine:
           device:
             - /test/dev/xvdf
