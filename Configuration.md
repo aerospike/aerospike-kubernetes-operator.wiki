@@ -2,7 +2,7 @@
 
 The operator [CRD](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/crds/aerospike.com_aerospikeclusters_crd.yaml) specifies the CR that the operator uses. The Aerospike cluster Custom Resource (CR) based on this CRD drives the deployment and management of Aerospike clusters. To create and deploy an Aerospike cluster, create a CR yaml file.
 
-This custom resource can be edited later on to make any changes in the Aerospike cluster.
+This custom resource can be edited later on to make any changes to the Aerospike cluster.
 
 ## Example CR
 A sample AerospikeCluster resource yaml file that sets up a persistent namespace and an in-memory namespace is below.
@@ -18,41 +18,34 @@ spec:
   size: 2
   build: aerospike/aerospike-server-enterprise:4.7.0.10
 
-  blockStorage:
-    - storageClass: local-ssd
-      volumeDevices:
-        - devicePath: "/dev/nvme0n1"
-          sizeInGB: 5
-    - storageClass: ssd
-      volumeDevices:
-        - devicePath: "/dev/sdf"
-          sizeInGB: 5
-
-  fileStorage:
-    - storageClass: ssd
-      volumeMounts:
-        - mountPath: /opt/aerospike/data
-          sizeInGB: 3
-        - mountPath: /opt/aerospike/xdr
-          sizeInGB: 5
+  storage:
+    volumes:
+      - path: /opt/aerospike
+        storageClass: ssd
+        volumeMode: filesystem
+        sizeInGB: 1
+      - path: /dev/nvme0n1
+        storageClass: local-ssd
+        volumeMode: block
+        sizeInGB: 5
+      - path: /dev/sdf
+        storageClass: ssd
+        volumeMode: block
+        sizeInGB: 5
 
   multiPodPerHost: true
 
-  aerospikeConfigSecret:
-    secretName: aerospike-secret
-    mountPath:  /etc/aerospike/secret
-
   aerospikeAccessControl:
     users:
-      admin:
+      - name: admin
         secretName: auth-secret
         roles:
           - sys-admin
           - user-admin
-    roles:
-      read-only:
-        privileges:
-          - read
+
+  aerospikeConfigSecret:
+    secretName: aerospike-secret
+    mountPath:  /etc/aerospike/secret
 
   aerospikeConfig:
     service:
@@ -60,21 +53,18 @@ spec:
     security:
       enable-security: true
     namespace:
-      - name: users
+      - name: test
         memory-size: 3000000000
         replication-factor: 2
         storage-engine:
           device:
-            - /dev/nvme0n1    /dev/sdf
-      - name: sessions
-        memory-size: 3000000000
-        replication-factor: 2
-        storage-engine: memory
+            - /dev/nvme0n1	/dev/sdf
 
   resources:
     requests:
-      memory: 5Gi
+      memory: 2Gi
       cpu: 200m
+
 ```
 
 Other sample Aerospike Cluster CR objects can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples)
@@ -101,48 +91,61 @@ The fields are described below
 | size                  | Yes      | Integer   |         | The size/number of Aerospike node pods to run for this cluster.                                                                                                                                |
 | build                 | Yes      | String    |         | The official Aerospike Enterprise Server docker image to use for the node in the cluster.                                                                                                      |
 | resources             | Yes      | Structure |         | Configures the memory and CPU to use for the Aerospike server container.                                                                                                                       |
-| blockStorage          | No       | Structure |         | Required if you want to use raw device storage for namespaces. See [Block Storage](#block-storage) for details.                                                                               |
-| fileStorage           | No       | Structure |         | Required if you want to use mounted filesystem storage for namespaces or files mounted on external storage. See [File Storage](#file-storage) for  details                                |
+| validationPolicy      | No      | Structure |         | Configures the custom resource validation. See [Validation Policy](#validation-policy) for details.                                                                                                                       |
+| storage          | No       | Structure |         | Required for persistent namespaces and for Aerospike [work directory](https://www.aerospike.com/docs/reference/configuration/index.html#work-directory), unless the validation policy skips validating persistence of the work directory. See [Storage](#storage) for details.                                                                               |
 | multiPodPerHost       |          | Boolean   |         | Indicates if this configuration should run multiple pods per Kubernetes cluster host.                                                                                                          |
 | aerospikeConfigSecret | No       | Structure |         | The names of the Kubernetes secret containing files containing sensitive data like licenses, credentials, and certificates.See [Aerospike Config Secret](#aerospike-config-secret) for details. |
 | aerospikeAccessControl   | No       | Structure |         | Required if Aerospike security is enabled. See [Access Control](#aerospike-access-control) for  details                                                                                              |
 | aerospikeConfig       | Yes      | Map       |         | A free form map confirming to the configuration schema for the deployed Aerospike server version. See [Aerospike Config](#aerospike-config) for details.                                        |
 
-## Block Storage
-The block storage section defines raw storage devices to provision and attach to the Aerospike cluster node container.
+## Validation Policy
+This section configures the policy for validating the cluster CR.
+
+The fields in this structure are
+| Field                 | Required | Type              | Default | Description                                                                                                                                                                                    |
+|-----------------------|----------|-------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| skipWorkDirValidate          | No      | Boolean            | false        | If true skips validating that the Aerospike work directory is stored on a persistent volume.                                                                                      |
+| skipXdrDlogFileValidate          | No      | Boolean            | false        | If true skips validating that the XDR digest log is stored on a persistent volume.                                                                                      |
+
+
+## Storage
+The storage section configures persistent volumes devices to provision and attach to the Aerospike cluster node container.
+
+This section is required by default for persisting the Aerospike [work directory](https://www.aerospike.com/docs/reference/configuration/index.html#work-directory). The working directory should be stored on a persistent storage to ensure pod restarts do not reset Aerospike server metadata files.
+
+This section is also required for persisting Aerospike namespaces.
 
 The fields in this structure are described below.
 
 | Field                 | Required | Type              | Default | Description                                                                                                                                                                                    |
 |-----------------------|----------|-------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| storageClass          | Yes      | String            |         | The name of the storage class to use.                                                                                                                                                          |
-| volumeDevices         | Yes      | List of Structures |         | The list of volumes the attach to the containers. See [Volume Devices](#volume-devices) for details.                                                                                          |
+| filesystemVolumePolicy          | No      | Structure            |         | [Volume policy](#volume-policy) for filesystem volumes|
+| blockVolumePolicy          | No      | Structure            |         | [Volume policy](#volume-policy) for block volumes|
+| Volumes          | No      | List of Structure            |         | List of [Volume](#volume) devices to attach to Aerospike pods.|
 
-### Volume Devices
-It contains the following fields.
+### Volume Policy
+Specifies persistent volumes policy to determine how new volumes are initialized.
 
+The fields are
 | Field                 | Required | Type      | Default | Description                                 |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| devicePath            | Yes      | String    |         | The device path on the container where this device will be attached.                                                                                                                           |
-| sizeInGB              | Yes      | Integer   |         | The size in GB (gigabytes) to provision for this device.                                                                                                                                      |
+| initMethod            | No      | Enum     | none        | Controls how the volumes are initialized wht the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
 
-## File Storage
-The file storage section configures filesystem volumes to mount for the Aerospike cluster node containers.
+For filesystem volumes, initMethod can be 'none' or 'deleteFiles'
+For block volumes, initMethod can be 'none' or 'dd' or 'blkdiscard'
 
-The fields in this structure are described below.
 
-| Field        | Required | Type   | Default | Description                           |
-|--------------|----------|--------|---------|---------------------------------------|
-| storageClass | Yes      | String |         | The name of the storage class to use. |
-| volumeMounts | Yes | List of Structures |   | The list of volumes the mount on the containers. See [Volume Mounts](#volume-mounts) for details. |
+### Volume
+Describes a persistent volume to be attached to Aerospike devices.
 
-### Volume Mounts
-It contains the following fields.
-
-| Field                 | Required | Type      | Default | Description   |
+The fields are
+| Field                 | Required | Type      | Default | Description                                 |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| mountPath            | Yes      | String    |         | The path on the container where this storage will be mounted.                                                                                                                           |
-| sizeInGB              | Yes      | Integer   |         | The size in GB (gigabytes) to provision for this device. |
+| path            | Yes      | String    |         | The path on the pod where this block volume or filesystem volume will be attached. For block volumes, this will be the device path. For filesystem volumes, this will be the mount point.|
+| storageClass | Yes      | String |         | The name of the storage class to use. |
+| volumeMode | Yes      | Enum (filesystem. block) |         | Specified the mode this volume should be created with. Filesystem mode creates a pre-formatted filesystem and mounts it at the specified path. Block mode creates a raw device and attaches it the device path specifed above.  |
+
+| sizeInGB              | Yes      | Integer   |         | The size in GB (gigabytes) to provision for this device.|
 
 ##  Aerospike Access Control
 
@@ -150,16 +153,18 @@ Provides Aerospike [access control](https://www.aerospike.com/docs/operations/co
 
 | Field        | Required | Type   | Default | Description                           |
 |--------------|----------|--------|---------|---------------------------------------|
-| roles | Yes      | Map of Structures |         | A map from role name to a [Role](#aerospike-role) structure with an entry for each role.|
-| users | Yes      | Map of Structures |         | A map from user name to a [User](#aerospike-user) structure with an entry for each user.|
+| roles | No      | List of Structures |         | A list of [Role](#aerospike-role) structures with an entry for each role.|
+| users | No      | List of Structures |         | A list of [User](#aerospike-user) structures with an entry for each user. Required if Aerospike security is enabled. |
 
-An entry for "admin" user having at least "sys-admin" and "user-admin" roles is mandatory.
+If the Aerospike cluster has security enabled an entry for the "admin" user having at least "sys-admin" and "user-admin" roles is mandatory.
 
 ### Aerospike Role
 Configures roles to have in the Aerospike cluster.
 
 | Field                 | Required | Type      | Default | Description   |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| name            | Yes      | Strings    |         | The name of this role. |
+
 | privileges            | Yes      | List of Strings    |         | The privileges to grant this role. |
 
 ### Aerospike User
@@ -167,6 +172,8 @@ Configures users to have for the aerospike cluster.
 
 | Field                 | Required | Type      | Default | Description   |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| name            | Yes      | Strings    |         | The name of this user. |
+
 | secretName            | Yes      | String    |         | The name of the secret containing this user's password. |
 | roles            | Yes      | List of Strings    |         | The roles to grant this user. |
 
