@@ -9,23 +9,40 @@ Follow the instructions [[here|Storage-provisioning#local-volume]] to create a l
 
 ## Create the namespace configuration
 Storage specific config for aerospike cluster CR file.
-```sh
-  blockStorage:
-    - storageClass: local-ssd
-      volumeDevices:
-        - devicePath: "/dev/nvme0n1"
-          sizeInGB: 5
-    - storageClass: ssd
-      volumeDevices:
-        - devicePath: "/dev/sdf"
-          sizeInGB: 5
+```yaml
+  storage:
+    volumes:
+      - storageClass: ssd
+        path: /opt/aerospike
+        volumeMode: filesystem
+        sizeInGB: 1
+      - path: /opt/aerospike/data
+        storageClass: ssd
+        volumeMode: filesystem
+        sizeInGB: 3
+      - path: /dev/nvme0n1
+        storageClass: local-ssd
+        volumeMode: block
+        sizeInGB: 5
+      - path: /dev/sdf
+        storageClass: ssd
+        volumeMode: block
+        sizeInGB: 5
+  .
+  .
+  .
   aerospikeConfig:
+    service:
+      feature-key-file: /etc/aerospike/secret/features.conf
+    security:
+      enable-security: true
     namespace:
       - name: test
         memory-size: 3000000000
+        replication-factor: 2
         storage-engine:
           device:
-            - /dev/nvme0n1    /dev/sdf
+            - /dev/nvme0n1	/dev/sdf
 ```
 Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples/shadow_device_cluster_cr.yaml).
 
