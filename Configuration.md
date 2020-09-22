@@ -140,7 +140,7 @@ The fields are described below
 | multiPodPerHost       |          | Boolean   |         | Indicates if this configuration should run multiple pods per Kubernetes cluster host.                                                                                                          |
 | aerospikeConfigSecret | No       | Structure |         | The names of the Kubernetes secret containing files containing sensitive data like licenses, credentials, and certificates.See [Aerospike Config Secret](#aerospike-config-secret) for details. |
 | aerospikeAccessControl   | No       | Structure |         | Required if Aerospike security is enabled. See [Access Control](#aerospike-access-control) for  details                                                                                              |
-| aerospikeConfig       | Yes      | Map       |         | A free form map confirming to the configuration schema for the deployed Aerospike server version. See [Aerospike Config](#aerospike-config) for details.                                        |
+| aerospikeConfig       | Yes      | configMap       |         | A free form configMap confirming to the configuration schema for the deployed Aerospike server version. See [Aerospike Config](#aerospike-config) for details.                                        |
 | rackConfig | No | Structure | | Configures the operator to deploy rack aware Aerospike cluster. Pods will be deployed in given racks based on given configuration. See [Rack Config](#rack-config) for details. |
 
 
@@ -264,10 +264,86 @@ Rack specifies single rack config
 | region               | No      | String       |         | Region name for setting rack affinity. Rack pods will be deployed to given Region. |
 | rackLabel            | No      | String       |         | Racklabel for setting rack affinity. Rack pods will be deployed in k8s nodes having rackLable `aerospike.com/rack-label: <rack-label>`. |
 | nodeName             | No      | String       |         | K8s Node name for setting rack affinity. Rack pods will be deployed in given k8s Node. |
-| aerospikeConfig      | No      | Structure    |         | [AerospikeConfig](#aerospike-config) override the common AerospikeConfig and use that for this Rack. |
-| storage              | No      | Structure    |         | [Storage](#storage) specify persistent storage to use for the pods in this rack. |
+| aerospikeConfig      | No      | Structure    |         | This local [AerospikeConfig](#aerospike-config) is a patch, which will be merged recursively with common global AerospikeConfig and will be used for this Rack. See [merging AerospikeConfig](#merging-aerospike-config) If this AerospikeConfig is not given then global AerospikeConfig will be used. |
+| storage              | No      | Structure    |         | This local [Storage](#storage) specify persistent storage to use for the pods in this rack. If this Storage is not given then global Storage will be used.|
 
+#### Merging AerospikeConfig
 
+Local rack AerospikeConfig patch will be merged with common global base AerospikeConfig using given rules.
+
+  - New elements from the patch configMap then it will be added in base configMap
+  - Base element will be replaced with new patch element if 
+    - Element value type is changed
+    - Element value is primitive type and updated
+    - Element value is primitive list type and updated
+    - Element key is `storage-engine` and its storage-engine type has been changed. (storage-engine can be of `device`, `file` and `memory` type.
+  - If element are of map type then patch and base elements will be recursively merged
+  - If element are list of map then new list elements in patch list will be appended to base list and corresponding entries will be merged using the same merge algorithm. Here order of elements in base list will be maintained. (corresponding etries are found by matching special `name` key in maps. Here this list of map is actually a map of map and main map keys are added in sub-map with key as `name` to convert map of map to list of map).
+
+e.g.
+
+Rack local aerospikeConfig and common global aerospikeConfig
+
+```yaml
+  rackConfig:
+    racks: 
+        aerospikeConfig:
+          service:
+            proto-fd-max: 18000
+          namespace:
+            - name: test
+              storage-engine:
+                device:
+                  - /dev/nvme0n2	/dev/sdf2
+            - name: bar
+              memory-size: 6000000000
+              storage-engine: memory
+.
+.
+.
+  aerospikeConfig:
+    service:
+      feature-key-file: /etc/aerospike/secret/features.conf
+    security:
+      enable-security: true
+    namespace:
+      - name: test
+        memory-size: 3000000000
+        replication-factor: 2
+        storage-engine:
+          device:
+            - /dev/nvme0n1	/dev/sdf
+      - name: bar
+        memory-size: 3000000000
+        replication-factor: 2
+        storage-engine:
+          device:
+            - /dev/nvme0n10	/dev/sdf10
+```
+
+After merging rack local aerospikeConfig
+
+```yaml
+  aerospikeConfig:
+    service:
+      proto-fd-max: 18000
+      feature-key-file: /etc/aerospike/secret/features.conf
+    security:
+      enable-security: true
+    namespace:
+      - name: test
+        memory-size: 3000000000
+        replication-factor: 2
+        # storage-engine type is not changed hence its merged recursively
+        storage-engine:
+          device:
+            - /dev/nvme0n2	/dev/sdf2
+      - name: bar
+        memory-size: 6000000000
+        replication-factor: 2
+        # storage-engine type is changed hence its replaced
+        storage-engine: memory
+```
 
 ## Next
 
