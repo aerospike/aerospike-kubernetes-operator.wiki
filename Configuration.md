@@ -251,7 +251,7 @@ Configures the operator to deploy rack aware Aerospike cluster. Pods will be dep
 | Field                 | Required | Type      | Default | Description   |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | namespaces            | No      | List of Strings    |         | List of Aerospike namespaces for which rack feature will be enabled. |
-| racks              | Yes      | List of structures   |         | List of [racks](###Rack) |
+| racks              | Yes      | List of structures   |         | List of [racks](#rack) |
 
 ### Rack
 
@@ -264,8 +264,8 @@ Rack specifies single rack config
 | region               | No      | String       |         | Region name for setting rack affinity. Rack pods will be deployed to given Region. |
 | rackLabel            | No      | String       |         | Racklabel for setting rack affinity. Rack pods will be deployed in k8s nodes having rackLable `aerospike.com/rack-label: <rack-label>`. |
 | nodeName             | No      | String       |         | K8s Node name for setting rack affinity. Rack pods will be deployed in given k8s Node. |
-| aerospikeConfig      | No      | Structure    |         | [AerospikeConfig](##Aerospike-Config) override the common AerospikeConfig and use that for this Rack. |
-| storage              | No      | Structure    |         | [Storage](##Storage) specify persistent storage to use for the pods in this rack. |
+| aerospikeConfig      | No      | Structure    |         | [AerospikeConfig](#aerospike-config) override the common AerospikeConfig and use that for this Rack. |
+| storage              | No      | Structure    |         | [Storage](#storage) specify persistent storage to use for the pods in this rack. |
 
 
 
