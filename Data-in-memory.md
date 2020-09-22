@@ -5,7 +5,7 @@ For more details, visit [configuration of data-in-memory](https://www.aerospike.
 ## Create the namespace configuration
 Following is the Storage specific config for aerospike cluster CR file.
 
-```
+```yaml
   aerospikeConfig:
     namespace:
       - name: test

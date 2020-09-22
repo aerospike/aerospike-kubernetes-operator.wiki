@@ -3,7 +3,7 @@ For this example assume that cluster is deployed using a file named `aerospike-c
 ## Change the size
 Change the `spec.size` field in the yaml file to scale up/down the cluster.
 
-```sh
+```yaml
 apiVersion: aerospike.com/v1alpha1
 kind: AerospikeCluster
 metadata:

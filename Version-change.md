@@ -3,7 +3,7 @@ For this example assume that cluster is deployed using a file named `aerospike-c
 ## Change the build
 Change the `spec.build` field in the aerocluster CR to the desired Aerospike enterprise server docker image.
 
-```sh
+```yaml
 apiVersion: aerospike.com/v1alpha1
 kind: AerospikeCluster
 metadata:

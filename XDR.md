@@ -4,7 +4,7 @@ For more details, visit [configure cross-datacenter](https://www.aerospike.com/d
 
 ## Enable XDR and create a remote DC
 Following is the XDR specific config for aerospike cluster CR file.
-```sh
+```yaml
   fileStorage:
     - storageClass: ssd
       volumeMounts:

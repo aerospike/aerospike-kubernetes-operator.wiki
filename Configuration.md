@@ -18,7 +18,51 @@ spec:
   size: 2
   build: aerospike/aerospike-server-enterprise:4.7.0.10
 
+  rackConfig:
+    namespaces:
+      - test
+    racks: 
+      - id: 1
+        zone: us-central1-b
+        aerospikeConfig:
+          service:
+            proto-fd-max: 18000
+          namespace:
+            - name: test
+              storage-engine:
+                device:
+                  - /dev/nvme0n2	/dev/sdf2
+        storage:
+          filesystemVolumePolicy:
+            initMethod: deleteFiles
+            cascadeDelete: true
+          blockVolumePolicy:
+            cascadeDelete: true
+          volumes:
+            - path: /opt/aerospike
+              storageClass: ssd
+              volumeMode: filesystem
+              sizeInGB: 1
+            - path: /dev/nvme0n2
+              storageClass: local-ssd
+              volumeMode: block
+              sizeInGB: 5
+            - path: /dev/sdf2
+              storageClass: ssd
+              volumeMode: block
+              sizeInGB: 5
+      - id: 2
+        zone: us-central1-a
+        aerospikeConfig:
+          service:
+            proto-fd-max: 16000 
+
   storage:
+    filesystemVolumePolicy:
+      initMethod: deleteFiles
+      cascadeDelete: true
+    blockVolumePolicy:
+      cascadeDelete: true
     volumes:
       - path: /opt/aerospike
         storageClass: ssd
@@ -97,11 +141,15 @@ The fields are described below
 | aerospikeConfigSecret | No       | Structure |         | The names of the Kubernetes secret containing files containing sensitive data like licenses, credentials, and certificates.See [Aerospike Config Secret](#aerospike-config-secret) for details. |
 | aerospikeAccessControl   | No       | Structure |         | Required if Aerospike security is enabled. See [Access Control](#aerospike-access-control) for  details                                                                                              |
 | aerospikeConfig       | Yes      | Map       |         | A free form map confirming to the configuration schema for the deployed Aerospike server version. See [Aerospike Config](#aerospike-config) for details.                                        |
+| rackConfig | No | Structure | | Configures the operator to deploy rack aware Aerospike cluster. Pods will be deployed in given racks based on given configuration. See [Rack Config](#rack-config) for details. |
+
 
 ## Validation Policy
+
 This section configures the policy for validating the cluster CR.
 
 The fields in this structure are
+
 | Field                 | Required | Type              | Default | Description                                                                                                                                                                                    |
 |-----------------------|----------|-------------------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | skipWorkDirValidate          | No      | Boolean            | false        | If true skips validating that the Aerospike work directory is stored on a persistent volume.                                                                                      |
@@ -109,6 +157,7 @@ The fields in this structure are
 
 
 ## Storage
+
 The storage section configures persistent volumes devices to provision and attach to the Aerospike cluster node container.
 
 This section is required by default for persisting the Aerospike [work directory](https://www.aerospike.com/docs/reference/configuration/index.html#work-directory). The working directory should be stored on a persistent storage to ensure pod restarts do not reset Aerospike server metadata files.
@@ -124,9 +173,11 @@ The fields in this structure are described below.
 | Volumes          | No      | List of Structure            |         | List of [Volumes](#volume) to attach to Aerospike pods.|
 
 ### Volume Policy
+
 Specifies persistent volumes policy to determine how new volumes are initialized.
 
 The fields are
+
 | Field                 | Required | Type      | Default | Description                                 |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | initMethod            | No      | Enum     | none        | Controls how the volumes are initialized wht the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
@@ -136,9 +187,11 @@ For block volumes, initMethod can be 'none', 'dd' or 'blkdiscard'.
 
 
 ### Volume
+
 Describes a persistent volume to be attached to Aerospike devices.
 
 The fields are
+
 | Field                 | Required | Type      | Default | Description                                 |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | path            | Yes      | String    |         | The path on the pod where this block volume or filesystem volume will be attached. For block volumes, this will be the device path. For filesystem volumes, this will be the mount point.|
@@ -158,6 +211,7 @@ Provides Aerospike [access control](https://www.aerospike.com/docs/operations/co
 If the Aerospike cluster has security enabled an entry for the "admin" user having at least "sys-admin" and "user-admin" roles is mandatory.
 
 ### Aerospike Role
+
 Configures roles to have in the Aerospike cluster.
 
 | Field                 | Required | Type      | Default | Description   |
@@ -166,6 +220,7 @@ Configures roles to have in the Aerospike cluster.
 | privileges            | Yes      | List of Strings    |         | The privileges to grant this role. |
 
 ### Aerospike User
+
 Configures users to have for the aerospike cluster.
 
 | Field                 | Required | Type      | Default | Description   |
@@ -175,6 +230,7 @@ Configures users to have for the aerospike cluster.
 | roles            | Yes      | List of Strings    |         | The roles to grant this user. |
 
 ## Aerospike Config Secret
+
 Configures the name of the secret to use and mount path to mount the secret files on the container.
 
 | Field                 | Required | Type      | Default | Description   |
@@ -182,11 +238,36 @@ Configures the name of the secret to use and mount path to mount the secret file
 | secretName            | Yes      | String    |         | The name of the secret |
 | mountPath              | Yes      | String   |         | The path where the secret files will be mounted in the container. |
 
-##  Aerospike Config
+## Aerospike Config
 
 Provides the Aerospike Server configuration to use for the server process. It is a yaml form for specifying the configuration in **aerospike.conf** file.
 
 The schema depends on the Aerospike version deployed. Please check [config-schemas](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/docs/config-schemas) for JSON schemas for all supported versions.
+
+## Rack Config
+
+Configures the operator to deploy rack aware Aerospike cluster. Pods will be deployed in given racks based on given configuration. To know more about aerospike rack aware feature, See [Aerospike Rack Awareness](https://www.aerospike.com/docs/architecture/rack-aware.html)
+
+| Field                 | Required | Type      | Default | Description   |
+|-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| namespaces            | No      | List of Strings    |         | List of Aerospike namespaces for which rack feature will be enabled. |
+| racks              | Yes      | List of structures   |         | List of [racks](###Rack) |
+
+### Rack
+
+Rack specifies single rack config
+
+| Field                 | Required | Type      | Default | Description   |
+|-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| id                   | Yes     | Integer      |         | Identifier for the rack. |
+| zone                 | No      | String       |         | Zone name for setting rack affinity. Rack pods will be deployed to given Zone. |
+| region               | No      | String       |         | Region name for setting rack affinity. Rack pods will be deployed to given Region. |
+| rackLabel            | No      | String       |         | Racklabel for setting rack affinity. Rack pods will be deployed in k8s nodes having rackLable `aerospike.com/rack-label: <rack-label>`. |
+| nodeName             | No      | String       |         | K8s Node name for setting rack affinity. Rack pods will be deployed in given k8s Node. |
+| aerospikeConfig      | No      | Structure    |         | [AerospikeConfig](##Aerospike-Config) override the common AerospikeConfig and use that for this Rack. |
+| storage              | No      | Structure    |         | [Storage](##Storage) specify persistent storage to use for the pods in this rack. |
+
+
 
 ## Next
 

@@ -22,6 +22,9 @@
 - [HDD storage with data in memory](HDD-storage-with-data-in-memory)
 - [Shadow device](Shadow-device)
 
+### Rack Awareness
+- [Setting Rack Awareness](Rack-awareness)
+
 ### Security
 - [[TLS]]
 

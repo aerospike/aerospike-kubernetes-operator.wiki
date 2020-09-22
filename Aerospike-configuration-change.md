@@ -4,7 +4,7 @@ For this example assume that cluster is deployed using a file named `aerospike-c
 
 Change the `spec.aerospikeConfig.service.proto-fd-max` field in the aerocluster CR to `20000`
 
-```sh
+```yaml
 apiVersion: aerospike.com/v1alpha1
 kind: AerospikeCluster
 metadata:
