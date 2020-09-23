@@ -180,7 +180,8 @@ The fields are
 
 | Field                 | Required | Type      | Default | Description                                 |
 |-----------------------|----------|-----------|---------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| initMethod            | No      | Enum     | none        | Controls how the volumes are initialized wht the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
+| initMethod            | No      | Enum     | none        | Controls how the volumes are initialized when the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
+| cascadeDelete         | No      | Boolean  | false       | CascadeDelete determines if the persistent volumes are deleted after the pods these volumes binds to are terminated and removed from the cluster |
 
 For filesystem volumes, initMethod can be 'none' or 'deleteFiles'.
 For block volumes, initMethod can be 'none', 'dd' or 'blkdiscard'.
@@ -198,6 +199,8 @@ The fields are
 | storageClass | Yes      | String |         | The name of the storage class to use. |
 | volumeMode | Yes      | Enum (filesystem. block) |         | Specified the mode this volume should be created with. Filesystem mode creates a pre-formatted filesystem and mounts it at the specified path. Block mode creates a raw device and attaches it the device path specifed above.  |
 | sizeInGB              | Yes      | Integer   |         | The size in GB (gigabytes) to provision for this device.|
+| initMethod            | No      | Enum     | none        | Controls how this volume is initialized when the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
+| cascadeDelete         | No      | Boolean  | false       | CascadeDelete determines if the persistent volume is deleted after the pod this volume binds to is terminated and removed from the cluster |
 
 ##  Aerospike Access Control
 
@@ -242,7 +245,151 @@ Configures the name of the secret to use and mount path to mount the secret file
 
 Provides the Aerospike Server configuration to use for the server process. It is a yaml form for specifying the configuration in **aerospike.conf** file.
 
-The schema depends on the Aerospike version deployed. Please check [config-schemas](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/docs/config-schemas) for JSON schemas for all supported versions.
+### Aerospike Config .conf to yaml rules
+
+Basic rules:
+  - Sections which represent map in .conf file can be directly translated to map in .yaml file. e.g. service, security section etc.
+    
+    .conf file
+    ```sh
+    service {
+      service-threads 4                
+      proto-fd-max 15000
+    } 
+    ```
+    .yaml file
+    ```yaml
+    service:
+      service-threads: 4
+      proto-fd-max: 15000
+    ```
+
+  - Sections which can have multiple entry in .conf like `namespace`, `datacenter` will be translated to list of maps in .yaml file. Section_entry_name (e.g. Section_entry_name in  `namespace test` section will be `test` ) will be added as map element (`name`: `Section_entry_name`) in translated map in .yaml.
+    
+    .conf file
+    ```sh
+    namespace test {
+        replication-factor 2
+        memory-size 4G
+        storage-engine device {
+                file /opt/aerospike/data/test.dat
+                filesize 4G
+                data-in-memory true 
+        }
+    }
+    namespace bar {
+        replication-factor 2
+        memory-size 4G
+        storage-engine memory      
+    } 
+    ```
+    .yaml file
+    ```yaml
+    namespace:
+      - name: test
+        replication-factor: 2
+        memory-size: 4294967296
+        storage-engine:
+          file:
+            - /opt/aerospike/data/test.dat
+          filesize: 4294967296
+          data-in-memory: true
+      - name: bar
+        replication-factor: 2
+        memory-size: 4294967296
+        storage-engine: memory        
+    ```  
+Complete sample:
+
+aerospike.conf
+```sh
+
+service {                # Tuning parameters and process owner
+    proto-fd-max 15000
+}               
+
+security {               # (Optional, Enterprise Edition only) to enable 
+                         # ACL on the cluster
+    enable-security true
+}
+
+logging {               # Logging configuration
+    console {
+        context any info
+    }
+    file /var/log/aerospike/aerospike.log {
+        context any info
+    }
+}               
+
+xdr {                    # (Optional, Enterprise Edition only) Configure
+                         # Cross-Datacenter Replication
+    enable-xdr true # Globally enable/disable XDR on local node.
+    xdr-digestlog-path /opt/aerospike/digestlog 5G # Track digests to be shipped.
+    xdr-compression-threshold 1000
+    datacenter REMOTE_DC_1 {
+            dc-node-address-port 172.68.17.123 3000
+            dc-security-config-file /etc/aerospike/secret/security_credentials_DC1.txt
+    }
+}
+
+namespace test {       # Define namespace record policies and storage engine
+    enable-xdr true
+    xdr-remote-datacenter REMOTE_DC_1
+    replication-factor 2
+    memory-size 4G
+    storage-engine device {
+            file /opt/aerospike/data/test.dat
+            filesize 4G
+            data-in-memory true # Store data in memory in addition to file.
+    }
+}
+
+mod-lua {                # location of UDF modules
+    user-path /opt/aerospike/usr/udf/lua  
+}
+```
+
+aerospike.yaml
+```yaml
+  aerospikeConfig:
+    service:
+      proto-fd-max: 15000
+
+    security:
+      enable-security: true
+    
+    logging:
+      - name: console
+        any: info
+      - name: /var/log/aerospike/aerospike.log
+        any: info
+    
+    xdr:
+      enable-xdr: true
+      xdr-digestlog-path: /opt/aerospike/xdr/digestlog 5G
+      xdr-compression-threshold: 1000
+      datacenter:
+        - name: REMOTE_DC_1
+          dc-node-address-port: "172.68.17.123 3000"
+          dc-security-config-file: /etc/aerospike/secret/security_credentials_DC1.txt
+
+    namespace:
+      - name: test
+        enable-xdr: true
+        xdr-remote-datacenter: REMOTE_DC_1
+        replication-factor: 2
+        memory-size: 4294967296
+        storage-engine:
+          file:
+            - /opt/aerospike/data/test.dat
+          filesize: 4294967296
+          data-in-memory: true # Store data in memory in addition to file.
+    
+    mod-lua:
+      user-path: /opt/aerospike/usr/udf/lua
+```
+Config .yaml files are based on json schema of aerospike.conf file. Different Aerospike Server versions have may have different aerospike.conf and their json representations. These .yaml file can also be created with the help of aerospike.conf json schemas. Please check [config-schemas](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/docs/config-schemas) for JSON schemas for all supported versions.
 
 ## Rack Config
 
