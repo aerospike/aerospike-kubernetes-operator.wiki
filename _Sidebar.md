@@ -24,6 +24,7 @@
 
 ### Rack Awareness
 - [Setting Rack Awareness](Rack-awareness)
+- [Scaling namespace storage](Scaling-namespace-storage)
 
 ### Security
 - [[TLS]]

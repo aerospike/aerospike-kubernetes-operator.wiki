@@ -96,8 +96,6 @@ Add a new rack section in config yaml file under `rackConfig.racks` section and 
 ```
 Operator redistribute cluster nodes across racks whenever cluster size is updated or number or racks is changed. If user adds a rack without increasing cluster size then old racks will be scaled down and new new rack will be scaled up based on new nodes redistribution. 
 
-If operator has to scale up some racks and scale down some other racks in single call then operator will always scale up first then it will scale down the racks. Hence for a short duration actual cluster size may be more than desired cluster size.
-
 ## Setting rack lavel storage and aerospikeConfig
 
 Rack also provide for setting local storage and aerospikeConfig. If local storage is given for rack then rack will use this storage otherwise common global storage will be used. Here aerospikeConfig is config patch which will be merged with common global aerospikeConfig and will be used for rack. See [[merging-aerospikeConfig|Configuration#merging-aerospike-config]]
@@ -134,3 +132,7 @@ Rack also provide for setting local storage and aerospikeConfig. If local storag
 Remove the desired rack section in config yaml file under `rackConfig.racks` section and apply config file using kubectl.
 
 This will try to scale down the desired rack to size 0. One node at a time will be removed from rack. After removing all the nodes from the rack, rack will also be removed. If user is removing rack without decreasing cluster size then other racks will be scaled up based on new node redistribution.
+
+## Simultaneously add and remove rack
+
+If operator has to scale up some racks and scale down some other racks in single call then operator will always scale up first then it will scale down the racks. Hence for a short duration actual cluster size may be more than desired cluster size.
