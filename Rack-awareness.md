@@ -1,5 +1,5 @@
 ## Description
-The Aerospike Rack Awareness feature allows you to store different replicas of records (from non-master partitions) on different hardware failure groups (for example, if replication-factor is 2, the master copy of a partition and its replica will be stored on different hardware failure groups). 
+The Aerospike Rack Awareness feature allows you to store different replicas of records (from non-master partitions) on different hardware failure groups (for example, if replication-factor is 2, the master copy of a partition and its replica will be stored on different hardware failure groups).
 
 For more details, visit [Rack Awareness](https://www.aerospike.com/docs/architecture/rack-aware.html).
 
@@ -12,7 +12,7 @@ Rack specific config for aerospike cluster CR file.
   rackConfig:
     namespaces:
       - test
-    racks: 
+    racks:
       - id: 1
         zone: us-central1-b
         aerospikeConfig:
@@ -37,7 +37,7 @@ Rack specific config for aerospike cluster CR file.
         zone: us-central1-a
         aerospikeConfig:
           service:
-            proto-fd-max: 16000 
+            proto-fd-max: 16000
   .
   .
   .
@@ -67,13 +67,13 @@ Follow the instructions [[here|Deploy-Aerospike-cluster#deploy-aerospike-cluster
 
 ## Cluster node distribution in racks
 
-Cluster nodes are distributed across nodes as equally as possible. NumberOfNodes is divided by NumberOfRacks to get NumberOfNodesForRack. If there are any extra nodes then they are also distributed one by one in all racks starting from first rack.
+Cluster nodes are distributed across racks as evenly as possible. The cluster size is divided by the number of racks to get nodes per rack. If there are remainder nodes, they are distributed one by one across racks starting from first rack.
 
-e.g.
+For e.g.
 
 Nodes: 10, Racks: 4
 
-Topology: 
+Topology:
   - NodesForRack1: 3
   - NodesForRack2: 3
   - NodesForRack3: 2
@@ -87,14 +87,14 @@ Add a new rack section in config yaml file under `rackConfig.racks` section and 
   rackConfig:
     namespaces:
       - test
-    racks: 
+    racks:
       .
       .
       .
       - id: 3
         zone: us-central1-c
 ```
-Operator redistribute cluster nodes across racks whenever cluster size is updated or number or racks is changed. If user adds a rack without increasing cluster size then old racks will be scaled down and new new rack will be scaled up based on new nodes redistribution. 
+Operator redistribute cluster nodes across racks whenever cluster size is updated or number or racks is changed. If user adds a rack without increasing cluster size then old racks will be scaled down and new new rack will be scaled up based on new nodes redistribution.
 
 ## Setting rack lavel storage and aerospikeConfig
 
@@ -104,7 +104,7 @@ Rack also provide for setting local storage and aerospikeConfig. If local storag
   rackConfig:
     namespaces:
       - test
-    racks: 
+    racks:
       - id: 1
         zone: us-central1-b
         aerospikeConfig:

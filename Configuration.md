@@ -16,22 +16,19 @@ metadata:
 
 spec:
   size: 2
-  build: aerospike/aerospike-server-enterprise:4.7.0.10
-
+  image: aerospike/aerospike-server-enterprise:4.8.0.6
   rackConfig:
     namespaces:
       - test
-    racks: 
+    racks:
       - id: 1
-        zone: us-central1-b
+        # Change to the zone for your k8s cluster.
+        zone: us-west1-a
+        # nodeName: kubernetes-minion-group-qp3m
         aerospikeConfig:
           service:
             proto-fd-max: 18000
-          namespace:
-            - name: test
-              storage-engine:
-                device:
-                  - /dev/nvme0n2	/dev/sdf2
+        # rack level storage, used by pods of this rack
         storage:
           filesystemVolumePolicy:
             initMethod: deleteFiles
@@ -39,43 +36,35 @@ spec:
           blockVolumePolicy:
             cascadeDelete: true
           volumes:
-            - path: /opt/aerospike
-              storageClass: ssd
+            - storageClass: ssd
+              path: /opt/aerospike
               volumeMode: filesystem
               sizeInGB: 1
-            - path: /dev/nvme0n2
-              storageClass: local-ssd
-              volumeMode: block
-              sizeInGB: 5
-            - path: /dev/sdf2
+            - path: /opt/aerospike/data
               storageClass: ssd
-              volumeMode: block
-              sizeInGB: 5
+              volumeMode: filesystem
+              sizeInGB: 3
       - id: 2
-        zone: us-central1-a
+        # Change to the zone for your k8s cluster.
+        zone: us-west1-a
+        # nodeName: kubernetes-minion-group-tft3
         aerospikeConfig:
           service:
-            proto-fd-max: 16000 
+            proto-fd-max: 16000
 
   storage:
     filesystemVolumePolicy:
+      cascadeDelete: true
       initMethod: deleteFiles
-      cascadeDelete: true
-    blockVolumePolicy:
-      cascadeDelete: true
     volumes:
-      - path: /opt/aerospike
-        storageClass: ssd
+      - storageClass: ssd
+        path: /opt/aerospike
         volumeMode: filesystem
         sizeInGB: 1
-      - path: /dev/nvme0n1
-        storageClass: local-ssd
-        volumeMode: block
-        sizeInGB: 5
-      - path: /dev/sdf
+      - path: /opt/aerospike/data
         storageClass: ssd
-        volumeMode: block
-        sizeInGB: 5
+        volumeMode: filesystem
+        sizeInGB: 3
 
   multiPodPerHost: true
 
@@ -96,18 +85,25 @@ spec:
       feature-key-file: /etc/aerospike/secret/features.conf
     security:
       enable-security: true
-    namespace:
+    namespaces:
       - name: test
         memory-size: 3000000000
-        replication-factor: 2
+        replication-factor: 1
         storage-engine:
-          device:
-            - /dev/nvme0n1	/dev/sdf
+          files:
+            - /opt/aerospike/data/test.dat
+          filesize: 2000000000
+          data-in-memory: true
+      - name: testMem
+        memory-size: 3000000000
+        replication-factor: 1
+        storage-engine: memory
 
   resources:
     requests:
       memory: 2Gi
       cpu: 200m
+
 
 ```
 
@@ -133,7 +129,7 @@ The fields are described below
 | Field                 | Required | Type      | Default | Update allowed | Require RollingRestart | Description    |
 |-----------------------|----------|-----------|---------|----------------|------------------------|----------------|
 | size                  | Yes      | Integer   |         | Yes | No   | The size/number of Aerospike node pods to run for this cluster.                                                                                                                                |
-| build                 | Yes      | String    |         | Yes | Yes  | The official Aerospike Enterprise Server docker image to use for the node in the cluster.                                                                                                      |
+| image                 | Yes      | String    |         | Yes | Yes  | The official Aerospike Enterprise Server docker image to use for the node in the cluster.                                                                                                      |
 | resources             | Yes      | Structure |         | Yes | Yes  | Configures the memory and CPU to use for the Aerospike server container.                                                                                                                       |
 | validationPolicy      | No       | Structure |         | Yes | No   | Configures the custom resource validation. See [Validation Policy](#validation-policy) for details.                                                                                                                       |
 | storage               | No       | Structure |         | Yes | No   | Required for persistent namespaces and for Aerospike [work directory](https://www.aerospike.com/docs/reference/configuration/index.html#work-directory), unless the validation policy skips validating persistence of the work directory. See [Storage](#storage) for details.                                                                               |
@@ -150,10 +146,10 @@ This section configures the policy for validating the cluster CR.
 
 The fields in this structure are
 
-| Field                 | Required | Type              | Default | Update allowed | Description |
-|-----------------------|----------|-------------------|---------|----------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| skipWorkDirValidate              | No      | Boolean            | false        | Yes | If true skips validating that the Aerospike work directory is stored on a persistent volume.                                                                                      |
-| skipXdrDlogFileValidate          | No      | Boolean            | false        | Yes | If true skips validating that the XDR digest log is stored on a persistent volume.                                                                                      |
+| Field2                   | Required | Type    | Default | Update allowed | Description|
+| ---                     | ---      | ---     | ---     | ---            | ---        |
+| skipWorkDirValidate     | No       | Boolean | false   | Yes            | If true skips validating that the Aerospike work directory is stored on a persistent volume. |
+| skipXdrDlogFileValidate | No       | Boolean | false   | Yes            | If true skips validating that the XDR digest log is stored on a persistent volume.           |
 
 
 ## Storage
@@ -242,163 +238,19 @@ Configures the name of the secret to use and mount path to mount the secret file
 | mountPath             | Yes      | String    |         | Yes | The path where the secret files will be mounted in the container. |
 
 ## Aerospike Config
-
-Provides the Aerospike Server configuration to use for the server process. It is a yaml form for specifying the configuration in **aerospike.conf** file.
-
-### Aerospike Config .conf to yaml rules
-
-Basic rules:
-  - Sections which represent map in .conf file can be directly translated to map in .yaml file. e.g. service, security section etc.
-    
-    .conf file
-    ```sh
-    service {
-      service-threads 4                
-      proto-fd-max 15000
-    } 
-    ```
-    .yaml file
-    ```yaml
-    service:
-      service-threads: 4
-      proto-fd-max: 15000
-    ```
-
-  - Sections which can have multiple entry in .conf like `namespace`, `datacenter` will be translated to list of maps in .yaml file. Section_entry_name (e.g. Section_entry_name in  `namespace test` section will be `test` ) will be added as map element (`name`: `Section_entry_name`) in translated map in .yaml.
-    
-    .conf file
-    ```sh
-    namespace test {
-        replication-factor 2
-        memory-size 4G
-        storage-engine device {
-                file /opt/aerospike/data/test.dat
-                filesize 4G
-                data-in-memory true 
-        }
-    }
-    namespace bar {
-        replication-factor 2
-        memory-size 4G
-        storage-engine memory      
-    } 
-    ```
-    .yaml file
-    ```yaml
-    namespace:
-      - name: test
-        replication-factor: 2
-        memory-size: 4294967296
-        storage-engine:
-          file:
-            - /opt/aerospike/data/test.dat
-          filesize: 4294967296
-          data-in-memory: true
-      - name: bar
-        replication-factor: 2
-        memory-size: 4294967296
-        storage-engine: memory        
-    ```  
-Complete sample:
-
-aerospike.conf
-```sh
-
-service {                # Tuning parameters and process owner
-    proto-fd-max 15000
-}               
-
-security {               # (Optional, Enterprise Edition only) to enable 
-                         # ACL on the cluster
-    enable-security true
-}
-
-logging {               # Logging configuration
-    console {
-        context any info
-    }
-    file /var/log/aerospike/aerospike.log {
-        context any info
-    }
-}               
-
-xdr {                    # (Optional, Enterprise Edition only) Configure
-                         # Cross-Datacenter Replication
-    enable-xdr true # Globally enable/disable XDR on local node.
-    xdr-digestlog-path /opt/aerospike/digestlog 5G # Track digests to be shipped.
-    xdr-compression-threshold 1000
-    datacenter REMOTE_DC_1 {
-            dc-node-address-port 172.68.17.123 3000
-            dc-security-config-file /etc/aerospike/secret/security_credentials_DC1.txt
-    }
-}
-
-namespace test {       # Define namespace record policies and storage engine
-    enable-xdr true
-    xdr-remote-datacenter REMOTE_DC_1
-    replication-factor 2
-    memory-size 4G
-    storage-engine device {
-            file /opt/aerospike/data/test.dat
-            filesize 4G
-            data-in-memory true # Store data in memory in addition to file.
-    }
-}
-
-mod-lua {                # location of UDF modules
-    user-path /opt/aerospike/usr/udf/lua  
-}
-```
-
-aerospike.yaml
-```yaml
-  aerospikeConfig:
-    service:
-      proto-fd-max: 15000
-
-    security:
-      enable-security: true
-    
-    logging:
-      - name: console
-        any: info
-      - name: /var/log/aerospike/aerospike.log
-        any: info
-    
-    xdr:
-      enable-xdr: true
-      xdr-digestlog-path: /opt/aerospike/xdr/digestlog 5G
-      xdr-compression-threshold: 1000
-      datacenter:
-        - name: REMOTE_DC_1
-          dc-node-address-port: "172.68.17.123 3000"
-          dc-security-config-file: /etc/aerospike/secret/security_credentials_DC1.txt
-
-    namespace:
-      - name: test
-        enable-xdr: true
-        xdr-remote-datacenter: REMOTE_DC_1
-        replication-factor: 2
-        memory-size: 4294967296
-        storage-engine:
-          file:
-            - /opt/aerospike/data/test.dat
-          filesize: 4294967296
-          data-in-memory: true # Store data in memory in addition to file.
-    
-    mod-lua:
-      user-path: /opt/aerospike/usr/udf/lua
-```
-Config .yaml files are based on json schema of aerospike.conf file. Different Aerospike Server versions have may have different aerospike.conf and their json representations. These .yaml file can also be created with the help of aerospike.conf json schemas. Please check [config-schemas](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/docs/config-schemas) for JSON schemas for all supported versions.
+The YAML form of Aerospike server configuration.
+See [Aerospike Configuration](Aerospike-configuration) for detail.
 
 ## Rack Config
 
-Configures the operator to deploy rack aware Aerospike cluster. Pods will be deployed in given racks based on given configuration. To know more about aerospike rack aware feature, See [Aerospike Rack Awareness](https://www.aerospike.com/docs/architecture/rack-aware.html)
+Configures the operator to deploy rack aware Aerospike cluster. Pods will be deployed in given racks based on given configuration.
 
 | Field                 | Required | Type                | Default | Update allowed | Require RollingRestart | Description   |
 |-----------------------|----------|---------------------|---------|----------------|------------------------|---------------|
 | namespaces            | No       | List of Strings     |         | Yes            | Yes | List of Aerospike namespaces for which rack feature will be enabled. |
 | racks                 | Yes      | List of structures  |         | Yes            |     | List of [racks](#rack) |
+
+See [Rack aware](Rack-awareness) for details.
 
 ### Rack
 
@@ -419,7 +271,7 @@ Rack specifies single rack config
 Local rack AerospikeConfig patch will be merged with common global base AerospikeConfig using given rules.
 
   - New elements from the patch configMap then it will be added in base configMap
-  - Base element will be replaced with new patch element if 
+  - Base element will be replaced with new patch element if
     - Element value type is changed
     - Element value is primitive type and updated
     - Element value is primitive list type and updated
@@ -433,7 +285,7 @@ Rack local aerospikeConfig and common global aerospikeConfig
 
 ```yaml
   rackConfig:
-    racks: 
+    racks:
         aerospikeConfig:
           service:
             proto-fd-max: 18000
