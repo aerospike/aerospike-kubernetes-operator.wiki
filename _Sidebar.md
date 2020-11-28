@@ -1,13 +1,18 @@
 ![Aerospike Kubernetes Operator](https://raw.githubusercontent.com/wiki/aerospike/aerospike-kubernetes-operator/images/logo.png?token=ACEZOCXVZKCGOAPBJCLGI5S6WMPPY)
 
-# 
+#
 
 - [[Home]]
 - [Deploy operator](Deploy-operator)
 - [Deploy Aerospike cluster](Deploy-Aerospike-cluster)
 - [Connecting to the Aerospike cluster](Connecting-to-the-Aerospike-cluster)
-- [[Configuration]]
 - [[Limitations]]
+
+### Configuration
+- [[Configuration]]
+- [Aerospike configuration](Aerospike-configuration)
+- [Rack Awareness](Rack-awareness)
+
 
 ### Management
 - [Scale up/down](Scaling)
