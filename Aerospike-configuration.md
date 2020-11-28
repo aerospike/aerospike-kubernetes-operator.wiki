@@ -24,13 +24,13 @@ Memory, file, devices sizes in the YAML format are integers and need to be speic
 
 .conf
 ```sh
-4G
-400M
+memory-size 4G
+memory-size 400M
 ```
 yaml
 ```yaml
-4294967296 #4G
-419430400  # 400M
+memory-size: 4294967296 #4G
+memory-size: 419430400  # 400M
 ```
 
 ## Lists of simple values
