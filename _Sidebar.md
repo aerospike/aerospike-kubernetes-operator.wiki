@@ -21,15 +21,15 @@
 
 ### Storage
 - [Provisioning](Storage-provisioning)
+- [Scaling namespace storage](Scaling-namespace-storage)
+
+### Storage examples
 - [Data in memory](Data-in-memory)
 - [Data on SSD](Data-on-SSD)
 - [HDD storage with data in index](HDD-storage-with-data-in-index)
 - [HDD storage with data in memory](HDD-storage-with-data-in-memory)
 - [Shadow device](Shadow-device)
 
-### Rack Awareness
-- [Setting Rack Awareness](Rack-awareness)
-- [Scaling namespace storage](Scaling-namespace-storage)
 
 ### Security
 - [[TLS]]
