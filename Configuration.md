@@ -239,7 +239,7 @@ Configures the name of the secret to use and mount path to mount the secret file
 
 ## Aerospike Config
 The YAML form of Aerospike server configuration.
-See [Aerospike Config](Aerospike-config) for detail.
+See [Aerospike Configuration](Aerospike-configuration) for detail.
 
 ## Rack Config
 

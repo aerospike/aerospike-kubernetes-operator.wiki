@@ -12,7 +12,7 @@ $ kubectl create secret generic aerospike-secret --from-file=deploy/secrets -n a
 ## Create the TLS specific Aerospike configuration.
 TLS specific config for aerospike cluster CR file.
 
-```
+```yaml
   aerospikeConfigSecret:
     secretName: aerospike-secret
     mountPath:  /etc/aerospike/secret

@@ -47,7 +47,7 @@ Ensure that the aerospike-kubernetes-operator creates a [StatefulSet](https://ku
 ```sh
 $ kubectl get statefulset -n aerospike
 NAME      READY   AGE
-aerocluster   2/2     24s
+aerocluster-0   2/2     24s
 ```
 
 Check the pods to confirm the status. This step may take time as the pod's provision resources, initialize, and are ready. Please wait for the pods to switch to the running state.
@@ -55,8 +55,8 @@ Check the pods to confirm the status. This step may take time as the pod's provi
 ```sh
 $ kubectl get pods -n aerospike
 NAME          READY   STATUS      RESTARTS   AGE
-aerocluster-0     1/1     Running     0          48s
-aerocluster-1     1/1     Running     0          48s
+aerocluster-0-0     1/1     Running     0          48s
+aerocluster-0-1     1/1     Running     0          48s
 ```
 
 ## Next

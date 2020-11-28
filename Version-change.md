@@ -3,7 +3,7 @@ For this example assume that cluster is deployed using a file named `aerospike-c
 ## Change the build
 Change the `spec.build` field in the aerocluster CR to the desired Aerospike enterprise server docker image.
 
-```sh
+```yaml
 apiVersion: aerospike.com/v1alpha1
 kind: AerospikeCluster
 metadata:
@@ -28,10 +28,10 @@ The pods will undergo a rolling restart.
 ```sh
 $ kubectl get pods -n aerospike
 NAME          READY   STATUS              RESTARTS   AGE
-aerocluster-0     1/1     Running         0          3m6s
-aerocluster-1     1/1     Running         0          3m6s
-aerocluster-2     1/1     Running         0          30s
-aerocluster-3     1/1     Terminating     0          30s
+aerocluster-0-0     1/1     Running         0          3m6s
+aerocluster-0-1     1/1     Running         0          3m6s
+aerocluster-0-2     1/1     Running         0          30s
+aerocluster-0-3     1/1     Terminating     0          30s
 ```
 After all the pods have restarted, use kubectl describe to get the status of the cluster. Check `Build` for all Nodes.
 ```sh

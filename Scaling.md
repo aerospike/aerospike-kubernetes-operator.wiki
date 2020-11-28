@@ -3,7 +3,7 @@ For this example assume that cluster is deployed using a file named `aerospike-c
 ## Change the size
 Change the `spec.size` field in the yaml file to scale up/down the cluster.
 
-```sh
+```yaml
 apiVersion: aerospike.com/v1alpha1
 kind: AerospikeCluster
 metadata:
@@ -26,8 +26,8 @@ $ kubectl apply -f aerospike-cluster.yaml
 ```sh
 $ kubectl get pods -n aerospike
 NAME          READY   STATUS      RESTARTS   AGE
-aerocluster-0     1/1     Running     0          3m6s
-aerocluster-1     1/1     Running     0          3m6s
-aerocluster-2     1/1     Running     0          30s
-aerocluster-3     1/1     Running     0          30s
+aerocluster-0-0     1/1     Running     0          3m6s
+aerocluster-0-1     1/1     Running     0          3m6s
+aerocluster-0-2     1/1     Running     0          30s
+aerocluster-0-3     1/1     Running     0          30s
 ```
