@@ -1,7 +1,7 @@
 ## Port access
-When the Aerospike cluster is deployed in single pod per kubernetes host mode, port `3000 (service port)` and `4333 (tls port)` should be open for client and tools access on all kubernetes hosts.
+When the Aerospike cluster is deployed in single pod per Kubernetes host mode, port `3000 (service port)` and `4333 (tls port)` should be open for client and tools access on all Kubernetes hosts.
 
-When aerospike cluster is deployed in multiple pod per kubernetes host node, port-range `(30000–32767)` should be open for client and tools access on all kubernetes hosts.
+When aerospike cluster is deployed in multiple pod per Kubernetes host node, port-range `(30000–32767)` should be open for client and tools access on all Kubernetes hosts.
 
 Configure the firewall rules for the Kubernetes cluster accordingly.
 
@@ -87,14 +87,14 @@ Status:
 ```
 
 ## Connecting to the cluster
-When connecting from outside the Kubernetes cluster network, you need to to use the host external IPs. By default the operator configures access endpoints to use kubernetes host internal IPs and alternate acces endpoints to use host external IPs.
+When connecting from outside the Kubernetes cluster network, you need to to use the host external IPs. By default the operator configures access endpoints to use Kubernetes host internal IPs and alternate acces endpoints to use host external IPs.
 
-Please refer to [network policy](Configuration#network-policy) for details
+Please refer to [network policy](Configuration#network-policy) configuration for details.
 
 From the example output for pod aerocluster-0-0 alternate access endpoint in 34.70.193.192:31312
 
 ### With client
-To use a client from outside the kubernetes network using external IPs set the following for the client policy using appropriate client API.
+To use a client from outside the Kubernetes network using external IPs set the following for the client policy using appropriate client API.
 ```yaml
 host: 34.70.193.192
 port: :31312
@@ -103,7 +103,7 @@ password: admin123 # based on the configured secret
 use-services-alternate: true
 ```
 
-To use asadm from within the kubernetes network run
+To use asadm from within the Kubernetes network run
 ```sh
 host: 10.128.15.225
 port: :31312
@@ -113,12 +113,12 @@ use-services-alternate: false
 ```
 
 ### With asadm
-To use asadm from outside the kubernetes network run
+To use asadm from outside the Kubernetes network run
 ```sh
 $ asadm -h 34.70.193.192:31312 -U admin -P admin123 --services-alternate
 ```
 
-To use asadm from within the kubernetes network run
+To use asadm from within the Kubernetes network run
 ```sh
 $ asadm -h 10.128.15.225:31312 -U admin -P admin123
 ```
