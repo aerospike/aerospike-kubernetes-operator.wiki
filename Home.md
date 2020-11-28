@@ -18,7 +18,10 @@ Supported cloud providers
 Supported Aerospike versions
  * 4.6.* to 5.0.*
 
-
+Supported K8s version
+ * Client 1.6+
+ * Server 1.6+
+ 
 ## Get started
  * [Deploy the operator](Deploy-operator)
  * [Deploy an Aerospike cluster](Deploy-Aerospike-cluster)
