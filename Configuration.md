@@ -166,10 +166,10 @@ The fields in this structure are
 
 | Field                   | Required | Type    | Default | Description|
 | ---                     | ---      | ---     | ---     |  ---        |
-| access     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike access endpoint.|
-| alternateAccess     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike alternate access endpoint.|
-| tlsAccess     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike TLS access endpoint.|
-| tlsAlternateAccess     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike TLS alternate endpoint.|
+| access     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small> <small><span style="background-color:   #fadbd8  ">Rolling restart</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike access endpoint.|
+| alternateAccess     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small> <small><span style="background-color:   #fadbd8  ">Rolling restart</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike alternate access endpoint.|
+| tlsAccess     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small> <small><span style="background-color:   #fadbd8  ">Rolling restart</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike TLS access endpoint.|
+| tlsAlternateAccess     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small> <small><span style="background-color:   #fadbd8  ">Rolling restart</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike TLS alternate endpoint.|
 
 
 
