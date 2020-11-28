@@ -18,12 +18,12 @@ Create secrets to setup Aerospike authentication, TLS, and feature.conf. See [[T
 Aerospike secrets like TLS certificates, security credentials, and features.conf can be packaged in a single directory and converted to Kubernetes secrets like so
 
 ```sh
-$ kubectl create secret generic aerospike-secret --from-file=deploy/secrets -n aerospike
+$ kubectl  -n aerospike create secret generic aerospike-secret --from-file=deploy/secrets
 ```
 
 Create a secret containing the password for Aerospike cluster admin user by passing the password from the command line.
 ```sh
-$ kubectl create secret generic auth-secret --from-literal=password='admin123' -n aerospike
+$ kubectl  -n aerospike create secret generic auth-secret --from-literal=password='admin123'
 ```
 
 ## Create Aerospike cluster Custom Resource (CR)

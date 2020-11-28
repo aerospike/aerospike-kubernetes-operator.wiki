@@ -8,7 +8,7 @@ Configure the firewall rules for the Kubernetes cluster accordingly.
 Also see [[Configuration]] file for the use of `multiPodPerHost` setting.
 
 ## Obtain the Aerospike node endpoints
-Use kubectl describe to get status of the cluster. The **Status > Nodes*** section provides nodewise access address, access port and tls name (if configured) to be used to access the cluster.
+Use kubectl describe to get status of the cluster. The **Status > Pods*** section provides pod wise access, alternate access, TLS access and TLS alternate access endpoints as well as TLS name (if TLS is configured) to be used to access the cluster.
 
 ```sh
 $ kubectl -n aerospike describe aerospikecluster aerocluster
@@ -16,78 +16,109 @@ Name:         aerocluster
 Namespace:    aerospike
 Labels:       <none>
 Annotations:  API Version:  aerospike.com/v1alpha1
+API Version:  aerospike.com/v1alpha1
 Kind:         AerospikeCluster
-Metadata:
-  Creation Timestamp:  2020-04-13T22:22:32Z
-  Generation:          4
-  Managed Fields:
-    API Version:  aerospike.com/v1alpha1
-    Fields Type:  FieldsV1
-    fieldsV1:
-      f:status:
-        f:nodes:
-        f:size:
-    Manager:      aerospike-kubernetes-operator
-    Operation:    Update
-    Time:         2020-04-13T22:27:12Z
-
- .
- .
- .
-
+.
+.
+.
 Status:
   Aerospike Access Control:
-    Roles:
-      Read - Only:
-        Privileges:
-          read
     Users:
-      Admin:
-        Roles:
-          sys-admin
-          user-admin
-        Secret Name:  auth-secret
-  
+      Name:  admin
+      Roles:
+        sys-admin
+        user-admin
+      Secret Name:  auth-secret
   Aerospike Config:
     Logging:
-      Any:   info
-      Name:  /var/log/aerospike/aerospike.log
-      Any:   info
-      Name:  console
-    Namespace:
+      Any:         info
+      Clustering:  debug
+      Name:        /var/log/aerospike/aerospike.log
+      Any:         info
+      Name:        console
+    Namespaces:
       Memory - Size:         3000000000
       Name:                  test
       Replication - Factor:  2
       Storage - Engine:      memory
+.
+.
+.
+  Pods:
+    aerocluster-0-0:
+      Aerospike:
+        Access Endpoints:
+          10.128.15.225:31312
+        Alternate Access Endpoints:
+          34.70.193.192:31312
+        Cluster Name:  aerocluster
+        Node ID:       0a0
+        Tls Access Endpoints:
+        Tls Alternate Access Endpoints:
+        Tls Name:
+      Host External IP:  34.70.193.192
+      Host Internal IP:  10.128.15.225
+      Image:             aerospike/aerospike-server-enterprise:5.2.0.7
+      Initialized Volume Paths:
+        /opt/aerospike
+      Pod IP:        10.0.4.6
+      Pod Port:      3000
+      Service Port:  31312
+    aerocluster-0-1:
+      Aerospike:
+        Access Endpoints:
+          10.128.15.226:30196
+        Alternate Access Endpoints:
+          35.192.88.52:30196
+        Cluster Name:  aerocluster
+        Node ID:       0a1
+        Tls Access Endpoints:
+        Tls Alternate Access Endpoints:
+        Tls Name:
+      Host External IP:  35.192.88.52
+      Host Internal IP:  10.128.15.226
+      Image:             aerospike/aerospike-server-enterprise:5.2.0.7
+      Initialized Volume Paths:
+        /opt/aerospike
+      Pod IP:        10.0.5.8
+      Pod Port:      3000
+      Service Port:  30196
 
-  .
-  .
-  .
+```
 
-  Nodes:
-    Build:         4.7.0.10
-    Cluster Name:  aerocluster
-    Ip:            192.168.1.34
-    Node ID:       A0
-    Port:          31702
-    Tlsname:
-    Build:         4.7.0.10
-    Cluster Name:  aerocluster
-    Ip:            192.168.1.34
-    Node ID:       A1
-    Port:          30352
-    Tlsname:
-    Build:         4.7.0.10
-    Cluster Name:  aerocluster
-    Ip:            192.168.1.34
-    Node ID:       A2
-    Port:          31994
-    Tlsname:
-  Resources:
-    Requests:
-      Cpu:     200m
-      Memory:  1Gi
-  Size:        3
-Events:        <none>
+## Connecting to the cluster
+When connecting from outside the Kubernetes cluster network, you need to to use the host external IPs. By default the operator configures access endpoints to use kubernetes host internal IPs and alternate acces endpoints to use host external IPs.
 
+Please refer to ####configuring network policy for details
+
+From the example output for pod aerocluster-0-0 alternate access endpoint in 34.70.193.192:31312
+
+### With client
+To use a client from outside the kubernetes network using external IPs set the following for the client policy using appropriate client API.
+```yaml
+host: 34.70.193.192
+port: :31312
+username: admin
+password: admin123 # based on the configured secret
+use-services-alternate: true
+```
+
+To use asadm from within the kubernetes network run
+```sh
+host: 10.128.15.225
+port: :31312
+username: admin
+password: admin123 # based on the configured secret
+use-services-alternate: false
+```
+
+### With asadm
+To use asadm from outside the kubernetes network run
+```sh
+$ asadm -h 34.70.193.192:31312 -U admin -P admin123 --services-alternate
+```
+
+To use asadm from within the kubernetes network run
+```sh
+$ asadm -h 10.128.15.225:31312 -U admin -P admin123
 ```

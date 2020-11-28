@@ -132,6 +132,7 @@ The fields are described below
 | image <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small> <small><span style="background-color:   #fadbd8  ">Rolling restart</span></small>| Yes      | String    |          | The official Aerospike Enterprise Server docker image to use for the node in the cluster.                                                                                                      |
 | resources <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small> <small><span style="background-color:   #fadbd8  ">Rolling restart</span></small>| Yes      | Structure |         | Configures the memory and CPU to use for the Aerospike server container.                                                                                                                       |
 | validationPolicy  <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Structure |         |  Configures the custom resource validation. See [Validation Policy](#validation-policy) for details.                                                                                                                       |
+| aerospikeNetworkPolicy  <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small> <small><span style="background-color:   #fadbd8  ">Rolling restart</span></small>| No       | Structure |         |  Configures IP and port types used for access. See [Network Policy](#network-policy) for details.                                                                                                                       |
 | storage   <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Structure |         |  Required for persistent namespaces and for Aerospike [work directory](https://www.aerospike.com/docs/reference/configuration/index.html#work-directory), unless the validation policy skips validating persistence of the work directory. See [Storage](#storage) for details.                                                                               |
 | multiPodPerHost | No       | Boolean   |         | Indicates if this configuration should run multiple pods per Kubernetes cluster host.                                                                                                          |
 | aerospikeConfigSecret <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small> <small><span style="background-color:   #fadbd8  ">Rolling restart</span></small>| No       | Structure |         |  The names of the Kubernetes secret containing files containing sensitive data like licenses, credentials, and certificates.See [Aerospike Config Secret](#aerospike-config-secret) for details. |
@@ -150,6 +151,26 @@ The fields in this structure are
 | ---                     | ---      | ---     | ---     |  ---        |
 | skipWorkDirValidate     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Boolean | false   | If true skips validating that the Aerospike work directory is stored on a persistent volume. |
 | skipXdrDlogFileValidate <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Boolean | false   | If true skips validating that the XDR digest log is stored on a persistent volume.           |
+
+## Network Policy
+
+This section configures IP and port types used for access, alternate access, TLS access and TLS alternate access endpoints on the aeropsike cluster.
+
+Three types of endpoint configurations are supported.
+- pod - uses the kubernetes pod IP and Aerospike port that will work from other pods in the same Kubernetes cluster
+- hostInternal - uses the kubernetes cluster node's host IP and a mapped Aerospike port that will work from the VPC or internal network used by the Kubernetes cluster.
+- hostExternal - uses the kubernetes cluster node's host external/public IP and a mapped Aerospike port that should work even from outside the Kubernetes network.
+
+
+The fields in this structure are
+
+| Field                   | Required | Type    | Default | Description|
+| ---                     | ---      | ---     | ---     |  ---        |
+| access     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike access endpoint.|
+| alternateAccess     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike alternate access endpoint.|
+| tlsAccess     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike TLS access endpoint.|
+| tlsAlternateAccess     <br><small><span style="background-color:   #d6eaf8  ">Dynamic</span></small>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike TLS alternate endpoint.|
+
 
 
 ## Storage
