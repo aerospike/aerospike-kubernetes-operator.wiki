@@ -146,7 +146,7 @@ This section configures the policy for validating the cluster CR.
 
 The fields in this structure are
 
-| Field2                   | Required | Type    | Default | Update allowed | Description|
+| Field                   | Required | Type    | Default | Update allowed | Description|
 | ---                     | ---      | ---     | ---     | ---            | ---        |
 | skipWorkDirValidate     | No       | Boolean | false   | Yes            | If true skips validating that the Aerospike work directory is stored on a persistent volume. |
 | skipXdrDlogFileValidate | No       | Boolean | false   | Yes            | If true skips validating that the XDR digest log is stored on a persistent volume.           |
