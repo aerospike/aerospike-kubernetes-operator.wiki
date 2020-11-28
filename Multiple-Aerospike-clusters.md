@@ -1,12 +1,10 @@
-## Multicluster
-
 Operator is able to deploy multiple Aerospike clusters within a single k8s namespace or in multiple k8s namespaces. Operator can watch all the namespaces specified in its yaml file and reconcile clusters deployed in them.
 
-## Multicluster in a single k8s namespace
+## Multiple Aeropsike clusters in a single k8s namespace
 
 Deploying multiple clusters in a single namespace is as easy as deploying a single cluster. User has to just deploy another cluster with a cluster name (cluster object metadata name in cr.yaml file) which is not already registered in that namespace.
 
-## Multicluster in multiple k8s namespaces
+## Multiple Aeropsike clusters in multiple k8s namespaces
 
 Deplying multiple clusters in multiple namespaces require few steps to be followed
 
@@ -49,7 +47,7 @@ metadata:
   name: aerospike-cluster
   namespace: aerospike
 
-# Uncomment below service accounts for deploying clusters in additional namespaces 
+# Uncomment below service accounts for deploying clusters in additional namespaces
 ---
 # Service account used by the cluster pods to obtain pod metadata.
 apiVersion: v1
