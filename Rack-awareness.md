@@ -127,6 +127,84 @@ Rack also provide for setting local storage and aerospikeConfig. If local storag
               sizeInGB: 3
 ```
 
+## Merging AerospikeConfig
+
+Local rack AerospikeConfig patch will be merged with common global base AerospikeConfig using given rules.
+
+  - New elements from the patch configMap then it will be added to base configMap
+  - Base element will be replaced with a new patch element if
+    - Element value type is changed
+    - Element value is a primitive type and updated
+    - Element value is primitive list type and updated
+    - Element key is `storage-engine` and its storage-engine type has been changed. (storage-engine can be of `device`, `file`, and `memory` type.
+  - If element is of map type then patch and base elements will be recursively merged
+  - If elements are list of maps then new list elements in the patch list will be appended to the base list and corresponding entries will be merged using the same merge algorithm. Here the order of elements in the base list will be maintained. (corresponding entries are found by matching the special `name` key in maps. Here this list of maps is actually a map of map and main map keys are added in sub-map with key as `name` to convert map of maps to a list of maps).
+
+e.g.
+
+Rack local aerospikeConfig and common global aerospikeConfig
+
+```yaml
+  rackConfig:
+    racks:
+        aerospikeConfig:
+          service:
+            proto-fd-max: 18000
+          namespaces:
+            - name: test
+              storage-engine:
+                devices:
+                  - /dev/nvme0n2 /dev/sdf2
+            - name: bar
+              memory-size: 6000000000
+              storage-engine: memory
+.
+.
+.
+  aerospikeConfig:
+    service:
+      feature-key-file: /etc/aerospike/secret/features.conf
+    security:
+      enable-security: true
+    namespaces:
+      - name: test
+        memory-size: 3000000000
+        replication-factor: 2
+        storage-engine:
+          devices:
+            - /dev/nvme0n1 /dev/sdf
+      - name: bar
+        memory-size: 3000000000
+        replication-factor: 2
+        storage-engine:
+          devices:
+            - /dev/nvme0n10 /dev/sdf10
+```
+
+After merging rack local aerospikeConfig
+
+```yaml
+  aerospikeConfig:
+    service:
+      proto-fd-max: 18000
+      feature-key-file: /etc/aerospike/secret/features.conf
+    security:
+      enable-security: true
+    namespaces:
+      - name: test
+        memory-size: 3000000000
+        replication-factor: 2
+        # storage-engine type is not changed hence its merged recursively
+        storage-engine:
+          devices:
+            - /dev/nvme0n2 /dev/sdf2
+      - name: bar
+        memory-size: 6000000000
+        replication-factor: 2
+        # storage-engine type is changed hence its replaced
+        storage-engine: memory
+```
+
 ## Removing rack from config
 
 Remove the desired rack section in config yaml file under `rackConfig.racks` section and apply config file using kubectl.

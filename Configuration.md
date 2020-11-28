@@ -154,12 +154,12 @@ The fields in this structure are
 
 ## Network Policy
 
-This section configures IP and port types used for access, alternate access, TLS access and TLS alternate access endpoints on the aeropsike cluster.
+This section configures IP and port types used for access, alternate access, TLS access, and TLS alternate access endpoints on the Aeropsike cluster.
 
 Three types of endpoint configurations are supported.
-- pod - uses the kubernetes pod IP and Aerospike port that will work from other pods in the same Kubernetes cluster
-- hostInternal - uses the kubernetes cluster node's host IP and a mapped Aerospike port that will work from the VPC or internal network used by the Kubernetes cluster.
-- hostExternal - uses the kubernetes cluster node's host external/public IP and a mapped Aerospike port that should work even from outside the Kubernetes network.
+- pod - uses the Kubernetes pod IP and Aerospike port that will work from other pods in the same Kubernetes cluster
+- hostInternal - uses the Kubernetes cluster node's host IP and a mapped Aerospike port that will work from the VPC or internal network used by the Kubernetes cluster.
+- hostExternal - uses the Kubernetes cluster node's host external/public IP and a mapped Aerospike port that should work even from outside the Kubernetes network.
 
 
 The fields in this structure are
@@ -177,7 +177,7 @@ The fields in this structure are
 
 The storage section configures persistent volumes devices to provision and attach to the Aerospike cluster node container.
 
-This section is required by default for persisting the Aerospike [work directory](https://www.aerospike.com/docs/reference/configuration/index.html#work-directory). The working directory should be stored on a persistent storage to ensure pod restarts do not reset Aerospike server metadata files.
+This section is required by default for persisting the Aerospike [work directory](https://www.aerospike.com/docs/reference/configuration/index.html#work-directory). The working directory should be stored on persistent storage to ensure pod restarts do not reset Aerospike server metadata files.
 
 This section is also required for persisting Aerospike namespaces.
 
@@ -214,7 +214,7 @@ The fields are
 |-----------------------|----------|-----------|---------|----------------|
 | path | Yes     | String    |            |  The path on the pod where this block volume or filesystem volume will be attached. For block volumes, this will be the device path. For filesystem volumes, this will be the mount point.|
 | storageClass    | Yes     | String    |            |  The name of the storage class to use. |
-| volumeMode      | Yes     | Enum (filesystem. block) |         |  Specified the mode this volume should be created with. Filesystem mode creates a pre-formatted filesystem and mounts it at the specified path. Block mode creates a raw device and attaches it the device path specifed above.  |
+| volumeMode      | Yes     | Enum (filesystem. block) |         |  Specified the mode this volume should be created with. Filesystem mode creates a pre-formatted filesystem and mounts it at the specified path. Block mode creates a raw device and attaches it to the device path specified above.  |
 | sizeInGB        | Yes     | Integer  |             |  The size in GB (gigabytes) to provision for this device.|
 | initMethod <br><sub>`Dynamic`</sub>| No      | Enum     | none        |  Controls how this volume is initialized when the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
 | cascadeDelete  <br><sub>`Dynamic`</sub>| No      | Boolean  | false       |  CascadeDelete determines if the persistent volume is deleted after the pod this volume binds to is terminated and removed from the cluster |
@@ -251,7 +251,7 @@ Configures users to have for the aerospike cluster.
 
 ## Aerospike Config Secret
 
-Configures the name of the secret to use and mount path to mount the secret files on the container.
+Configures the name of the secret to use and the mount path to mount the secret files on the container.
 
 | Field                 | Required | Type      | Default | Description   |
 |-----------------------|----------|-----------|---------|---------------|
@@ -264,14 +264,14 @@ See [Aerospike Configuration](Aerospike-configuration) for detail.
 
 ## Rack Config
 
-Configures the operator to deploy rack aware Aerospike cluster. Pods will be deployed in given racks based on given configuration.
+Configures the operator to deploy rack aware Aerospike cluster. Pods will be deployed in given racks based on the given configuration.
 
 | Field                 | Required | Type                | Default |  Description   |
 |-----------------------|----------|---------------------|---------|----------------|
 | namespaces <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | List of Strings     |         | List of Aerospike namespaces for which rack feature will be enabled. |
 | racks <br><sub>`Dynamic`</sub>| Yes      | List of structures  |         |  List of [racks](#rack) |
 
-See [Rack aware](Rack-awareness) for details.
+See [Rack awareness](Rack-awareness) for details.
 
 ### Rack
 
@@ -280,90 +280,12 @@ Rack specifies single rack config
 | Field                 | Required | Type        | Default |  Description   |
 |-----------------------|----------|-------------|---------|----------------|
 | id                    | Yes     | Integer      |         |  Identifier for the rack. |
-| zone                  | No      | String       |         | Zone name for setting rack affinity. Rack pods will be deployed to given Zone. |
-| region                | No      | String       |         | Region name for setting rack affinity. Rack pods will be deployed to given Region. |
-| rackLabel             | No      | String       |         | Racklabel for setting rack affinity. Rack pods will be deployed in k8s nodes having rackLable `aerospike.com/rack-label: <rack-label>`. |
-| nodeName              | No      | String       |         | K8s Node name for setting rack affinity. Rack pods will be deployed in given k8s Node. |
+| zone                  | No      | String       |         | Zone name for setting rack affinity. Rack pods will be deployed to the given Zone. |
+| region                | No      | String       |         | Region name for setting rack affinity. Rack pods will be deployed to the given Region. |
+| rackLabel             | No      | String       |         | Rack label for setting rack affinity. Rack pods will be deployed in k8s nodes having rack label `aerospike.com/rack-label: <rack-label>`. |
+| nodeName              | No      | String       |         | K8s Node name for setting rack affinity. Rack pods will be deployed on the given k8s Node. |
 | aerospikeConfig  <br><sub>`Dynamic` **`Rolling restart`**</sub>| No      | Structure    |         | This local [AerospikeConfig](#aerospike-config) is a patch, which will be merged recursively with common global AerospikeConfig and will be used for this Rack. See [merging AerospikeConfig](#merging-aerospike-config). If this AerospikeConfig is not given then global AerospikeConfig will be used. |
 | storage  <br><sub>`Dynamic`</sub>| No      | Structure     | | This local [Storage](#storage) specify persistent storage to use for the pods in this rack. If this Storage is not given then global Storage will be used.|
-
-#### Merging AerospikeConfig
-
-Local rack AerospikeConfig patch will be merged with common global base AerospikeConfig using given rules.
-
-  - New elements from the patch configMap then it will be added in base configMap
-  - Base element will be replaced with new patch element if
-    - Element value type is changed
-    - Element value is primitive type and updated
-    - Element value is primitive list type and updated
-    - Element key is `storage-engine` and its storage-engine type has been changed. (storage-engine can be of `device`, `file` and `memory` type.
-  - If element are of map type then patch and base elements will be recursively merged
-  - If element are list of map then new list elements in patch list will be appended to base list and corresponding entries will be merged using the same merge algorithm. Here order of elements in base list will be maintained. (corresponding etries are found by matching special `name` key in maps. Here this list of map is actually a map of map and main map keys are added in sub-map with key as `name` to convert map of map to list of map).
-
-e.g.
-
-Rack local aerospikeConfig and common global aerospikeConfig
-
-```yaml
-  rackConfig:
-    racks:
-        aerospikeConfig:
-          service:
-            proto-fd-max: 18000
-          namespaces:
-            - name: test
-              storage-engine:
-                devices:
-                  - /dev/nvme0n2 /dev/sdf2
-            - name: bar
-              memory-size: 6000000000
-              storage-engine: memory
-.
-.
-.
-  aerospikeConfig:
-    service:
-      feature-key-file: /etc/aerospike/secret/features.conf
-    security:
-      enable-security: true
-    namespaces:
-      - name: test
-        memory-size: 3000000000
-        replication-factor: 2
-        storage-engine:
-          devices:
-            - /dev/nvme0n1 /dev/sdf
-      - name: bar
-        memory-size: 3000000000
-        replication-factor: 2
-        storage-engine:
-          devices:
-            - /dev/nvme0n10 /dev/sdf10
-```
-
-After merging rack local aerospikeConfig
-
-```yaml
-  aerospikeConfig:
-    service:
-      proto-fd-max: 18000
-      feature-key-file: /etc/aerospike/secret/features.conf
-    security:
-      enable-security: true
-    namespaces:
-      - name: test
-        memory-size: 3000000000
-        replication-factor: 2
-        # storage-engine type is not changed hence its merged recursively
-        storage-engine:
-          devices:
-            - /dev/nvme0n2 /dev/sdf2
-      - name: bar
-        memory-size: 6000000000
-        replication-factor: 2
-        # storage-engine type is changed hence its replaced
-        storage-engine: memory
-```
 
 ## Next
 
