@@ -36,13 +36,13 @@ Storage specific config for aerospike cluster CR file.
       feature-key-file: /etc/aerospike/secret/features.conf
     security:
       enable-security: true
-    namespace:
+    namespaces:
       - name: test
         memory-size: 3000000000
         replication-factor: 2
         storage-engine:
-          device:
-            - /dev/nvme0n1	/dev/sdf
+          devices:
+            - /dev/nvme0n1 /dev/sdf
 ```
 Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples/shadow_device_cluster_cr.yaml).
 

@@ -12,12 +12,12 @@ metadata:
 
 spec:
   size: 2
-  build: aerospike/aerospike-server-enterprise:4.7.0.10
+  image: aerospike/aerospike-server-enterprise:4.7.0.10
 
   rackConfig:
     namespaces:
       - test
-    racks: 
+    racks:
       - id: 1
         zone: us-central1-b
         storage:
@@ -26,18 +26,18 @@ spec:
               storageClass: ssd
               volumeMode: block
               sizeInGB: 5
-  
+
   aerospikeConfig:
     service:
       feature-key-file: /etc/aerospike/secret/features.conf
     security:
       enable-security: true
-    namespace:
+    namespaces:
       - name: test
         memory-size: 6000000000
         replication-factor: 2
         storage-engine:
-          device:
+          devices:
             - /dev/sdf
 .
 .
@@ -57,12 +57,12 @@ metadata:
 
 spec:
   size: 2
-  build: aerospike/aerospike-server-enterprise:4.7.0.10
+  image: aerospike/aerospike-server-enterprise:4.7.0.10
 
   rackConfig:
     namespaces:
       - test
-    racks: 
+    racks:
       # Added new rack with id: 2. Old rack with id: 1 is removed
       - id: 2
         zone: us-central1-b
@@ -72,18 +72,18 @@ spec:
               storageClass: ssd
               volumeMode: block
               sizeInGB: 8
-  
+
   aerospikeConfig:
     service:
       feature-key-file: /etc/aerospike/secret/features.conf
     security:
       enable-security: true
-    namespace:
+    namespaces:
       - name: test
         memory-size: 10000000000
         replication-factor: 2
         storage-engine:
-          device:
+          devices:
             - /dev/sdf
 .
 .

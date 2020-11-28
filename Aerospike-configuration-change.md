@@ -12,7 +12,7 @@ metadata:
   namespace: aerospike
 spec:
   size: 2
-  build: aerospike/aerospike-server-enterprise:4.7.0.10
+  image: aerospike/aerospike-server-enterprise:4.7.0.10
   aerospikeConfig:
     service:
       proto-fd-max: 15000

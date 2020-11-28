@@ -46,12 +46,12 @@ Rack specific config for aerospike cluster CR file.
       feature-key-file: /etc/aerospike/secret/features.conf
     security:
       enable-security: true
-    namespace:
+    namespaces:
       - name: test
         memory-size: 3000000000
         replication-factor: 1
         storage-engine:
-          file:
+          files:
             - /opt/aerospike/data/test.dat
           filesize: 2000000000
           data-in-memory: true

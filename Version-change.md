@@ -1,7 +1,7 @@
 For this example assume that cluster is deployed using a file named `aerospike-cluster.yaml`.
 
-## Change the build
-Change the `spec.build` field in the aerocluster CR to the desired Aerospike enterprise server docker image.
+## Change the image
+Change the `spec.image` field in the aerocluster CR to the desired Aerospike enterprise server docker image.
 
 ```yaml
 apiVersion: aerospike.com/v1alpha1
@@ -11,7 +11,7 @@ metadata:
   namespace: aerospike
 spec:
   size: 2
-  build: aerospike/aerospike-server-enterprise:4.7.0.10
+  image: aerospike/aerospike-server-enterprise:4.7.0.10
   .
   .
 ```
@@ -33,7 +33,7 @@ aerocluster-0-1     1/1     Running         0          3m6s
 aerocluster-0-2     1/1     Running         0          30s
 aerocluster-0-3     1/1     Terminating     0          30s
 ```
-After all the pods have restarted, use kubectl describe to get the status of the cluster. Check `Build` for all Nodes.
+After all the pods have restarted, use kubectl describe to get the status of the cluster. Check `image` for all Pods.
 ```sh
 $ kubectl -n aerospike describe aerospikecluster aerocluster
 Name:         aerocluster
@@ -44,8 +44,24 @@ Kind:         AerospikeCluster
 Status:
   .
   .
-  Nodes:
-    Build:         4.7.0.11
-    Ip:            192.168.1.34
-    Port:          31702
+  Pods:
+    aerocluster-0-0:
+      Aerospike:
+        Access Endpoints:
+          10.128.15.225:31312
+        Alternate Access Endpoints:
+          34.70.193.192:31312
+        Cluster Name:  aerocluster
+        Node ID:       0a0
+        Tls Access Endpoints:
+        Tls Alternate Access Endpoints:
+        Tls Name:
+      Host External IP:  34.70.193.192
+      Host Internal IP:  10.128.15.225
+      Image:             aerospike/aerospike-server-enterprise:4.7.0.10
+      Initialized Volume Paths:
+        /opt/aerospike
+      Pod IP:        10.0.4.6
+      Pod Port:      3000
+      Service Port:  31312
 ```

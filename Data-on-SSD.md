@@ -6,30 +6,30 @@ For more details, visit [configuration of SSD Storage Engine](https://www.aerosp
 Following is the Storage specific config for aerospike cluster CR file.
 
 ```yaml
-  storage:                                                                                                
-    volumes:                                                                                              
-      - storageClass: ssd                                                                                 
-        path: /opt/aerospike                                                                              
-        volumeMode: filesystem                                                                            
-        sizeInGB: 1                                                                                       
-      - path: /test/dev/xvdf                                                                              
-        storageClass: ssd                                                                                 
-        volumeMode: block                                                                                 
-        sizeInGB: 5                                                                                       
+  storage:
+    volumes:
+      - storageClass: ssd
+        path: /opt/aerospike
+        volumeMode: filesystem
+        sizeInGB: 1
+      - path: /test/dev/xvdf
+        storageClass: ssd
+        volumeMode: block
+        sizeInGB: 5
  .
  .
- .                                                                                                          
+ .
   aerospikeConfig:
     service:
       feature-key-file: /etc/aerospike/secret/features.conf
     security:
       enable-security: true
-    namespace:
+    namespaces:
       - name: test
         memory-size: 3000000000
         replication-factor: 2
         storage-engine:
-          device:
+          devices:
             - /test/dev/xvdf
 ```
 Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples/ssd_storage_cluster_cr.yaml).

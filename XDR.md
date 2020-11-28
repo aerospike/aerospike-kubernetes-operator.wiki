@@ -20,17 +20,17 @@ Following is the XDR specific config for aerospike cluster CR file.
       enable-xdr: true
       xdr-digestlog-path: /opt/aerospike/xdr/digestlog 5G
       xdr-compression-threshold: 1000
-      datacenter:
+      datacenters:
         - name: REMOTE_DC_1
           dc-node-address-port: "IP PORT"
           dc-security-config-file: /etc/aerospike/secret/security_credentials_DC1.txt
-    namespace:
+    namespaces:
       - name: test
         enable-xdr: true
         xdr-remote-datacenter: REMOTE_DC_1
         memory-size: 3000000000
         storage-engine:
-          file:
+          files:
             - /opt/aerospike/data/test.dat
           filesize: 2000000000
           data-in-memory: true
