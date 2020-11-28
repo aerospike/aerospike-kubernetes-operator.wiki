@@ -4,6 +4,21 @@ Different Aerospike Server versions have may have different aerospike.conf and y
 
 Here are the rule to translate aerospike.conf configuration to yaml.
 
+## Simple key and values
+Simple key value pairs in the .conf file translate verbative to yaml. Exception being [#storage-sizes](storage sizes).
+E.g.
+.conf
+```sh
+replication-factor 2
+memory-size 4G
+```
+
+yaml translation
+```yaml
+replication-factor: 2
+memory-size: 4294967296
+```
+
 ## Storage Sizes
 Memory, file, devices sizes in the YAML format are integers and need to be speicified as number of bytes.
 
@@ -18,21 +33,6 @@ yaml
 419430400  # 400M
 ```
 
-## Simple key and values
-Simple key value pairs in the .conf file translate verbative to yaml. Exception being [#storage-sizes](storage sizes).
-E.g.
-.conf
-```sh
-   replication-factor 2
-   memory-size 4G
-```
-
-yaml translation
-```yaml
-    replication-factor: 2
-    memory-size: 4294967296
-```
-
 ## Lists of simple values
 Lists of simple values are written in Aerospike by repeating the same configuration key multiple times.
 They translate to a list in yaml format with the configuration key's plural form.
@@ -41,28 +41,28 @@ Refer to the [plural form translations](#plurals).
 E.g.
 .conf
 ```sh
-   address 192.168.1.1
-   address 192.168.5.1
+address 192.168.1.1
+address 192.168.5.1
 ```
 
 yaml translation
 ```yaml
-   addresses:
-     - 192.168.1.1
-     - 192.168.5.1
+addresses:
+  - 192.168.1.1
+  - 192.168.5.1
 ```
 
 .conf
 ```sh
-   file /opt/aerospike/ns1.dat
-   file /opt/aerospike/ns2.dat
+file /opt/aerospike/ns1.dat
+file /opt/aerospike/ns2.dat
 ```
 
 yaml translation
 ```yaml
-  files:
-    - /opt/aerospike/ns1.dat
-    - /opt/aerospike/ns2.dat
+files:
+  - /opt/aerospike/ns1.dat
+  - /opt/aerospike/ns2.dat
 ```
 
 ## Fixed Sections
