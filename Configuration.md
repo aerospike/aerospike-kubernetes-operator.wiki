@@ -289,10 +289,10 @@ Rack local aerospikeConfig and common global aerospikeConfig
         aerospikeConfig:
           service:
             proto-fd-max: 18000
-          namespace:
+          namespaces:
             - name: test
               storage-engine:
-                device:
+                devices:
                   - /dev/nvme0n2	/dev/sdf2
             - name: bar
               memory-size: 6000000000
@@ -305,18 +305,18 @@ Rack local aerospikeConfig and common global aerospikeConfig
       feature-key-file: /etc/aerospike/secret/features.conf
     security:
       enable-security: true
-    namespace:
+    namespaces:
       - name: test
         memory-size: 3000000000
         replication-factor: 2
         storage-engine:
-          device:
+          devices:
             - /dev/nvme0n1	/dev/sdf
       - name: bar
         memory-size: 3000000000
         replication-factor: 2
         storage-engine:
-          device:
+          devices:
             - /dev/nvme0n10	/dev/sdf10
 ```
 
@@ -336,7 +336,7 @@ After merging rack local aerospikeConfig
         # storage-engine type is not changed hence its merged recursively
         storage-engine:
           devices:
-            - /dev/nvme0n2	/dev/sdf2
+            - /dev/nvme0n2 /dev/sdf2
       - name: bar
         memory-size: 6000000000
         replication-factor: 2
