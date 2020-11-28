@@ -104,7 +104,7 @@ use-services-alternate: true
 ```
 
 To use asadm from within the Kubernetes network run
-```sh
+```yaml
 host: 10.128.15.225
 port: :31312
 username: admin
