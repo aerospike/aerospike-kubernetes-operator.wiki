@@ -9,7 +9,7 @@ See [Storage Provisioning](Storage-provisioning) for more details on configuring
 Create/tweak the sample storage_class.yaml to create the required storage classes.
 
 ```sh
-$ kubectl apply -f storage-classes/gce-ssd-storage-class.yaml
+$ kubectl apply -f deploy/samples/storage-classes/gce-ssd-storage-class.yaml
 ```
 
 ## Create secrets
