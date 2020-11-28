@@ -89,7 +89,7 @@ Status:
 ## Connecting to the cluster
 When connecting from outside the Kubernetes cluster network, you need to to use the host external IPs. By default the operator configures access endpoints to use kubernetes host internal IPs and alternate acces endpoints to use host external IPs.
 
-Please refer to ####configuring network policy for details
+Please refer to [network policy](Configuration#network-policy) for details
 
 From the example output for pod aerocluster-0-0 alternate access endpoint in 34.70.193.192:31312
 
