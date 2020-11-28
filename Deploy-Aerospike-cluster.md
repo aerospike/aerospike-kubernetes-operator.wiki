@@ -9,7 +9,7 @@ See [Storage Provisioning](Storage-provisioning) for more details on configuring
 Create/tweak the sample storage_class.yaml to create the required storage classes.
 
 ```sh
-$ kubectl apply -f deploy/storage_class.yaml
+$ kubectl apply -f storage-classes/gce-ssd-storage-class.yaml
 ```
 
 ## Create secrets
@@ -36,7 +36,7 @@ This custom resource can be edited later on to make any changes/manage the Aeros
 
 Use the CR yaml file create above to deploy an Aerospike cluster.
 ```sh
-$ kubectl apply -f deploy/samples/aerospike.com_v1alpha1_aerospikecluster_cr.yaml
+$ kubectl apply -f deploy/samples/dim_nostorage_cluster_cr.yaml
 ```
 
 > Note: Replace the file name with CR yaml file for your cluster.
