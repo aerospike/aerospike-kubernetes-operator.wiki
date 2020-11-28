@@ -293,7 +293,7 @@ Rack local aerospikeConfig and common global aerospikeConfig
             - name: test
               storage-engine:
                 devices:
-                  - /dev/nvme0n2	/dev/sdf2
+                  - /dev/nvme0n2 /dev/sdf2
             - name: bar
               memory-size: 6000000000
               storage-engine: memory
@@ -311,7 +311,7 @@ Rack local aerospikeConfig and common global aerospikeConfig
         replication-factor: 2
         storage-engine:
           devices:
-            - /dev/nvme0n1	/dev/sdf
+            - /dev/nvme0n1 /dev/sdf
       - name: bar
         memory-size: 3000000000
         replication-factor: 2
