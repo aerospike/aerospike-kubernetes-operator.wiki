@@ -317,7 +317,7 @@ Rack local aerospikeConfig and common global aerospikeConfig
         replication-factor: 2
         storage-engine:
           devices:
-            - /dev/nvme0n10	/dev/sdf10
+            - /dev/nvme0n10 /dev/sdf10
 ```
 
 After merging rack local aerospikeConfig
