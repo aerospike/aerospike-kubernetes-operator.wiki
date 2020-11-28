@@ -128,17 +128,17 @@ The fields are described below
 
 | Field                 | Required | Type      | Default | Description    |
 |-----------------------|----------|-----------|---------|----------------|
-| size <br><sub>Dynamic</sub> | Yes      | Integer   |         | The size/number of Aerospike node pods to run for this cluster.                                                                                                                                |
-| image <br><sub>Dynamic</sub> <sub>**- Rolling restart**</sub>| Yes      | String    |          | The official Aerospike Enterprise Server docker image to use for the node in the cluster.                                                                                                      |
-| resources <br><sub>Dynamic</sub> <sub>**- Rolling restart**</sub>| Yes      | Structure |         | Configures the memory and CPU to use for the Aerospike server container.                                                                                                                       |
-| validationPolicy  <br><sub>Dynamic</sub>| No       | Structure |         |  Configures the custom resource validation. See [Validation Policy](#validation-policy) for details.                                                                                                                       |
-| aerospikeNetworkPolicy  <br><sub>Dynamic</sub> <sub>**- Rolling restart**</sub>| No       | Structure |         |  Configures IP and port types used for access. See [Network Policy](#network-policy) for details.                                                                                                                       |
-| storage   <br><sub>Dynamic</sub>| No       | Structure |         |  Required for persistent namespaces and for Aerospike [work directory](https://www.aerospike.com/docs/reference/configuration/index.html#work-directory), unless the validation policy skips validating persistence of the work directory. See [Storage](#storage) for details.                                                                               |
+| size <br><sub>`Dynamic`</sub> | Yes      | Integer   |         | The size/number of Aerospike node pods to run for this cluster.                                                                                                                                |
+| image <br><sub>`Dynamic` **`Rolling restart`**</sub>| Yes      | String    |          | The official Aerospike Enterprise Server docker image to use for the node in the cluster.                                                                                                      |
+| resources <br><sub>`Dynamic` **`Rolling restart`**</sub>| Yes      | Structure |         | Configures the memory and CPU to use for the Aerospike server container.                                                                                                                       |
+| validationPolicy  <br><sub>`Dynamic`</sub>| No       | Structure |         |  Configures the custom resource validation. See [Validation Policy](#validation-policy) for details.                                                                                                                       |
+| aerospikeNetworkPolicy  <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Structure |         |  Configures IP and port types used for access. See [Network Policy](#network-policy) for details.                                                                                                                       |
+| storage   <br><sub>`Dynamic`</sub>| No       | Structure |         |  Required for persistent namespaces and for Aerospike [work directory](https://www.aerospike.com/docs/reference/configuration/index.html#work-directory), unless the validation policy skips validating persistence of the work directory. See [Storage](#storage) for details.                                                                               |
 | multiPodPerHost | No       | Boolean   |         | Indicates if this configuration should run multiple pods per Kubernetes cluster host.                                                                                                          |
-| aerospikeConfigSecret <br><sub>Dynamic</sub> <sub>**- Rolling restart**</sub>| No       | Structure |         |  The names of the Kubernetes secret containing files containing sensitive data like licenses, credentials, and certificates.See [Aerospike Config Secret](#aerospike-config-secret) for details. |
-| aerospikeAccessControl  <br><sub>Dynamic</sub>| No     | Structure |         |  Required if Aerospike security is enabled. See [Access Control](#aerospike-access-control) for  details                                                                                              |
-| aerospikeConfig       <br><sub>Dynamic</sub> <sub>**- Rolling restart**</sub>| Yes      | configMap |         | A free form configMap confirming to the configuration schema for the deployed Aerospike server version. See [Aerospike Config](#aerospike-config) for details.                                        |
-| rackConfig            <br><sub>Dynamic</sub>| No       | Structure |         | Configures the operator to deploy rack aware Aerospike cluster. Pods will be deployed in given racks based on given configuration. See [Rack Config](#rack-config) for details. |
+| aerospikeConfigSecret <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Structure |         |  The names of the Kubernetes secret containing files containing sensitive data like licenses, credentials, and certificates.See [Aerospike Config Secret](#aerospike-config-secret) for details. |
+| aerospikeAccessControl  <br><sub>`Dynamic`</sub>| No     | Structure |         |  Required if Aerospike security is enabled. See [Access Control](#aerospike-access-control) for  details                                                                                              |
+| aerospikeConfig       <br><sub>`Dynamic` **`Rolling restart`**</sub>| Yes      | configMap |         | A free form configMap confirming to the configuration schema for the deployed Aerospike server version. See [Aerospike Config](#aerospike-config) for details.                                        |
+| rackConfig            <br><sub>`Dynamic`</sub>| No       | Structure |         | Configures the operator to deploy rack aware Aerospike cluster. Pods will be deployed in given racks based on given configuration. See [Rack Config](#rack-config) for details. |
 
 
 ## Validation Policy
@@ -149,8 +149,8 @@ The fields in this structure are
 
 | Field                   | Required | Type    | Default | Description|
 | ---                     | ---      | ---     | ---     |  ---        |
-| skipWorkDirValidate     <br><sub>Dynamic</sub>| No       | Boolean | false   | If true skips validating that the Aerospike work directory is stored on a persistent volume. |
-| skipXdrDlogFileValidate <br><sub>Dynamic</sub>| No       | Boolean | false   | If true skips validating that the XDR digest log is stored on a persistent volume.           |
+| skipWorkDirValidate     <br><sub>`Dynamic`</sub>| No       | Boolean | false   | If true skips validating that the Aerospike work directory is stored on a persistent volume. |
+| skipXdrDlogFileValidate <br><sub>`Dynamic`</sub>| No       | Boolean | false   | If true skips validating that the XDR digest log is stored on a persistent volume.           |
 
 ## Network Policy
 
@@ -166,10 +166,10 @@ The fields in this structure are
 
 | Field                   | Required | Type    | Default | Description|
 | ---                     | ---      | ---     | ---     |  ---        |
-| access     <br><sub>Dynamic</sub> <sub>**- Rolling restart**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike access endpoint.|
-| alternateAccess     <br><sub>Dynamic</sub> <sub>**- Rolling restart**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike alternate access endpoint.|
-| tlsAccess     <br><sub>Dynamic</sub> <sub>**- Rolling restart**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike TLS access endpoint.|
-| tlsAlternateAccess     <br><sub>Dynamic</sub> <sub>**- Rolling restart**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike TLS alternate endpoint.|
+| access     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike access endpoint.|
+| alternateAccess     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike alternate access endpoint.|
+| tlsAccess     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike TLS access endpoint.|
+| tlsAlternateAccess     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike TLS alternate endpoint.|
 
 
 
@@ -185,9 +185,9 @@ The fields in this structure are described below.
 
 | Field                 | Required | Type              | Default |  Description |
 |-----------------------|----------|-------------------|---------|----------------|
-| filesystemVolumePolicy     <br><sub>Dynamic</sub>| No      | Structure            |         |  [Volume policy](#volume-policy) for filesystem volumes|
-| blockVolumePolicy          <br><sub>Dynamic</sub>| No      | Structure            |         |  [Volume policy](#volume-policy) for block volumes|
-| Volumes                    <br><sub>Dynamic</sub>| No      | List of Structure    |         |  List of [Volumes](#volume) to attach to Aerospike pods. Cannot add or remove storage volumes dynamically |
+| filesystemVolumePolicy     <br><sub>`Dynamic`</sub>| No      | Structure            |         |  [Volume policy](#volume-policy) for filesystem volumes|
+| blockVolumePolicy          <br><sub>`Dynamic`</sub>| No      | Structure            |         |  [Volume policy](#volume-policy) for block volumes|
+| Volumes                    <br><sub>`Dynamic`</sub>| No      | List of Structure    |         |  List of [Volumes](#volume) to attach to Aerospike pods. Cannot add or remove storage volumes dynamically |
 
 ### Volume Policy
 
@@ -197,8 +197,8 @@ The fields are
 
 | Field                 | Required | Type      | Default |  Description |
 |-----------------------|----------|-----------|---------|----------------|
-| initMethod    <br><sub>Dynamic</sub>| No      | Enum     | none        | Controls how the volumes are initialized when the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
-| cascadeDelete <br><sub>Dynamic</sub>| No      | Boolean  | false       | CascadeDelete determines if the persistent volumes are deleted after the pods these volumes binds to are terminated and removed from the cluster |
+| initMethod    <br><sub>`Dynamic`</sub>| No      | Enum     | none        | Controls how the volumes are initialized when the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
+| cascadeDelete <br><sub>`Dynamic`</sub>| No      | Boolean  | false       | CascadeDelete determines if the persistent volumes are deleted after the pods these volumes binds to are terminated and removed from the cluster |
 
 For filesystem volumes, initMethod can be 'none' or 'deleteFiles'.
 For block volumes, initMethod can be 'none', 'dd' or 'blkdiscard'.
@@ -216,8 +216,8 @@ The fields are
 | storageClass    | Yes     | String    |            |  The name of the storage class to use. |
 | volumeMode      | Yes     | Enum (filesystem. block) |         |  Specified the mode this volume should be created with. Filesystem mode creates a pre-formatted filesystem and mounts it at the specified path. Block mode creates a raw device and attaches it the device path specifed above.  |
 | sizeInGB        | Yes     | Integer  |             |  The size in GB (gigabytes) to provision for this device.|
-| initMethod <br><sub>Dynamic</sub>| No      | Enum     | none        |  Controls how this volume is initialized when the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
-| cascadeDelete  <br><sub>Dynamic</sub>| No      | Boolean  | false       |  CascadeDelete determines if the persistent volume is deleted after the pod this volume binds to is terminated and removed from the cluster |
+| initMethod <br><sub>`Dynamic`</sub>| No      | Enum     | none        |  Controls how this volume is initialized when the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
+| cascadeDelete  <br><sub>`Dynamic`</sub>| No      | Boolean  | false       |  CascadeDelete determines if the persistent volume is deleted after the pod this volume binds to is terminated and removed from the cluster |
 
 ##  Aerospike Access Control
 
@@ -225,8 +225,8 @@ Provides Aerospike [access control](https://www.aerospike.com/docs/operations/co
 
 | Field        | Required | Type   | Default | Description|
 |--------------|----------|--------|---------|------------|
-| roles  <br><sub>Dynamic</sub>| No   | List of Structures |        | A list of [Role](#aerospike-role) structures with an entry for each role.|
-| users  <br><sub>Dynamic</sub>| No   | List of Structures |        | A list of [User](#aerospike-user) structures with an entry for each user. Required if Aerospike security is enabled. |
+| roles  <br><sub>`Dynamic`</sub>| No   | List of Structures |        | A list of [Role](#aerospike-role) structures with an entry for each role.|
+| users  <br><sub>`Dynamic`</sub>| No   | List of Structures |        | A list of [User](#aerospike-user) structures with an entry for each user. Required if Aerospike security is enabled. |
 
 If the Aerospike cluster has security enabled an entry for the "admin" user having at least "sys-admin" and "user-admin" roles is mandatory.
 
@@ -237,7 +237,7 @@ Configures roles to have in the Aerospike cluster.
 | Field                 | Required | Type      | Default |  Description   |
 |-----------------------|----------|-----------|---------|----------------|
 | name            | Yes      | Strings            |         | The name of this role. |
-| privileges      <br><sub>Dynamic</sub> | Yes      | List of Strings    |         | The privileges to grant this role. |
+| privileges      <br><sub>`Dynamic`</sub> | Yes      | List of Strings    |         | The privileges to grant this role. |
 
 ### Aerospike User
 
@@ -246,8 +246,8 @@ Configures users to have for the aerospike cluster.
 | Field                 | Required | Type      | Default |  Description   |
 |-----------------------|----------|-----------|---------|----------------|
 | name            | Yes      | Strings            |         | The name of this user. |
-| secretName       <br><sub>Dynamic</sub>| Yes      | String             |         | The name of the secret containing this user's password. |
-| roles            <br><sub>Dynamic</sub>| Yes      | List of Strings    |         | The roles to grant to this user. |
+| secretName       <br><sub>`Dynamic`</sub>| Yes      | String             |         | The name of the secret containing this user's password. |
+| roles            <br><sub>`Dynamic`</sub>| Yes      | List of Strings    |         | The roles to grant to this user. |
 
 ## Aerospike Config Secret
 
@@ -255,8 +255,8 @@ Configures the name of the secret to use and mount path to mount the secret file
 
 | Field                 | Required | Type      | Default | Description   |
 |-----------------------|----------|-----------|---------|---------------|
-| secretName  <br><sub>Dynamic</sub>| Yes      | String    |         |  The name of the secret |
-| mountPath  <br><sub>Dynamic</sub>| Yes      | String    |         | The path where the secret files will be mounted in the container. |
+| secretName  <br><sub>`Dynamic`</sub>| Yes      | String    |         |  The name of the secret |
+| mountPath  <br><sub>`Dynamic`</sub>| Yes      | String    |         | The path where the secret files will be mounted in the container. |
 
 ## Aerospike Config
 The YAML form of Aerospike server configuration.
@@ -268,8 +268,8 @@ Configures the operator to deploy rack aware Aerospike cluster. Pods will be dep
 
 | Field                 | Required | Type                | Default |  Description   |
 |-----------------------|----------|---------------------|---------|----------------|
-| namespaces <br><sub>Dynamic</sub> <sub>**- Rolling restart**</sub>| No       | List of Strings     |         | List of Aerospike namespaces for which rack feature will be enabled. |
-| racks <br><sub>Dynamic</sub>| Yes      | List of structures  |         |  List of [racks](#rack) |
+| namespaces <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | List of Strings     |         | List of Aerospike namespaces for which rack feature will be enabled. |
+| racks <br><sub>`Dynamic`</sub>| Yes      | List of structures  |         |  List of [racks](#rack) |
 
 See [Rack aware](Rack-awareness) for details.
 
@@ -284,8 +284,8 @@ Rack specifies single rack config
 | region                | No      | String       |         | Region name for setting rack affinity. Rack pods will be deployed to given Region. |
 | rackLabel             | No      | String       |         | Racklabel for setting rack affinity. Rack pods will be deployed in k8s nodes having rackLable `aerospike.com/rack-label: <rack-label>`. |
 | nodeName              | No      | String       |         | K8s Node name for setting rack affinity. Rack pods will be deployed in given k8s Node. |
-| aerospikeConfig  <br><sub>Dynamic</sub> <sub>**- Rolling restart**</sub>| No      | Structure    |         | This local [AerospikeConfig](#aerospike-config) is a patch, which will be merged recursively with common global AerospikeConfig and will be used for this Rack. See [merging AerospikeConfig](#merging-aerospike-config). If this AerospikeConfig is not given then global AerospikeConfig will be used. |
-| storage  <br><sub>Dynamic</sub>| No      | Structure     | | This local [Storage](#storage) specify persistent storage to use for the pods in this rack. If this Storage is not given then global Storage will be used.|
+| aerospikeConfig  <br><sub>`Dynamic` **`Rolling restart`**</sub>| No      | Structure    |         | This local [AerospikeConfig](#aerospike-config) is a patch, which will be merged recursively with common global AerospikeConfig and will be used for this Rack. See [merging AerospikeConfig](#merging-aerospike-config). If this AerospikeConfig is not given then global AerospikeConfig will be used. |
+| storage  <br><sub>`Dynamic`</sub>| No      | Structure     | | This local [Storage](#storage) specify persistent storage to use for the pods in this rack. If this Storage is not given then global Storage will be used.|
 
 #### Merging AerospikeConfig
 
