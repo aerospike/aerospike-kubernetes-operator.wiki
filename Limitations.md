@@ -6,8 +6,8 @@
 ## While deploying a cluster
   * AerospikeCluster name cannot have char '-'
   * Supported build base version:
-  * aeroapikeConfig cannot be empty
-  * aeroapikeConfig.namespace cannot be nil or empty
+  * aerospikeConfig cannot be empty
+  * aerospikeConfig.namespace cannot be nil or empty
   * ca-path in TLS config not allowed, Only ca-file is allowed
   * Rack awareness not supported yet
   * Strong consistency mode not supported yet
@@ -20,7 +20,7 @@
   * Cluster security config flag "enable-security" cannot be updated after the first deployment
   * TLS config cannot be updated
   * aerospikeConfig.namespace.replication-factor cannot be updated
-  * aeroapikeConfig.namespace list cannot be updated. Hence no new namespace can be added
+  * aerospikeConfig.namespace list cannot be updated. Hence no new namespace can be added
   * Namespace storage device cannot be resized. No new storage device can be added
 
 These values cannot be given in aerospikeConfig in yaml config file. These are fixed or determined at runtime.
