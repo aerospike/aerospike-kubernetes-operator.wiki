@@ -6,11 +6,24 @@ These storage classes are used for dynamically provisioning the persistent stora
 
 See [Storage Provisioning](Storage-provisioning) for more details on configuring persistent storage.
 
-Create/tweak the sample storage_class.yaml to create the required storage classes.
+Create/tweak the sample storage classes to create the required storage classes based on your Kubernetes environment.
 
+For GKE
 ```sh
 $ kubectl apply -f deploy/samples/storage-classes/gce-ssd-storage-class.yaml
 ```
+
+For EKS
+```sh
+$ kubectl apply -f deploy/samples/storage-classes/eks-ssd-storage-class.yaml
+```
+
+For MicroK8s
+```sh
+$ kubectl apply -f deploy/samples/storage-classes/microk8s-filesystem-storage-class.yaml
+```
+
+
 
 ## Create secrets
 Create secrets to setup Aerospike authentication, TLS, and feature.conf. See [[TLS]] for more details.
