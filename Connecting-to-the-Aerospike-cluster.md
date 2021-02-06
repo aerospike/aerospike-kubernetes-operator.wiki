@@ -1,7 +1,7 @@
 ## Port access
 When the Aerospike cluster is deployed in a single pod per Kubernetes host mode, ports `3000 (service port)` and `4333 (TLS port)` on all Kubernetes hosts should be accessible to all client and tools.
 
-When the Aerospike cluster is configured to have multiple pods per Kubernetes node, port-range `(30000–32767)` should be open on all Kubernetes hosts should be accessible to all client and tools.
+When the Aerospike cluster is configured to have multiple pods per Kubernetes host mode, port-range `(30000–32767)` on all Kubernetes hosts should be accessible to all client and tools.
 
 Configure the firewall rules for the Kubernetes cluster accordingly.
 
