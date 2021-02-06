@@ -5,7 +5,7 @@ Different Aerospike Server versions have may have different aerospike.conf and y
 Here are the rule to translate aerospike.conf configuration to yaml.
 
 ## Simple key and values
-Simple key value pairs in the .conf file translate verbative to yaml. Exception being [#storage-sizes](storage sizes).
+Simple key value pairs in the .conf file translate verbative to yaml. Exception being [storage sizes](#storage-sizes).
 E.g.
 .conf
 ```sh
