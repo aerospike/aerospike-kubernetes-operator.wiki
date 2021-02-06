@@ -1,14 +1,14 @@
 ## Port access
-When the Aerospike cluster is deployed in single pod per Kubernetes host mode, port `3000 (service port)` and `4333 (tls port)` should be open for client and tools access on all Kubernetes hosts.
+When the Aerospike cluster is deployed in a single pod per Kubernetes host mode, ports `3000 (service port)` and `4333 (TLS port)` on all Kubernetes hosts should be accessible to all client and tools.
 
-When aerospike cluster is deployed in multiple pod per Kubernetes host node, port-range `(30000–32767)` should be open for client and tools access on all Kubernetes hosts.
+When the Aerospike cluster is configured to have multiple pods per Kubernetes node, port-range `(30000–32767)` should be open on all Kubernetes hosts should be accessible to all client and tools.
 
 Configure the firewall rules for the Kubernetes cluster accordingly.
 
 Also see [[Configuration]] file for the use of `multiPodPerHost` setting.
 
 ## Obtain the Aerospike node endpoints
-Use kubectl describe to get status of the cluster. The **Status > Pods*** section provides pod wise access, alternate access, TLS access and TLS alternate access endpoints as well as TLS name (if TLS is configured) to be used to access the cluster.
+Use kubectl describe to get the status of the cluster. The **Status > Pods*** section provides pod-wise access, alternate access, TLS access, and TLS alternate access endpoints as well as TLS name (if TLS is configured) to be used to access the cluster.
 
 ```sh
 $ kubectl -n aerospike describe aerospikecluster aerocluster
@@ -87,11 +87,11 @@ Status:
 ```
 
 ## Connecting to the cluster
-When connecting from outside the Kubernetes cluster network, you need to to use the host external IPs. By default the operator configures access endpoints to use Kubernetes host internal IPs and alternate acces endpoints to use host external IPs.
+When connecting from outside the Kubernetes cluster network, you need to use the host external IPs. By default, the operator configures access endpoints to use Kubernetes host internal IPs and alternate access endpoints to use host external IPs.
 
 Please refer to [network policy](Configuration#network-policy) configuration for details.
 
-From the example output for pod aerocluster-0-0 alternate access endpoint in 34.70.193.192:31312
+From the example status output, for pod aerocluster-0-0, the alternate access endpoint is 34.70.193.192:31312
 
 ### With client
 To use a client from outside the Kubernetes network using external IPs set the following for the client policy using appropriate client API.
