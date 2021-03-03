@@ -1,6 +1,4 @@
 ## General
-  * Multiple clusters cannot be managed by a single operator
-  * Cluster and operator should belong to same k8s namespace
   * Operator does not support Aerospike Community Edition (CE)
 
 ## While deploying a cluster
@@ -9,7 +7,6 @@
   * aerospikeConfig cannot be empty
   * aerospikeConfig.namespace cannot be nil or empty
   * ca-path in TLS config not allowed, Only ca-file is allowed
-  * Rack awareness not supported yet
   * Strong consistency mode not supported yet
   * Warm restart not supported yet
 
