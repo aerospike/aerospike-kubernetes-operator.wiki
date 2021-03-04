@@ -284,7 +284,7 @@ Rack specifies single rack config
 | region                | No      | String       |         | Region name for setting rack affinity. Rack pods will be deployed to the given Region. |
 | rackLabel             | No      | String       |         | Rack label for setting rack affinity. Rack pods will be deployed in k8s nodes having rack label `aerospike.com/rack-label: <rack-label>`. |
 | nodeName              | No      | String       |         | K8s Node name for setting rack affinity. Rack pods will be deployed on the given k8s Node. |
-| aerospikeConfig  <br><sub>`Dynamic` **`Rolling restart`**</sub>| No      | Structure    |         | This local [AerospikeConfig](#aerospike-config) is a patch, which will be merged recursively with common global AerospikeConfig and will be used for this Rack. See [[merging AerospikeConfig|Rack-awareness#Merging-AerospikeConfig]]. If this AerospikeConfig is not given then global AerospikeConfig will be used. |
+| aerospikeConfig  <br><sub>`Dynamic` **`Rolling restart`**</sub>| No      | Structure    |         | This local [AerospikeConfig](#aerospike-config) is a patch, which will be merged recursively with common global AerospikeConfig and will be used for this Rack. See [[merging AerospikeConfig\|Rack-awareness#Merging-AerospikeConfig]]. If this AerospikeConfig is not given then global AerospikeConfig will be used. |
 | storage  <br><sub>`Dynamic`</sub>| No      | Structure     | | This local [Storage](#storage) specify persistent storage to use for the pods in this rack. If this Storage is not given then global Storage will be used.|
 
 ## Next
