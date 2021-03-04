@@ -117,4 +117,4 @@ Deploy XDR source cluster using this [cr.yaml](https://github.com/aerospike/aero
 kubectl apply -f deploy/samples/xdr_src_cluster_cr.yaml
 ```
 
-Here Source and Destination clusters are deployed in single namespace. If user wants to deploy these clusters in different namespaces then user has to follow [these](#Multicluster-in-multiple-k8s-namespaces) steps.
+Here Source and Destination clusters are deployed in single namespace. If user wants to deploy these clusters in different namespaces then user has to follow [these](#Multiple-Aeropsike-clusters-in-multiple-k8s-namespaces) steps.

@@ -50,7 +50,7 @@ The provisioner will run as a `DaemonSet` which will manage the local SSDs on ea
 
 The local volume static provisioner for this example is defined in [aerospike_local_volume_provisioner.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/aerospike_local_volume_provisioner.yaml).
 
-The storage class yaml is defined in [local_storage_class.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/local_storae_class.yaml).
+The storage class yaml is defined in [local_storage_class.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/samples/storage-classes/local-storage-class.yaml).
 
 Create local storage class and then deploy the provisioner.
 
