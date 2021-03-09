@@ -1,6 +1,6 @@
 # Aerospike Kubernetes Operator
 
-Aerospike Kubernetes operator automates deployment and management of **Aerospike enterprise clusters** on Kubernetes. The operator provides a controller that manages a [Custom Resource Definition (CRD)](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) to extend the Kubernetes API for Aerospike enterprise clusters. Aerospike cluster deployment and life cycle management are performed by updating an Aerospike cluster Custom Resource (CR).
+The Aerospike Kubernetes Operator automates deployment and management of **Aerospike enterprise clusters** on Kubernetes. The operator provides a controller that manages a [Custom Resource Definition (CRD)](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/) to extend the Kubernetes API for Aerospike enterprise clusters. Aerospike cluster deployment and life cycle management are performed by updating an Aerospike cluster Custom Resource (CR).
 
 The operator is currently in beta and the custom resource specification might evolve and change.
 
