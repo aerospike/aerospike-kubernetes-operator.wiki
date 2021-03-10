@@ -2,7 +2,7 @@
 
 ## Create a Kubernetes cluster
 
-In order to use the operator, you will need a working Kubernetes cluster. If you need to set up a new cluster, [See here for official guides](https://kubernetes.io/docs/setup/production-environment/)
+In order to use the operator, you will need a working Kubernetes cluster. If you need to set up a new cluster: [See here for official guides](https://kubernetes.io/docs/setup/production-environment/)
 
 ### Prototyping / Testing
 
