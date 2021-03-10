@@ -1,13 +1,14 @@
-You will need a Kubernetes cluster and a few YAML formatted configuration files to deploy the operator.
+# Deploy Operator
 
 ## Create a Kubernetes cluster
 
-### Google Cloud
-Create a Kubernetes cluster on Google Cloud using [this](https://cloud.google.com/kubernetes-engine/docs/how-to/creating-a-cluster) reference.
+In order to use the operator, you will need a working Kubernetes cluster. If you need to set up a new cluster,[See here for official guides](https://kubernetes.io/docs/setup/production-environment/)
 
 ### Prototyping / Testing
 
-Use any one of
+For prototyping and testing it is useful to use a local Kubernetes deployment.
+
+The ones we have used include: 
 * [MicroK8s](https://microk8s.io/)
 * [Minikube](https://github.com/kubernetes/minikube)
 
@@ -44,6 +45,7 @@ $ kubectl apply -f deploy/rbac.yaml
 ```
 
 ## Deploy operator
+
 Aerospike Kubernetes operator can be deployed by applying [deploy/operator.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/operator.yaml) file. This file has a deployment object containing the operator specs. This object can be modified to change specs, e.g. the number of Pods, log level for the operator, and imagePullPolicy. This will create a deployment having the specified number of Pods for the operator. For the high availability of the operator `spec.replicas` can be set to more than 1 in `.yaml`. The Operator will automatically elect a leader among all replicas.
 
 ```sh
@@ -51,6 +53,7 @@ $ kubectl apply -f deploy/operator.yaml
 ```
 
 ## Verify operator is running
+
 ```sh
 $ kubectl get pod -n aerospike
 NAME                                             READY   STATUS    RESTARTS   AGE
