@@ -1,4 +1,3 @@
-# Deploy Operator
 
 ## Create a Kubernetes cluster
 
