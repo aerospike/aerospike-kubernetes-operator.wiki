@@ -4,7 +4,7 @@
 
 ### Introduction
 
-- [Prerequisites](Prerequisites)
+- [System Requirements](System-Requirements)
 - [Install Operator](Install-the-Operator-on-Kubernetes)
 - [Deploy Aerospike cluster](Deploy-Aerospike-cluster)
 - [Connecting to the Aerospike cluster](Connecting-to-the-Aerospike-cluster)
