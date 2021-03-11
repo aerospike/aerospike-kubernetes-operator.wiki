@@ -32,6 +32,7 @@ Supported K8s version
 Please note that the Operator is currently in beta and the custom resource specification may evolve and change.
 
 ## Get started
+ * [Prerequisites](Prerequisites)
  * [Deploy the operator](Deploy-operator)
  * [Deploy an Aerospike cluster](Deploy-Aerospike-cluster)
 
