@@ -1,7 +1,7 @@
 
 ## Create a Kubernetes cluster
 
-In order to use the operator, you will need a working Kubernetes cluster. 
+To use the Aerospike Kubernetes Operator, you will need a working Kubernetes cluster with version 1.16, 1.17, 1.18.
 
 ### Production Kubernetes Cluster
 
@@ -11,6 +11,7 @@ There are specific guides for:
 
 * [Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/create-cluster.html) 
 * [Google GKE](https://cloud.google.com/kubernetes-engine/docs/how-to/creating-a-zonal-cluster)
+* [Microsoft AKS](https://docs.microsoft.com/en-us/azure/aks/tutorial-kubernetes-deploy-cluster)
 
 ### Development/test Cluster
 
