@@ -13,7 +13,6 @@ The Operator supports the following operations
  * Configure persistent storage and resource allocation
  * Standardize and validate configurations
  * Cluster security management
- * Monitor cluster performance
 
 ## What does it support?
 
