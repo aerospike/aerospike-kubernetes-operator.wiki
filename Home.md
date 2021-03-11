@@ -4,22 +4,26 @@ The Aerospike Kubernetes Operator automates deployment and management of **Aeros
 
 The Operator is currently in beta and the custom resource specification might evolve and change.
 
+## Capabilities
+
 The Operator supports the following operations
- * Deployment of Aerospike clusters
- * Scaling up and down of Aerospike clusters
- * Aerospike version upgrade and downgrade
- * Configuration of persistent storage and resource allocation
- * Aerospike configuration validation and update
+ * Deploy Aerospike clusters
+ * Scale up and down existing Aerospike clusters
+ * Version upgrade and downgrade
+ * Configure persistent storage and resource allocation
+ * Standardize and validate configurations
  * Cluster security management
+ * Monitor cluster performance
+
+## What does it support?
+
+The Aeropsike Operator deploys and manages Aerospike Database Enterprise Edition, versions 4.0.0 and later and is supported on the following platforms:
 
 The Operator is supported on the following cloud platforms:
  * Kubernetes 1.16, 1.17, 1.18
  * Amazon Elastic Kubernetes Service 
  * Google Kubernetes Engine
  * Microsoft Azure Kubernetes Service
-
-Supported Aerospike Database Enterprise Edition versions:
- * 4.6.* to 5.2.*
 
 Supported K8s version
  * Client 1.6+
