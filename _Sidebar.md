@@ -1,7 +1,9 @@
 ![Aerospike Kubernetes Operator](https://raw.githubusercontent.com/wiki/aerospike/aerospike-kubernetes-operator/images/logo.png?token=ACEZOCXVZKCGOAPBJCLGI5S6WMPPY)
 
-### Introduction
 - [[Home]]
+
+### Introduction
+
 - [Deploy operator](Deploy-operator)
 - [Deploy Aerospike cluster](Deploy-Aerospike-cluster)
 - [Connecting to the Aerospike cluster](Connecting-to-the-Aerospike-cluster)
