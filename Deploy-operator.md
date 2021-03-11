@@ -10,18 +10,20 @@ If you need to set up a new cluster: [See here for official guides](https://kube
 There are specific guides for:
 
 * [Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/create-cluster.html) 
-* Google GKE
+* [Google GKE](https://cloud.google.com/kubernetes-engine/docs/how-to/creating-a-zonal-cluster)
 
 ### Development/test Cluster
 
 For prototyping and testing it is useful to use a local Kubernetes deployment.
 
 The ones we have used include: 
+
 * [MicroK8s](https://microk8s.io/)
 * [Minikube](https://github.com/kubernetes/minikube)
 
 ## Obtain the prerequisite files
- The files for deploying the operator can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/). It contains the CRDs and other resource files necessary to deploy the operator along with sample Aerospike cluster deployment resource files. The easiest way to obtain the operator resource files is to clone the operator repository.
+
+The files for deploying the operator can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/). It contains the CRDs and other resource files necessary to deploy the operator along with sample Aerospike cluster deployment resource files. The easiest way to obtain the operator resource files is to clone the operator repository.
 
 ```sh
 $ git clone https://github.com/aerospike/aerospike-kubernetes-operator.git
@@ -29,7 +31,7 @@ $ git clone https://github.com/aerospike/aerospike-kubernetes-operator.git
 
 The deploy folder has the prerequisite files.
 
-## Create a new namespace
+## Create a new Kubernetes namespace
 
 Create a new Kubernetes namespace for Aerospike. This will help in putting all aerospike related resource in a single logical space.
 
@@ -38,6 +40,7 @@ $ kubectl create namespace aerospike
 ```
 
 ## Register Aerospike CRDs
+
 Use the [aerospike.com_aerospikeclusters_crd.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/crds/aerospike.com_aerospikeclusters_crd.yaml) file to register the operator's CRDs.
 
 ```sh
@@ -64,9 +67,13 @@ $ kubectl apply -f deploy/operator.yaml
 
 ```sh
 $ kubectl get pod -n aerospike
+```
+
+```
 NAME                                             READY   STATUS    RESTARTS   AGE
 aerospike-kubernetes-operator-5587bc7758-psn5t   1/1     Running   0          70s
 ```
+
 This step could take some time initially as the operator image needs to be downloaded the first time.
 
 ## Check operator logs
@@ -74,7 +81,8 @@ This step could take some time initially as the operator image needs to be downl
 Use the pod name obtained above to check the operator logs.
 ```sh
 $ kubectl -n aerospike logs -f aerospike-kubernetes-operator-5587bc7758-psn5t
-
+```
+```
 t=2020-03-26T06:23:42+0000 lvl=info msg="Operator Version: 0.0.1" module=cmd caller=main.go:79
 t=2020-03-26T06:23:42+0000 lvl=info msg="Go Version: go1.13.4" module=cmd caller=main.go:80
 t=2020-03-26T06:23:42+0000 lvl=info msg="Go OS/Arch: linux/amd64" module=cmd caller=main.go:81
