@@ -5,7 +5,7 @@
 ### Introduction
 
 - [Prerequisites](Prerequisites)
-- [Deploy operator](Deploy-operator)
+- [Deploy Operator](Deploy-Operator)
 - [Deploy Aerospike cluster](Deploy-Aerospike-cluster)
 - [Connecting to the Aerospike cluster](Connecting-to-the-Aerospike-cluster)
 - [[Limitations]]
