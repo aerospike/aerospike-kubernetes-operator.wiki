@@ -1,7 +1,7 @@
 
 ## Create a Kubernetes cluster
 
-To use the Aerospike Kubernetes Operator, you will need a working Kubernetes cluster with version 1.16, 1.17, 1.18.
+To use the Aerospike Kubernetes Operator, you will need a working Kubernetes cluster with version 1.16, 1.17 or 1.18.
 
 ### Production Kubernetes Cluster
 
