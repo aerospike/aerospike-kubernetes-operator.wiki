@@ -66,7 +66,7 @@ Aerospike Kubernetes Operator can be deployed by applying [deploy/operator.yaml]
 $ kubectl apply -f deploy/operator.yaml
 ```
 
-## Verify operator is running
+## Verify Operator is running
 
 ```sh
 $ kubectl get pod -n aerospike
