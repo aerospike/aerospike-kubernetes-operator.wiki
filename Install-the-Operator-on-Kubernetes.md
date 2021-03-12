@@ -24,7 +24,7 @@ The ones we have used include:
 
 ## Obtain the prerequisite files
 
-Download the Aerospike Operator package [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/), and unpack it on the same computer where you normally run kubectl. The Operator package contains YAML configuration files and tools that you will use to install the Operator.
+Download the Aerospike Operator package [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/), and unpack it on the same computer where you normally run kubectl. The Operator package contains contains the CRDs and other resource files necessary to deploy the operator along with sample Aerospike cluster deployment resource files. 
 
 To clone the Aerospike Github Operator repository:
 
