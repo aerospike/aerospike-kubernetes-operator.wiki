@@ -2,11 +2,11 @@
 
 ## Prerequisites
 
-Before deploying your Aerospike Cluster, ensure that you have done the following:
+Before deploying your Aerospike Cluster, you will specify your configuration settings in a customer resource (CR) file. Also ensure that you have done the following:
 
-- Reviewed the system requirements
+- Reviewed the prerequisites and system requirements
 - Downloaded the Aerospike Kubernetes Operator
-- Installed the Operator on Kubernetes and have the that it is up and running
+- Installed the Operator on Kubernetes, and ensure that it is up and running
 
 The download package containers YAML configuration files to setup the Aeropsike cluster. After unpacking the files, the resulting directory will be /aerospike-kubernetes-operator/deploy.  Make sure to cd into this directory before you run the commands.  
 
