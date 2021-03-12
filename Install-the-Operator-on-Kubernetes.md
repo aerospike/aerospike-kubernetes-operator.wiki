@@ -58,7 +58,7 @@ Setup [Role based access control (RBAC)](https://kubernetes.io/docs/reference/ac
 $ kubectl apply -f deploy/rbac.yaml
 ```
 
-## Deploy Operator
+## Install the Operator Kubernetes
 
 Aerospike Kubernetes Operator can be deployed by applying [deploy/operator.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/operator.yaml) file. This file has a deployment object containing the operator specs. This object can be modified to change specs, e.g. the number of Pods, log level for the operator, and imagePullPolicy. This will create a deployment having the specified number of Pods for the operator. For the high availability of the operator `spec.replicas` can be set to more than 1 in `.yaml`. The Operator will automatically elect a leader among all replicas.
 
@@ -79,9 +79,9 @@ aerospike-kubernetes-operator-5587bc7758-psn5t   1/1     Running   0          70
 
 This step could take some time initially as the operator image needs to be downloaded the first time.
 
-## Check operator logs
+## Check Operator logs
 
-Use the pod name obtained above to check the operator logs.
+Use the pod name obtained above to check the Operator logs.
 ```sh
 $ kubectl -n aerospike logs -f aerospike-kubernetes-operator-5587bc7758-psn5t
 ```
