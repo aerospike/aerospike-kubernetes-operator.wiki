@@ -19,7 +19,7 @@ The Operator supports the following capabilities:
 ## Get started
  * [System Requirements](System-Requirements)
  * [Install the Operator on Kubernetes](Install-the-Operator-on-Kubernetes)
- * [Deploy an Aerospike cluster](Deploy-Aerospike-cluster)
+ * [Deploy the Aerospike cluster](Deploy-Aerospike-cluster)
 
 ## See also
  * [Kubernetes](https://kubernetes.io)
