@@ -16,52 +16,6 @@ The Operator package contains example YAML configuration files for the cluster d
 - Identify if you plan to use cross-datacenter replication (XDR) and ensure that you are familiar with it
 - Ensure you are familiar with TLS for network security with Aerospike clusters. 
 
-Example Aerospike CR yaml:
-
-```sh
-apiVersion: aerospike.com/v1alpha1
-kind: AerospikeCluster
-metadata:
- name: aerocluster
- namespace: aerospike
-spec:
- size: 2
- image: aerospike/aerospike-server-enterprise:4.9.0.5
- resources:
-   requests:
-     memory: 2Gi
-     cpu: 200m
- storage:
-   filesystemVolumePolicy:
-     initMethod: deleteFiles
-     cascadeDelete: true
-   blockVolumePolicy:
-     cascadeDelete: true
-   volumes:
-     - storageClass: ssd
-       path: /opt/aerospike
-       volumeMode: filesystem
-       sizeInGB: 1
-     - path: /test/dev/xvdf
-       storageClass: ssd
-       volumeMode: block
-       sizeInGB: 5
- multiPodPerHost: true
- aerospikeAccessControl:
-   users:
-     - name: admin
-       secretName: auth-secret
-       roles:
-         - sys-admin
-         - user-admin
- aerospikeConfigSecret:
-   secretName: aerospike-secret
-   mountPath:  /etc/aerospike/secret
- aerospikeConfig:
-   service:
-     feature-key-file: /etc/aerospike/secret/features.conf
-```
-
 ## Configure persistent storage
 
 The Aerospike Operator is designed to work with dynamically provisioned storage classes. A [storage class](https://kubernetes.io/docs/concepts/storage/storage-classes/) is used to dynamically provision the persistent storage. Aerospike Server pods may have different storage volumes associated with each service.
@@ -107,6 +61,7 @@ $ kubectl  -n aerospike create secret generic auth-secret --from-literal=passwor
 ```
 
 ## Create Aerospike cluster Custom Resource (CR)
+
 Refer to the [[Configuration]] section for details of the Aerospike cluster CR. Sample Aerospike cluster CR files for different configurations can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/samples/).
 
 This custom resource can be edited later on to make any changes/manage the Aerospike cluster.
