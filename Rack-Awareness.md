@@ -1,5 +1,3 @@
-## Description
-
 In many cloud environments, it is best practice to build a cluster which spans multiple availability zones. The Aerospike Rack Awareness feature allows you to store different replicas of records (from non-master partitions) on separate hardware failure groups (for example, if replication-factor is 2, the master copy of a partition and its replica will be stored on different hardware failure groups).
 
 Aerospike’s Rack Awareness is a good fit when you need to split the database across two different availability zones. This allows database clients to read on a preferential basis from servers in their closely rack or zone. By reading from the closest rack you can significantly reduce traffic charges by limiting cross-AZ traffic as well as provide lower latency and increased stability.
