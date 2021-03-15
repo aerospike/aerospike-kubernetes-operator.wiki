@@ -1,6 +1,4 @@
-## Connect to the Aerospike cluster
-
-You can connect to an Aerospike cluster deployed by Aerospike Kubernetes Operator through asadm or through applications that use Aerospike client libraries.
+You can connect to an Aerospike cluster deployed by Aerospike Kubernetes Operator through asadm or through applications that use Aerospike client libraries. 
 
 ## Port access
 When the Aerospike cluster is deployed in a single pod per Kubernetes host mode, ports `3000 (service port)` and `4333 (TLS port)` on all Kubernetes hosts should be accessible to all client and tools.
@@ -97,7 +95,7 @@ Status:
 ```
 
 ## Connecting to the cluster
-When connecting from outside the Kubernetes cluster network, you need to use the host external IPs. By default, the operator configures access endpoints to use Kubernetes host internal IPs and alternate access endpoints to use host external IPs.
+When connecting from outside the Kubernetes cluster network, you need to use the host external IPs. By default, the Operator configures access endpoints to use Kubernetes host internal IPs and alternate access endpoints to use host external IPs.
 
 Please refer to [network policy](Configuration#network-policy) configuration for details.
 
