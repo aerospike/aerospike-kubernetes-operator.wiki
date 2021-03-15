@@ -14,7 +14,7 @@ The Operator package contains example YAML configuration files for the cluster d
 
 - Specify your configuration settings in a [custom resource (CR)](https://github.com/aerospike/aerospike-kubernetes-operator/wiki/Configuration) file. 
 - Identify if you plan to use cross-datacenter replication [(XDR)](https://github.com/aerospike/aerospike-kubernetes-operator/wiki/XDR) and ensure that you are familiar with it
-- Ensure you are familiar with [[TLS]] for network security with Aerospike clusters. 
+- Identify if you plan to use [[TLS]] for network security with Aerospike clusters. 
 
 ## Configure persistent storage
 
