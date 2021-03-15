@@ -10,11 +10,57 @@ Before deploying your Aerospike Cluster ensure that you have:
 
 ## Prepare the Aeropsike cluster configuration:
 
-The Operator package contains YAML configuration files to setup the Aerospike cluster.  After unpacking the files, the resulting directory will be /aerospike-kubernetes-operator/deploy.  Make sure to cd into this directory before you run the commands.  
+The Operator package contains example YAML configuration files for the cluster deployment. After unpacking the files, the resulting directory will be /aerospike-kubernetes-operator/deploy.  Make sure to cd into this directory before you run the commands.  
 
 - Specify your configuration settings in a customer resource (CR) file. 
 - Identify if you plan to use cross-datacenter replication (XDR) and ensure that you are familiar with it
 - Ensure you are familiar with TLS for network security with Aerospike clusters. 
+
+Example Aerospike CR yaml:
+
+```sh
+apiVersion: aerospike.com/v1alpha1
+kind: AerospikeCluster
+metadata:
+ name: aerocluster
+ namespace: aerospike
+spec:
+ size: 2
+ image: aerospike/aerospike-server-enterprise:4.9.0.5
+ resources:
+   requests:
+     memory: 2Gi
+     cpu: 200m
+ storage:
+   filesystemVolumePolicy:
+     initMethod: deleteFiles
+     cascadeDelete: true
+   blockVolumePolicy:
+     cascadeDelete: true
+   volumes:
+     - storageClass: ssd
+       path: /opt/aerospike
+       volumeMode: filesystem
+       sizeInGB: 1
+     - path: /test/dev/xvdf
+       storageClass: ssd
+       volumeMode: block
+       sizeInGB: 5
+ multiPodPerHost: true
+ aerospikeAccessControl:
+   users:
+     - name: admin
+       secretName: auth-secret
+       roles:
+         - sys-admin
+         - user-admin
+ aerospikeConfigSecret:
+   secretName: aerospike-secret
+   mountPath:  /etc/aerospike/secret
+ aerospikeConfig:
+   service:
+     feature-key-file: /etc/aerospike/secret/features.conf
+```
 
 ## Configure persistent storage
 
