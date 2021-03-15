@@ -6,7 +6,7 @@ Aerospike’s Rack Awareness is a good fit when you need to split the database a
 
 For more details, visit [Rack Awareness](https://www.aerospike.com/docs/architecture/rack-aware.html).
 
-## Add rack aware config
+## To add Rack Awareness 
 
 Rack specific config for aerospike cluster CR file.
 
