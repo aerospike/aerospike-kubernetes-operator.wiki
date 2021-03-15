@@ -1,8 +1,8 @@
-To deploy an Aerospike Cluster using the Operator, you will create the Aeropsike configuration file that describes what you want the cluster to look like (e.g. number of nodes, types of services, system resources, etc), and then push that configuration file into Kubernetes. 
+To deploy an Aerospike cluster using the Operator, you will create the Aeropsike configuration file that describes what you want the cluster to look like (e.g. number of nodes, types of services, system resources, etc), and then push that configuration file into Kubernetes. 
 
 ## Prerequisites
 
-Before deploying your Aerospike Cluster ensure that you have:
+Before deploying your Aerospike cluster ensure that you have:
 
 - Reviewed the prerequisites and system requirements
 - Downloaded the Aerospike Kubernetes Operator
