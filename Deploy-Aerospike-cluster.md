@@ -1,21 +1,22 @@
 ## Create an Aerospike Cluster
 
+To create an Aerospike Cluster using the Operator, you will create the Aeropsike configuration file that describes what you want the cluster to look like (e.g. number of nodes, types of services, system resources, etc), and then push that configuration file into Kubernetes. 
+
 ## Prerequisites
 
-Before deploying your Aerospike Cluster, you will specify your configuration settings in a customer resource (CR) file. Also ensure that you have done the following:
+Before deploying your Aerospike Cluster ensure that you have:
 
 - Reviewed the prerequisites and system requirements
 - Downloaded the Aerospike Kubernetes Operator
 - Installed the Operator on Kubernetes, and ensure that it is up and running
 
-The download package containers YAML configuration files to setup the Aeropsike cluster. After unpacking the files, the resulting directory will be /aerospike-kubernetes-operator/deploy.  Make sure to cd into this directory before you run the commands.  
-
 ## Prepare the Aeropsike cluster configuration:
+
+The Operator package contains YAML configuration files to setup the Aerospike cluster.  After unpacking the files, the resulting directory will be /aerospike-kubernetes-operator/deploy.  Make sure to cd into this directory before you run the commands.  
 
 - Specify your configuration settings in a customer resource (CR) file. 
 - Identify if you plan to use cross-datacenter replication (XDR) and ensure that you are familiar with it
 - Ensure you are familiar with TLS for network security with Aerospike clusters. 
-
 
 ## Configure persistent storage
 
