@@ -1,4 +1,4 @@
-In many cloud environments, it is a best practice to build a cluster which spans multiple availability zones. For example, if you configure a replication-factor of 2, the master copy of the partition and its replica will be stored on separate hardware failure groups. you can store different replicas of records from non-master partitions on separate hardware groups.
+In many cloud environments, it is a best practice to build a cluster which spans multiple availability zones. For example, if you configure a replication-factor of 2, the master copy of the partition and its replica will be stored on separate hardware failure groups. 
 
 Aerospike’s Rack Awareness is a good fit when you need to split the database across availability zones. This allows a database client to read on a preferential basis from servers in their closely rack or zone. By reading from the closest rack you can significantly reduce traffic charges by limiting cross-AZ traffic as well as provide lower latency and increased stability.  
 
