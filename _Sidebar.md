@@ -2,7 +2,7 @@
 
 ### [[Home]]
 
-### Introduction
+### Getting Started
 
 - [System Requirements](System-Requirements)
 - [Install the Operator](Install-the-Operator-on-Kubernetes)
