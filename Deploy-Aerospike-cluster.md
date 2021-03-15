@@ -22,9 +22,9 @@ The download package containers YAML configuration files to setup the Aeropsike 
 The Aerospike Operator is designed to work with dynamically provisioned storage classes. A [storage class] (https://kubernetes.io/docs/concepts/storage/storage-classes/) is used to dynamically provision the persistent storage. Aerospike Server pods may have different storage volumes associated with each service.
 
 To learn more about configuring persistent storage:
-For Amazon Elastic Kubernetes Service, the instructions are [here](https://docs.aws.amazon.com/eks/latest/userguide/storage-classes.html).
-For Google Kubernetes Engine, the instructions are [here](https://cloud.google.com/kubernetes-engine/docs/how-to/persistent-volumes/ssd-pd) 
-For Microsoft Azure Kubernetes Service, the instructions are [here](https://docs.microsoft.com/en-us/azure/aks/azure-disks-dynamic-pv).
+* For Amazon Elastic Kubernetes Service, the instructions are [here](https://docs.aws.amazon.com/eks/latest/userguide/storage-classes.html).
+* For Google Kubernetes Engine, the instructions are [here](https://cloud.google.com/kubernetes-engine/docs/how-to/persistent-volumes/ssd-pd) 
+* For Microsoft Azure Kubernetes Service, the instructions are [here](https://docs.microsoft.com/en-us/azure/aks/azure-disks-dynamic-pv).
 
 Persistent storage on the pods will use these storage class provisioners to provision storage. 
 
@@ -45,7 +45,7 @@ For MicroK8s
 $ kubectl apply -f deploy/samples/storage-classes/microk8s-filesystem-storage-class.yaml
 ```
 
-See[Storage Provisioning](Storage-provisioning) for more details on configuring persistent storage.
+See [Storage Provisioning](Storage-provisioning) for more details on configuring persistent storage.
 
 ## Create secrets
 Create secrets to setup Aerospike authentication, TLS, and feature.conf. See [[TLS]] for more details.
