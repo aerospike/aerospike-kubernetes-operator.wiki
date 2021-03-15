@@ -1,17 +1,13 @@
 ## What does it support?
 
-The Aeropsike Operator deploys and manages Aerospike Database Enterprise Edition, versions 4.0.0 and later and is supported on the following platforms:
+The Aeropsike Operator deploys and manages Aerospike Database Enterprise Edition, versions 4.6.0 and later.  
+
+The Operator is supported on the following platforms:
 
  * Kubernetes 1.16, 1.17, 1.18
  * Amazon Elastic Kubernetes Service 
  * Google Kubernetes Engine
  * Microsoft Azure Kubernetes Service
-
-Supported K8s version
- * Client 1.6+
- * Server 1.6+
-
-Please note that the Operator is currently in beta and the custom resource specification may evolve and change.
 
 ## How does it work?
 
