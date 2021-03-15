@@ -73,7 +73,7 @@ To learn more about configuring persistent storage:
 
 Persistent storage on the pods will use these storage class provisioners to provision storage. 
 
-Create/tweak the sample storage classes to create the required storage classes based on your Kubernetes environment.
+To apply a sample storage class based on your Kubernetes environment:
 
 For GKE
 ```sh
