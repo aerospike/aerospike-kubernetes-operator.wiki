@@ -19,7 +19,7 @@ The download package containers YAML configuration files to setup the Aeropsike 
 
 ## Configure persistent storage
 
-The Aerospike Operator is designed to work with dynamically provisioned storage classes. A [storage class] (https://kubernetes.io/docs/concepts/storage/storage-classes/) is used to dynamically provision the persistent storage. Aerospike Server pods may have different storage volumes associated with each service.
+The Aerospike Operator is designed to work with dynamically provisioned storage classes. A [storage class](https://kubernetes.io/docs/concepts/storage/storage-classes/) is used to dynamically provision the persistent storage. Aerospike Server pods may have different storage volumes associated with each service.
 
 To learn more about configuring persistent storage:
 * For Amazon Elastic Kubernetes Service, the instructions are [here](https://docs.aws.amazon.com/eks/latest/userguide/storage-classes.html).
