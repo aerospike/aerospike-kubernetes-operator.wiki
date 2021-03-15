@@ -11,7 +11,7 @@ Also see [[Configuration]] file for the use of `multiPodPerHost` setting.
 
 ## Obtain the Aerospike node endpoints
 
-Run the kubectl describe command to get the IP addresses and port numbers to use:
+Run the kubectl describe command to get the IP addresses and port numbers:
 
  kubectl -n <Kubernetes_namespace> describe aerospikecluster <Aerospike_cluster>
 
@@ -121,12 +121,12 @@ use-services-alternate: false
 ```
 
 ### With asadm
-To use asadm from outside the Kubernetes network run
+To use asadm from outside the Kubernetes network:
 ```sh
 $ asadm -h 34.70.193.192:31312 -U admin -P admin123 --services-alternate
 ```
 
-To use asadm from within the Kubernetes network run
+To use asadm from within the Kubernetes network:
 ```sh
 $ asadm -h 10.128.15.225:31312 -U admin -P admin123
 ```
