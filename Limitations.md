@@ -1,9 +1,8 @@
 ## General
-  * Operator does not support Aerospike Community Edition (CE)
+  * The Aerospike Kubernetes Operator does not support Aerospike Community Edition (CE)
 
 ## While deploying a cluster
   * AerospikeCluster name cannot have char '-'
-  * Supported build base version:
   * aerospikeConfig cannot be empty
   * aerospikeConfig.namespace cannot be nil or empty
   * ca-path in TLS config not allowed, Only ca-file is allowed
