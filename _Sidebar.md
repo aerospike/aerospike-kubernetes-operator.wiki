@@ -6,7 +6,7 @@
 
 - [System Requirements](System-Requirements)
 - [Install the Operator](Install-the-Operator-on-Kubernetes)
-- [Create the Aerospike cluster](Deploy-Aerospike-cluster)
+- [Create the Aerospike cluster](Create-Aerospike-cluster)
 - [Connect to the Aerospike cluster](Connect-to-the-Aerospike-cluster)
 - [[Limitations]]
 
