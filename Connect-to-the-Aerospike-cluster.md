@@ -1,3 +1,7 @@
+## Connect to the Aerospike cluster
+
+You can connect to an Aerospike cluster deployed by Aerospike Kubernetes Operator through asadm or through applications that use Aerospike client libraries.
+
 ## Port access
 When the Aerospike cluster is deployed in a single pod per Kubernetes host mode, ports `3000 (service port)` and `4333 (TLS port)` on all Kubernetes hosts should be accessible to all client and tools.
 
@@ -8,7 +12,13 @@ Configure the firewall rules for the Kubernetes cluster accordingly.
 Also see [[Configuration]] file for the use of `multiPodPerHost` setting.
 
 ## Obtain the Aerospike node endpoints
-Use kubectl describe to get the status of the cluster. The **Status > Pods*** section provides pod-wise access, alternate access, TLS access, and TLS alternate access endpoints as well as TLS name (if TLS is configured) to be used to access the cluster.
+
+Run the kubectl describe command to get the IP addresses and port numbers to use:
+
+ kubectl -n <Kubernetes_namespace> describe aerospikecluster <Aerospike_cluster>
+
+
+The **Status > Pods*** section provides pod-wise access, alternate access, TLS access, and TLS alternate access endpoints as well as TLS name (if TLS is configured) to be used to access the cluster.
 
 ```sh
 $ kubectl -n aerospike describe aerospikecluster aerocluster
