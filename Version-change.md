@@ -1,7 +1,10 @@
+The Operator performs a rolling upgrade of the Aerospike cluster one node at a time.  A new node is created with the same pod configuration as the chosen node to upgrade. 
+
 For this example assume that cluster is deployed using a file named `aerospike-cluster.yaml`.
 
-## Change the image
-Change the `spec.image` field in the aerocluster CR to the desired Aerospike enterprise server docker image.
+## Initiate the Upgrade
+
+To upgrade the Aerospike cluster change the `spec.image` field in the aerocluster CR to the desired Aerospike enterprise server docker image.
 
 ```yaml
 apiVersion: aerospike.com/v1alpha1
@@ -34,6 +37,7 @@ aerocluster-0-2     1/1     Running         0          30s
 aerocluster-0-3     1/1     Terminating     0          30s
 ```
 After all the pods have restarted, use kubectl describe to get the status of the cluster. Check `image` for all Pods.
+
 ```sh
 $ kubectl -n aerospike describe aerospikecluster aerocluster
 Name:         aerocluster
