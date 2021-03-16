@@ -12,7 +12,7 @@
 
 ### Configuration
 - [[Custom Resources]]
-- [Modify Aerospike configuration](Aerospike-configuration)
+- [Aerospike configuration mapping](Aerospike-configuration)
 - [Rack Awareness](Rack-awareness)
 - [Multiple Aeropsike clusters](Multiple-Aerospike-clusters)
 
