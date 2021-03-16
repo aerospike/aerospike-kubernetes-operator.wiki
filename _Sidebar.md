@@ -11,7 +11,7 @@
 - [[Limitations]]
 
 ### Configuration
-- [[Configuration]]
+- [[Custom Resources]]
 - [Modify Aerospike configuration](Aerospike-configuration)
 - [Rack Awareness](Rack-awareness)
 - [Multiple Aeropsike clusters](Multiple-Aerospike-clusters)
