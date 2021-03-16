@@ -1,6 +1,6 @@
 The Operator translates the Aerospike server **aerospike.conf** file into YAML.
 
-Different Aerospike Server versions have may have different aerospike.conf and yaml representations.Please check [config-schemas](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/docs/config-schemas) for JSON schemas for all supported versions.
+Different Aerospike Server versions have may have different aerospike.conf and yaml representations. Please check [config-schemas](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/docs/config-schemas) for JSON schemas for all supported versions.
 
 Here are the rule to translate aerospike.conf configuration to yaml.
 
