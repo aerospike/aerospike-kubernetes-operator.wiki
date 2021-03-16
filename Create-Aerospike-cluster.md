@@ -62,9 +62,9 @@ $ kubectl  -n aerospike create secret generic auth-secret --from-literal=passwor
 
 ## Create Aerospike cluster Custom Resource (CR)
 
-Refer to the [[Configuration]] section for details of the Aerospike cluster CR. Sample Aerospike cluster CR files for different configurations can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/samples/).
+Refer to the [[Configuration]] section for details of the Aerospike cluster custom resource CR. Sample Aerospike cluster CR files for different configurations can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/samples/).
 
-This custom resource can be edited later on to make any changes/manage the Aerospike cluster.
+This custom resource file can be edited later on to make any changes/manage the Aerospike cluster.
 
 
 ## Deploy Aerospike cluster
