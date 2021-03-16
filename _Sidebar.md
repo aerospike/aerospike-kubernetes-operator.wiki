@@ -17,9 +17,9 @@
 - [Multiple Aeropsike clusters](Multiple-Aerospike-clusters)
 
 ### Management
-- [Scale up/down](Scaling)
-- [Version upgrade](Version-upgrade)
 - [Modify Aerospike cluster](Aerospike-configuration-change)
+- [Version upgrade](Version-upgrade)
+- [Scale up/down](Scaling)
 - [Delete Aerospike cluster](Delete-Aerospike-cluster)
 
 ### Storage
