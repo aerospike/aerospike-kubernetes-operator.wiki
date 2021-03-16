@@ -14,8 +14,8 @@ The Operator is supported on the following platforms:
 The Aerospike Operator extends Kubernetes by defining types that represent Aerospike clusters. These types are declarative; they define what the cluster should look like. The Operator monitors Kubernetes for Aeropsike resources, creating or updating Aeropsike Clusters to match the defined specification. 
 
 ## Get started
- * [Deploy the Operator](Deploy-operator)
- * [Deploy an Aerospike cluster](Deploy-Aerospike-cluster)
+ * [Install the Operator](Install-the-Operator-on-Kubernetes)
+ * [Create the Aerospike cluster](Create-the-Aerospike-cluster)
 
 ## See also
  * [Kubernetes](https://kubernetes.io)
