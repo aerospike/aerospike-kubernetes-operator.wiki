@@ -15,7 +15,7 @@ The Aerospike Operator extends Kubernetes by defining types that represent Aeros
 
 ## Get started
  * [Install the Operator](Install-the-Operator-on-Kubernetes)
- * [Create the Aerospike cluster](Create-the-Aerospike-cluster)
+ * [Create the Aerospike cluster](Create-Aerospike-cluster)
 
 ## See also
  * [Kubernetes](https://kubernetes.io)
