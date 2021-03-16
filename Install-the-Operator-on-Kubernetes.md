@@ -96,5 +96,5 @@ t=2020-03-26T06:23:43+0000 lvl=info msg="Registering Components" module=cmd call
 ```
 
 ## Next
- - [Deploy Aerospike cluster](Deploy-Aerospike-cluster)
+ - [Create the Aerospike cluster](Create-Aerospike-cluster)
  - [[Configuration]]
