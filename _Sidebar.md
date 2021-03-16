@@ -19,7 +19,7 @@
 ### Management
 - [Scale up/down](Scaling)
 - [Version upgrade/downgrade](Version-change)
-- [Aerospike configuration change](Aerospike-configuration-change)
+- [Modify Aerospike cluster](Aerospike-configuration-change)
 - [Delete Aerospike cluster](Delete-Aerospike-cluster)
 
 ### Storage
