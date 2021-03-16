@@ -18,7 +18,7 @@
 
 ### Management
 - [Scale up/down](Scaling)
-- [Aerospike version upgrade/downgrade](Version-change)
+- [Version upgrade/downgrade](Version-change)
 - [Aerospike configuration change](Aerospike-configuration-change)
 - [Delete Aerospike cluster](Delete-Aerospike-cluster)
 
