@@ -1,7 +1,7 @@
 
 Kubernetes uses [YAML](https://YAML.org/) to express it's configuration whereas the Aerospike DB uses [it's own format for configuration](https://www.aerospike.com/docs/operations/configure/index.html) which it stores in `aerospike.conf`.
 
-The Kubernetes Operator translates it's YAML configurations to the Aerospike server's own `aerospike.conf` format.
+The Aerospike Kubernetes Operator translates it's YAML configurations to the Aerospike server's own `aerospike.conf` format.
 
 Different Aerospike DB versions have may have different `aerospike.conf` representations. Please check [config-schemas](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/docs/config-schemas) for JSON schemas for all supported versions.
 
