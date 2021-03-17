@@ -69,7 +69,7 @@ This custom resource file can be edited later on to make any changes/manage the 
 
 ## Deploy Aerospike cluster
 
-Use the CR yaml file create above to deploy an Aerospike cluster.
+Use the CR yaml file that you created to deploy an Aerospike cluster.
 ```sh
 $ kubectl apply -f deploy/samples/dim_nostorage_cluster_cr.yaml
 ```
