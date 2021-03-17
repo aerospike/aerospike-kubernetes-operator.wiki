@@ -50,4 +50,4 @@ credentials
 ```
 
 ## Deploy the cluster
-Follow the instructions [[here|Deploy-Aerospike-cluster#deploy-aerospike-cluster]] to deploy this configuration.
+Follow the instructions [[here|Create-Aerospike-cluster#deploy-aerospike-cluster]] to deploy this configuration.
