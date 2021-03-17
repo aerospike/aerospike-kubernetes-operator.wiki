@@ -15,6 +15,7 @@
 - [Aerospike configuration mapping](Aerospike-configuration)
 - [Rack Awareness](Rack-awareness)
 - [Multiple Aeropsike clusters](Multiple-Aerospike-clusters)
+- [Enable XDR](XDR)
 
 ### Management
 - [Modify Aerospike cluster](Aerospike-configuration-change)
@@ -36,9 +37,6 @@
 
 ### Security
 - [[TLS]]
-
-### XDR
-- [Enable XDR](XDR)
 
 ### Resources
 - [Kubernetes](https://kubernetes.io/)
