@@ -20,6 +20,7 @@
 - [Modify Aerospike cluster](Aerospike-configuration-change)
 - [Version upgrade](Version-upgrade)
 - [Scale up/down](Scaling)
+- [Kubernetes secrets](Kubernetes-secrets)
 - [Delete Aerospike cluster](Delete-Aerospike-cluster)
 
 ### Storage
@@ -32,7 +33,6 @@
 - [HDD storage with data in index](HDD-storage-with-data-in-index)
 - [HDD storage with data in memory](HDD-storage-with-data-in-memory)
 - [Shadow device](Shadow-device)
-
 
 ### Security
 - [[TLS]]
