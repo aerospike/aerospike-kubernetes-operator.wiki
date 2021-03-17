@@ -12,7 +12,6 @@ These are the rules we use to translate between Kubernetes' YAML and Aerospike's
 ### Simple Key and Values
 
 Simple key value pairs file translate directly with the exception being [storage sizes](#storage-sizes).
-E.g.
 
 YAML
 
@@ -30,12 +29,12 @@ memory-size 4G
 
 ### Storage Sizes
 
-Memory, file, devices sizes in the YAML format are integers and need to be specified as number of bytes.
+Memory, file, and devices sizes in the YAML format are integers and need to be specified as number of bytes. In `aerospike.conf` one may optionally provide a unit as a string.
 
 YAML
 
 ```yaml
-memory-size: 4294967296 #4G
+memory-size: 4294967296 # 4G
 memory-size: 419430400  # 400M
 ```
 
@@ -48,7 +47,7 @@ memory-size 400M
 
 ### Lists of Simple Values
 
-YAML uses a key's plural form when there are a list of values (and a list type).
+YAML uses a key's plural form when there are a list of values (and it uses a list type).
 
 Lists of simple values are written in Aerospike by repeating the same configuration key multiple times.
 
@@ -105,7 +104,7 @@ service {
 
 ### Named Sections
 
-Named sections which can have multiple named entries in `aerospike.conf` file like `namespace`, `dc`, `datacenter`, etc. will be translated to a named list of maps in YAML
+Named sections which can have multiple named entries in `aerospike.conf` file (eg `namespace`, `dc`, `datacenter`, etc.) will be translated to a named list of maps in YAML
 
 The name of the list will be the plural form of the `aerospike.conf` section.
 
