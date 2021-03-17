@@ -95,5 +95,6 @@ aerocluster-0-1     1/1     Running     0          48s
 ```
 
 ## Next
- - [[Configuration]]
- - [Connecting to the Aerospike cluster](Connecting-to-the-Aerospike-cluster)
+- [Cluster configuration settings](Cluster-configuration-settings)
+- [Connect to the Aerospike cluster](Connect-to-the-Aerospike-cluster)
+ 
