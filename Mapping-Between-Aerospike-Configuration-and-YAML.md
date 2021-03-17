@@ -150,6 +150,47 @@ namespace bar {
 
 ## Complete Example
 
+YAML
+
+```yaml
+service:
+  proto-fd-max: 15000
+
+security:
+  enable-security: true
+
+logging:
+  - name: console
+    any: info
+  - name: /var/log/aerospike/aerospike.log
+    any: info
+
+xdr:
+  enable-xdr: true
+  xdr-digestlog-path: /opt/aerospike/xdr/digestlog 5G
+  xdr-compression-threshold: 1000
+  datacenters:
+    - name: REMOTE_DC_1
+      dc-node-address-ports:
+       - 172.68.17.123 3000
+      dc-security-config-file: /etc/aerospike/secret/security_credentials_DC1.txt
+
+namespaces:
+  - name: test
+    enable-xdr: true
+    xdr-remote-datacenter: REMOTE_DC_1
+    replication-factor: 2
+    memory-size: 4294967296
+    storage-engine:
+      files:
+        - /opt/aerospike/data/test.dat
+      filesize: 4294967296
+      data-in-memory: true # Store data in memory in addition to file.
+
+mod-lua:
+  user-path: /opt/aerospike/usr/udf/lua
+```
+
 `aerospike.conf`
 
 ```
@@ -197,45 +238,4 @@ namespace test {       # Define namespace record policies and storage engine
 mod-lua {                # location of UDF modules
     user-path /opt/aerospike/usr/udf/lua
 }
-```
-
-YAML
-
-```yaml
-service:
-  proto-fd-max: 15000
-
-security:
-  enable-security: true
-
-logging:
-  - name: console
-    any: info
-  - name: /var/log/aerospike/aerospike.log
-    any: info
-
-xdr:
-  enable-xdr: true
-  xdr-digestlog-path: /opt/aerospike/xdr/digestlog 5G
-  xdr-compression-threshold: 1000
-  datacenters:
-    - name: REMOTE_DC_1
-      dc-node-address-ports:
-       - 172.68.17.123 3000
-      dc-security-config-file: /etc/aerospike/secret/security_credentials_DC1.txt
-
-namespaces:
-  - name: test
-    enable-xdr: true
-    xdr-remote-datacenter: REMOTE_DC_1
-    replication-factor: 2
-    memory-size: 4294967296
-    storage-engine:
-      files:
-        - /opt/aerospike/data/test.dat
-      filesize: 4294967296
-      data-in-memory: true # Store data in memory in addition to file.
-
-mod-lua:
-  user-path: /opt/aerospike/usr/udf/lua
 ```
