@@ -23,7 +23,7 @@
 - [Scale up/down](Scaling)
 - [Kubernetes secrets](Kubernetes-secrets)
 - [Delete Aerospike cluster](Delete-Aerospike-cluster)
-- [Manage TLS certificates](TLS)
+- [Manage TLS certificates](Manage-TLS-certificates)
 
 ### Storage
 - [Provisioning](Storage-provisioning)
