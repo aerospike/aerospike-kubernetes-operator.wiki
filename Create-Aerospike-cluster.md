@@ -14,7 +14,7 @@ The Operator package contains example YAML configuration files for the cluster d
 
 - Specify your configuration settings in a custom resource [(CR)](https://github.com/aerospike/aerospike-kubernetes-operator/wiki/Configuration) file. 
 - Identify if you plan to use cross-datacenter replication [(XDR)](https://github.com/aerospike/aerospike-kubernetes-operator/wiki/XDR) and ensure that you are familiar with it
-- Identify if you plan to use [[TLS]] for network security with Aerospike clusters. 
+- Identify if you plan to use TLS for network security with Aerospike clusters. 
 
 ## Configure persistent storage
 
@@ -47,7 +47,7 @@ $ kubectl apply -f deploy/samples/storage-classes/microk8s-filesystem-storage-cl
 See [Storage Provisioning](Storage-provisioning) for more details on configuring persistent storage.
 
 ## Create secrets
-Create secrets to setup Aerospike authentication, TLS, and feature.conf. See [[TLS]] for more details.
+Create secrets to setup Aerospike authentication, TLS, and feature.conf. See [[Manage-TLS-Certificates]] for more details.
 
 Aerospike secrets like TLS certificates, security credentials, and features.conf can be packaged in a single directory and converted to Kubernetes secrets like so
 
