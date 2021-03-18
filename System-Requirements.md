@@ -1,6 +1,6 @@
 ## What does it support?
 
-The Aeropsike Operator deploys and manages Aerospike Database Enterprise Edition, versions 4.6.0 and later.  
+The Aerospike Operator deploys and manages Aerospike Database Enterprise Edition, versions 4.6.0 and later.  
 
 The Operator is supported on the following platforms:
 
@@ -11,7 +11,7 @@ The Operator is supported on the following platforms:
 
 ## How does it work?
 
-The Aerospike Operator extends Kubernetes by defining types that represent Aerospike clusters. These types are declarative; they define what the cluster should look like. The Operator monitors Kubernetes for Aeropsike resources, creating or updating Aeropsike Clusters to match the defined specification. 
+The Aerospike Operator extends Kubernetes by defining types that represent Aerospike clusters. These types are declarative; they define what the cluster should look like. The Operator monitors Kubernetes for Aerospike resources, creating or updating Aerospike Clusters to match the defined specification. 
 
 ## Get started
  * [Install the Operator](Install-the-Operator-on-Kubernetes)
