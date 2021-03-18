@@ -1,6 +1,6 @@
 Kubernetes secrets are used to store information securely. You can create secrets to setup Aerospike authentication, TLS, and feature.conf. See [[TLS]] for more details.
 
-## Create Kubernetes secret for a folder
+## Create a Kubernetes secret for a folder
 
 To create a Kubernetes secret for connectivity to the Aerospike cluster, the Aeropsike features.conf can be packaged in a single directory and converted to Kubernetes secrets with the following command:
 
