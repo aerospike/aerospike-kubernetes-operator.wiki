@@ -1,6 +1,6 @@
 Scaling namespace storage (vertical scaling) is a bit complex. The Operator uses k8s StatefulSet for deploying Aerospike-cluster. StatefulSet uses PersistentVolumeClaim for providing storage. Currently a PersistentVolumeClaim cannot be updated. Hence the Operator can not provide a simple solution for vertical scaling. 
 
-## Aeropsike Rack Awareness for Vertical Scaling
+## Aerospike Rack Awareness for Vertical Scaling
 
 To perform vertical scaling, the Aerospike Rack Awareness feature can be applied.  
 
