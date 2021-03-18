@@ -12,9 +12,7 @@ Before deploying your Aerospike cluster ensure that you have:
 
 The Operator package contains example YAML configuration files for the cluster deployment. After unpacking the files, the resulting directory will be /aerospike-kubernetes-operator/deploy.  Make sure to cd into this directory before you run the commands.  
 
-- Specify your configuration settings in a custom resource [(CR)](https://github.com/aerospike/aerospike-kubernetes-operator/wiki/Configuration) file. 
-- Identify if you plan to use cross-datacenter replication [(XDR)](https://github.com/aerospike/aerospike-kubernetes-operator/wiki/XDR) and ensure that you are familiar with it
-- Identify if you plan to use TLS for network security with Aerospike clusters. 
+The use case for your cluster will help you to determine which configuration parameters that you need to set in the custom resource[(CR)](https://github.com/aerospike/aerospike-kubernetes-operator/wiki/Configuration) file. Identify your requirements for storage, if you plan to use cross-datacenter replication [(XDR)], or [[Manage-TLS-Certificates] for network security with you Aerospike clusters. 
 
 ## Configure persistent storage
 
