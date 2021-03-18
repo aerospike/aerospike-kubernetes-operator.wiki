@@ -23,6 +23,7 @@
 - [Scale up/down](Scaling)
 - [Kubernetes secrets](Kubernetes-secrets)
 - [Delete Aerospike cluster](Delete-Aerospike-cluster)
+- [Manage TLS Certificates](TLS)
 
 ### Storage
 - [Provisioning](Storage-provisioning)
@@ -34,9 +35,6 @@
 - [HDD storage with data in index](HDD-storage-with-data-in-index)
 - [HDD storage with data in memory](HDD-storage-with-data-in-memory)
 - [Shadow device](Shadow-device)
-
-### Security
-- [[TLS]]
 
 ### Resources
 - [Kubernetes](https://kubernetes.io/)
