@@ -3,7 +3,7 @@ To deploy a cluster as XDR source, you should configure `dc-security-config-file
 For more details, visit [configure cross-datacenter](https://www.aerospike.com/docs/operations/configure/cross-datacenter/)
 
 ## Enable XDR and create a remote DC
-Following is the XDR specific config for aerospike cluster CR file.
+Following is the XDR specific config for the Aerospike cluster CR file.
 ```yaml
   fileStorage:
     - storageClass: ssd
