@@ -4,7 +4,7 @@ For more details, visit [Rack Awareness](https://www.aerospike.com/docs/architec
 
 ## To add Rack Awareness 
 
-Rack specific config for aerospike cluster CR file.
+Rack specific config for the Aerospike cluster CR file.
 
 ```yaml
   rackConfig:
