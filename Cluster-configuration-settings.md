@@ -154,7 +154,7 @@ The fields in this structure are
 
 ## Network Policy
 
-This section configures IP and port types used for access, alternate access, TLS access, and TLS alternate access endpoints on the Aeropsike cluster.
+This section configures IP and port types used for access, alternate access, TLS access, and TLS alternate access endpoints on the Aerospike cluster.
 
 Three types of endpoint configurations are supported.
 - pod - uses the Kubernetes pod IP and Aerospike port that will work from other pods in the same Kubernetes cluster
@@ -166,10 +166,10 @@ The fields in this structure are
 
 | Field                   | Required | Type    | Default | Description|
 | ---                     | ---      | ---     | ---     |  ---        |
-| access     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike access endpoint.|
-| alternateAccess     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike alternate access endpoint.|
-| tlsAccess     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aeropsike TLS access endpoint.|
-| tlsAlternateAccess     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aeropsike TLS alternate endpoint.|
+| access     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aerospike access endpoint.|
+| alternateAccess     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aerospike alternate access endpoint.|
+| tlsAccess     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostInternal   | Configures Aerospike TLS access endpoint.|
+| tlsAlternateAccess     <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Enum [pod, hostInternal, hostExternal] | hostExternal   | Configures Aerospike TLS alternate endpoint.|
 
 
 
