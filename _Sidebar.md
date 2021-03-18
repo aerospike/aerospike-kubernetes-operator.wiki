@@ -12,7 +12,7 @@
 
 ### Configuration
 - [Cluster configuration settings](Cluster-configuration-settings)
-- [Aerospike configuration mapping](Aerospike-configuration)
+- [Aerospike configuration mapping](Aerospike-configuration-mapping)
 - [Rack Awareness](Rack-awareness)
 - [Multiple Aerospike clusters](Multiple-Aerospike-clusters)
 - [Enable XDR](XDR)
