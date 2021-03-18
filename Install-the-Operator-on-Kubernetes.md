@@ -36,7 +36,7 @@ The deploy folder has the prerequisite files.
 
 ## Create a new Kubernetes namespace
 
-Create a new Kubernetes namespace for Aerospike. This will help in putting all aerospike related resource in a single logical space.
+Create a new Kubernetes namespace for Aerospike. This will help in putting all Aerospike related resource in a single logical space.
 
 ```sh
 $ kubectl create namespace aerospike
