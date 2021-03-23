@@ -1,4 +1,4 @@
-To deploy an Aerospike cluster using the Operator, you will create an Aerospike custom resource file that describes what you want the cluster to look like (e.g. number of nodes, types of services, system resources, etc), and then push that configuration file into Kubernetes. 
+To deploy an Aerospike cluster using the Operator, you will create an Aerospike custom resource file that describes what you want the cluster to look like (e.g. number of nodes, types of services, system resources, etc), and then push that configuration file into Kubernetes.
 
 ## Prerequisites
 
@@ -10,9 +10,9 @@ Before deploying your Aerospike cluster ensure that you have:
 
 ## Prepare the Aerospike cluster configuration:
 
-The Operator package contains example YAML configuration files for the cluster deployment. After unpacking the files, the resulting directory will be /aerospike-kubernetes-operator/deploy.  Make sure to cd into this directory before you run the commands.  
+The Operator package contains example YAML configuration files for the cluster deployment. After unpacking the files, the resulting directory will be /aerospike-kubernetes-operator/deploy.  Make sure to cd into this directory before you run the commands.
 
-The use case for your cluster will help you to determine which configuration parameters that you need to set in the custom resource [(CR)](https://github.com/aerospike/aerospike-kubernetes-operator/wiki/Configuration) file. Identify your requirements for storage, if you plan to [enable XDR](XDR), or [manage TLS certificates](Manage-TLS-certificates) for network security with your Aerospike clusters. 
+The use case for your cluster will help you to determine which configuration parameters that you need to set in the custom resource [(CR)](https://github.com/aerospike/aerospike-kubernetes-operator/wiki/Configuration) file. Identify your requirements for storage, if you plan to [enable XDR](XDR), or [manage TLS certificates](Manage-TLS-certificates) for network security with your Aerospike clusters.
 
 ## Configure persistent storage
 
@@ -20,26 +20,26 @@ The Aerospike Operator is designed to work with dynamically provisioned storage 
 
 To learn more about configuring persistent storage:
 * For Amazon Elastic Kubernetes Service, the instructions are [here](https://docs.aws.amazon.com/eks/latest/userguide/storage-classes.html).
-* For Google Kubernetes Engine, the instructions are [here](https://cloud.google.com/kubernetes-engine/docs/how-to/persistent-volumes/ssd-pd) 
+* For Google Kubernetes Engine, the instructions are [here](https://cloud.google.com/kubernetes-engine/docs/how-to/persistent-volumes/ssd-pd)
 * For Microsoft Azure Kubernetes Service, the instructions are [here](https://docs.microsoft.com/en-us/azure/aks/azure-disks-dynamic-pv).
 
-Persistent storage on the pods will use these storage class provisioners to provision storage. 
+Persistent storage on the pods will use these storage class provisioners to provision storage.
 
 To apply a sample storage class based on your Kubernetes environment:
 
 For GKE
 ```sh
-$ kubectl apply -f deploy/samples/storage-classes/gce-ssd-storage-class.yaml
+$ kubectl apply -f deploy/samples/storage/gce_ssd_storage_class.yaml
 ```
 
 For EKS
 ```sh
-$ kubectl apply -f deploy/samples/storage-classes/eks-ssd-storage-class.yaml
+$ kubectl apply -f deploy/samples/storage/eks_ssd_storage_class.yaml
 ```
 
 For MicroK8s
 ```sh
-$ kubectl apply -f deploy/samples/storage-classes/microk8s-filesystem-storage-class.yaml
+$ kubectl apply -f deploy/samples/storage/microk8s_filesystem_storage_class.yaml
 ```
 
 See [Storage Provisioning](Storage-provisioning) for more details on configuring persistent storage.
@@ -60,7 +60,7 @@ $ kubectl  -n aerospike create secret generic auth-secret --from-literal=passwor
 
 ## Create Aerospike cluster Custom Resource (CR)
 
-Refer to the [[cluster configuration settings]] section for details on the Aerospike cluster custom resource (CR) file. Sample Aerospike cluster CR files for different configurations can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/samples/).
+Refer to the [[cluster configuration settings]] section for details on the Aerospike cluster custom resource (CR) file. Sample Aerospike cluster CR files for different configurations can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/samples/).
 
 This custom resource file can be edited later on to make any changes/manage the Aerospike cluster.
 
@@ -95,4 +95,3 @@ aerocluster-0-1     1/1     Running     0          48s
 ## Next
 - [Cluster configuration settings](Cluster-configuration-settings)
 - [Connect to the Aerospike cluster](Connect-to-the-Aerospike-cluster)
- 

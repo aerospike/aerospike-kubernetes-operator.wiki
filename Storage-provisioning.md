@@ -40,7 +40,7 @@ $ sudo ln -s /dev/nvme0n1 /mnt/disks/
 $ sudo ln -s /dev/nvme0n2 /mnt/disks/
 ```
 
-> Note: <br /> You can use also your own discovery directory, but make sure that the [provisioner](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/aerospike_local_volume_provisioner.yaml) is also configured to point to the same directory.
+> Note: <br /> You can use also your own discovery directory, but make sure that the [provisioner](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/samples/storage/aerospike_local_volume_provisioner.yaml) is also configured to point to the same directory.
 
 ### Configure and deploy local volume provisioner
 
@@ -48,16 +48,16 @@ To automate the local volume provisioning, we will create and run a provisioner 
 
 The provisioner will run as a `DaemonSet` which will manage the local SSDs on each node based on a discovery directory, create/delete the PersistentVolumes and clean up the storage when it is released.
 
-The local volume static provisioner for this example is defined in [aerospike_local_volume_provisioner.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/aerospike_local_volume_provisioner.yaml).
+The local volume static provisioner for this example is defined in [aerospike_local_volume_provisioner.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/samples/storage/aerospike_local_volume_provisioner.yaml).
 
-The storage class yaml is defined in [local_storage_class.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/samples/storage-classes/local-storage-class.yaml).
+The storage class yaml is defined in [local_storage_class.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/samples/storage/local_storage_class.yaml).
 
 Create local storage class and then deploy the provisioner.
 
 ```sh
-$ kubectl create -f deploy/local_storage_class.yaml
+$ kubectl create -f deploy/samples/storage/local_storage_class.yaml
 
-$ kubectl create -f deploy/aerospike_local_volume_provisioner.yaml
+$ kubectl create -f deploy/samples/aerospike_local_volume_provisioner.yaml
 ```
 
 Verify the discovered and created PV objects,

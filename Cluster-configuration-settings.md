@@ -1,6 +1,6 @@
 ## Custom Resource Definition and Custom Resource
 
-The Operator [CRD](https://github.com/aerospike/aerospike-kubernetes-operator/blob/master/deploy/crds/aerospike.com_aerospikeclusters_crd.yaml) specifies the CR that the operator uses. The Aerospike cluster Custom Resource (CR) based on this CRD drives the deployment and management of Aerospike clusters. To create and deploy an Aerospike cluster, create a CR yaml file.
+The Operator [CRD](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/crds/aerospike.com_aerospikeclusters_crd.yaml) specifies the CR that the operator uses. The Aerospike cluster Custom Resource (CR) based on this CRD drives the deployment and management of Aerospike clusters. To create and deploy an Aerospike cluster, create a CR yaml file.
 
 This custom resource can be edited later on to make any changes to the Aerospike cluster.
 
