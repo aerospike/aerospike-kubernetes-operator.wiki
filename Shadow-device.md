@@ -41,6 +41,7 @@ Storage specific config for aerospike cluster CR file.
         memory-size: 3000000000
         replication-factor: 2
         storage-engine:
+          type: device
           devices:
             - /dev/nvme0n1 /dev/sdf
 ```

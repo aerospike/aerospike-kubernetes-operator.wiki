@@ -30,6 +30,7 @@ Following is the XDR specific config for the Aerospike cluster CR file.
         xdr-remote-datacenter: REMOTE_DC_1
         memory-size: 3000000000
         storage-engine:
+          type: device
           files:
             - /opt/aerospike/data/test.dat
           filesize: 2000000000

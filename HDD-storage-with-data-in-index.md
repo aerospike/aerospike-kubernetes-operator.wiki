@@ -34,6 +34,7 @@ storage:
         data-in-index: true
         replication-factor: 1
         storage-engine:
+          type: device
           files:
             - /opt/aerospike/data/test/test.dat
           filesize: 2000000000
@@ -44,7 +45,8 @@ storage:
         data-in-index: true
         replication-factor: 1
         storage-engine:
-          file:
+          type: device
+          files:
             - /opt/aerospike/data/bar/bar.dat
           filesize: 2000000000
           data-in-memory: true

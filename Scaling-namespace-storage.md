@@ -1,8 +1,8 @@
-Scaling namespace storage (vertical scaling) is a bit complex. The Operator uses k8s StatefulSet for deploying Aerospike-cluster. StatefulSet uses PersistentVolumeClaim for providing storage. Currently a PersistentVolumeClaim cannot be updated. Hence the Operator can not provide a simple solution for vertical scaling. 
+Scaling namespace storage (vertical scaling) is a bit complex. The Operator uses k8s StatefulSet for deploying Aerospike-cluster. StatefulSet uses PersistentVolumeClaim for providing storage. Currently a PersistentVolumeClaim cannot be updated. Hence the Operator can not provide a simple solution for vertical scaling.
 
 ## Aerospike Rack Awareness for Vertical Scaling
 
-To perform vertical scaling, the Aerospike Rack Awareness feature can be applied.  
+To perform vertical scaling, the Aerospike Rack Awareness feature can be applied.
 
 For this example, we assume that cluster is deployed with the name `aerospike-cluster.yaml`.
 
@@ -40,6 +40,7 @@ spec:
         memory-size: 6000000000
         replication-factor: 2
         storage-engine:
+          type: device
           devices:
             - /dev/sdf
 .
@@ -47,9 +48,9 @@ spec:
 .
 ```
 
-## Create a new rack 
+## Create a new rack
 
-Now if we want to resize `/dev/sdf` for namespace `test` then we have to create a new `rack` inside `rackConfig` with updated `storage` config and remove the old rack. 
+Now if we want to resize `/dev/sdf` for namespace `test` then we have to create a new `rack` inside `rackConfig` with updated `storage` config and remove the old rack.
 
 The new rack can be created in same physical rack using existing `zone/region` (if there is enough space) to hold new storage and old storage together.
 
@@ -90,6 +91,7 @@ spec:
         memory-size: 10000000000
         replication-factor: 2
         storage-engine:
+          type: device
           devices:
             - /dev/sdf
 .

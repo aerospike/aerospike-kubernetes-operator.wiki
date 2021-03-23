@@ -118,6 +118,7 @@ namespaces:
     replication-factor: 2
     memory-size: 4294967296
     storage-engine:
+      type: device
       files:
         - /opt/aerospike/data/test1.dat
         - /opt/aerospike/data/test2.dat
@@ -126,7 +127,8 @@ namespaces:
   - name: bar
     replication-factor: 2
     memory-size: 4294967296
-    storage-engine: memory
+    storage-engine:
+      type: memory
 ```
 
 `aerospike.conf`
@@ -184,6 +186,7 @@ namespaces:
     replication-factor: 2
     memory-size: 4294967296
     storage-engine:
+      type: device
       files:
         - /opt/aerospike/data/test.dat
       filesize: 4294967296

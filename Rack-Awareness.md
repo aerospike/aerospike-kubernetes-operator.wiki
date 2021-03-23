@@ -1,8 +1,8 @@
-In many cloud environments, it is a best practice to build a cluster which spans multiple availability zones. Aerospike’s Rack Awareness is a good fit when you need to split the database across racks or zones. For example, if you configure a replication-factor of 2, the master copy of the partition and its replica will be stored on separate hardware failure groups. Rack Awareness provides a mechanism that allows database clients to read on a preferential basis from servers in their closely rack or zone, which can significantly reduce traffic charges by limiting cross-AZ traffic as well as provide lower latency and increased stability.  
+In many cloud environments, it is a best practice to build a cluster which spans multiple availability zones. Aerospike’s Rack Awareness is a good fit when you need to split the database across racks or zones. For example, if you configure a replication-factor of 2, the master copy of the partition and its replica will be stored on separate hardware failure groups. Rack Awareness provides a mechanism that allows database clients to read on a preferential basis from servers in their closely rack or zone, which can significantly reduce traffic charges by limiting cross-AZ traffic as well as provide lower latency and increased stability.
 
 For more details, visit [Rack Awareness](https://www.aerospike.com/docs/architecture/rack-aware.html).
 
-## To add Rack Awareness 
+## To add Rack Awareness
 
 Rack specific config for the Aerospike cluster CR file.
 
@@ -49,6 +49,7 @@ Rack specific config for the Aerospike cluster CR file.
         memory-size: 3000000000
         replication-factor: 1
         storage-engine:
+          type: device
           files:
             - /opt/aerospike/data/test.dat
           filesize: 2000000000
@@ -56,7 +57,8 @@ Rack specific config for the Aerospike cluster CR file.
       - name: testMem
         memory-size: 3000000000
         replication-factor: 1
-        storage-engine: memory
+        storage-engine:
+          type: memory
 ```
 Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples/rack_enabled_cluster_cr.yaml).
 
@@ -151,11 +153,13 @@ Rack local aerospikeConfig and common global aerospikeConfig
           namespaces:
             - name: test
               storage-engine:
+                type: device
                 devices:
                   - /dev/nvme0n2 /dev/sdf2
             - name: bar
               memory-size: 6000000000
-              storage-engine: memory
+              storage-engine:
+                type: memory
 .
 .
 .
@@ -169,12 +173,14 @@ Rack local aerospikeConfig and common global aerospikeConfig
         memory-size: 3000000000
         replication-factor: 2
         storage-engine:
+          type: device
           devices:
             - /dev/nvme0n1 /dev/sdf
       - name: bar
         memory-size: 3000000000
         replication-factor: 2
         storage-engine:
+          type: device
           devices:
             - /dev/nvme0n10 /dev/sdf10
 ```
@@ -194,13 +200,15 @@ After merging rack local aerospikeConfig
         replication-factor: 2
         # storage-engine type is not changed hence its merged recursively
         storage-engine:
+          type: device
           devices:
             - /dev/nvme0n2 /dev/sdf2
       - name: bar
         memory-size: 6000000000
         replication-factor: 2
         # storage-engine type is changed hence its replaced
-        storage-engine: memory
+        storage-engine:
+          type: memory
 ```
 
 ## Removing rack from config

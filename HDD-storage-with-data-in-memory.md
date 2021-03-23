@@ -28,6 +28,7 @@ Following is the storage-specific config for the Aerospike cluster CR file.
         memory-size: 3000000000
         replication-factor: 2
         storage-engine:
+          type: device
           file:
             - /opt/aerospike/data/test.dat
           filesize: 2000000000

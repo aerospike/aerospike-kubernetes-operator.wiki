@@ -11,11 +11,10 @@ Following is the Storage specific config for aerospike cluster CR file.
       - name: test
         memory-size: 3000000000
         replication-factor: 2
-        storage-engine: memory
+        storage-engine:
+          type: memory
 ```
 Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples/dim_nostorage_cluster_cr.yaml).
 
 ## Deploy the cluster
 Follow the instructions [[here|Create-Aerospike-cluster#deploy-aerospike-cluster]] to deploy this configuration.
-
-
