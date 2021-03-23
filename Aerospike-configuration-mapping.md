@@ -152,6 +152,45 @@ namespace bar {
 
 ```
 
+### Typed Sections
+
+Typed sections have a fixed enum type associated with them in `aerospike.conf` file (eg `storage-engine`, `index-type`, etc.) and will be translated to maps with additional property `type` in YAML.
+The valid values for type will be the valid enum values for the section.
+
+For e.g. storage-engine type property can have values memory, device, pmem.
+
+YAML
+
+```yaml
+namespaces:
+  - name: test
+    .
+    .
+    storage-engine:
+      type: device
+      files:
+        - /opt/aerospike/data/test1.dat
+        - /opt/aerospike/data/test2.dat
+      filesize: 4294967296
+      data-in-memory: true
+```
+
+`aerospike.conf`
+
+```
+namespace test {
+    .
+    .
+    storage-engine device {
+            file /opt/aerospike/data/test1.dat
+            file /opt/aerospike/data/test2.dat
+            filesize 4G
+            data-in-memory true
+    }
+}
+```
+
+
 ## Complete Example
 
 YAML
