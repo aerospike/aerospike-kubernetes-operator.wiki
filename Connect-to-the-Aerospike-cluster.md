@@ -7,7 +7,7 @@ When the Aerospike cluster is configured to have multiple pods per Kubernetes ho
 
 Configure the firewall rules for the Kubernetes cluster accordingly.
 
-Also see [[Configuration]] file for the use of `multiPodPerHost` setting.
+Also see [[Cluster-configuration-settings]] file for the use of `multiPodPerHost` setting.
 
 ## Obtain the Aerospike node endpoints
 
