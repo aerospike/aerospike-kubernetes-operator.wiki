@@ -1,4 +1,4 @@
-Kubernetes secrets are used to store information securely. You can create secrets to setup Aerospike authentication, TLS, and feature.conf. See [[TLS]] for more details.
+Kubernetes secrets are used to store information securely. You can create secrets to setup Aerospike authentication, TLS, and feature.conf. See [[Manage-TLS-certificates]] for more details.
 
 ## Create a Kubernetes secret for a folder
 
