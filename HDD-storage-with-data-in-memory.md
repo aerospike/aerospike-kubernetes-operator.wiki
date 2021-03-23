@@ -33,7 +33,7 @@ Following is the storage-specific config for the Aerospike cluster CR file.
           filesize: 2000000000
           data-in-memory: true
 ```
-Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples/hdd_dim_storage_cluster_cr.yaml).
+Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/0.0.11-beta/deploy/samples/hdd_dim_storage_cluster_cr.yaml).
 
 ## Deploy the cluster
 Follow the instructions [[here|Create-Aerospike-cluster#deploy-aerospike-cluster]] to deploy this configuration.

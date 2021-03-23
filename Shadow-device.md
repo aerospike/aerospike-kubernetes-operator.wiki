@@ -44,7 +44,7 @@ Storage specific config for aerospike cluster CR file.
           devices:
             - /dev/nvme0n1 /dev/sdf
 ```
-Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples/shadow_device_cluster_cr.yaml).
+Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/0.0.11-beta/deploy/samples/shadow_device_cluster_cr.yaml).
 
 ## Deploy the cluster
 Follow the instructions [[here|Create-Aerospike-cluster#deploy-aerospike-cluster]] to deploy this configuration.

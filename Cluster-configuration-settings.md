@@ -107,7 +107,7 @@ spec:
 
 ```
 
-Other sample Aerospike Cluster CR objects can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples)
+Other sample Aerospike Cluster CR objects can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/0.0.11-beta/deploy/samples)
 
 ## Configuration
 The initial part of the CR selects the CRD and the namespace to use for the Aerospike cluster.
