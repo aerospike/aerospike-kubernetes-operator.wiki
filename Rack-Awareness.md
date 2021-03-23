@@ -96,7 +96,7 @@ Operator redistribute cluster nodes across racks whenever cluster size is update
 
 ## Setting rack lavel storage and aerospikeConfig
 
-Rack also provide for setting local storage and aerospikeConfig. If local storage is given for rack then rack will use this storage otherwise common global storage will be used. Here aerospikeConfig is config patch which will be merged with common global aerospikeConfig and will be used for rack. See [merging-aerospikeConfig](./#merging-aerospikeConfig)
+Rack also provide for setting local storage and aerospikeConfig. If local storage is given for rack then rack will use this storage otherwise common global storage will be used. Here aerospikeConfig is config patch which will be merged with common global aerospikeConfig and will be used for rack. See [[Rack-Awareness|#merging-aerospikeConfig]]
 
 ```yaml
   rackConfig:
