@@ -39,7 +39,7 @@ TLS specific config for the Aerospike cluster CR file.
           key-file: /etc/aerospike/secret/fb_key.pem
           ca-file: /etc/aerospike/secret/cacert.pem
 ```
-Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/master/deploy/samples/tls_cluster_cr.yaml).
+Get full CR file [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/samples/tls_cluster_cr.yaml).
 
 ## Deploy the cluster
 Follow the instructions [[here|Create-Aerospike-cluster#deploy-aerospike-cluster]] to deploy this configuration.
