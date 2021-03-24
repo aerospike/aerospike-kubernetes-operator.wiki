@@ -9,7 +9,7 @@ If you need to set up a new cluster: [See here for official guides](https://kube
 
 There are specific guides for:
 
-* [Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/create-cluster.html) 
+* [Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/create-cluster.html)
 * [Google GKE](https://cloud.google.com/kubernetes-engine/docs/how-to/creating-a-zonal-cluster)
 * [Microsoft AKS](https://docs.microsoft.com/en-us/azure/aks/tutorial-kubernetes-deploy-cluster)
 
@@ -17,19 +17,20 @@ There are specific guides for:
 
 For prototyping and testing it is useful to use a local Kubernetes deployment.
 
-The ones we have used include: 
+The ones we have used include:
 
 * [MicroK8s](https://microk8s.io/)
 * [Minikube](https://github.com/kubernetes/minikube)
 
 ## Obtain the prerequisite files
 
-Download the Aerospike Operator package [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/), and unpack it on the same computer where you normally run kubectl. The Operator package contains contains the CRDs and other resource files necessary to deploy the operator along with sample Aerospike cluster deployment resource files. 
+Download the Aerospike Operator package [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/), and unpack it on the same computer where you normally run kubectl. The Operator package contains contains the CRDs and other resource files necessary to deploy the operator along with sample Aerospike cluster deployment resource files.
 
 To clone the Aerospike Github Operator repository:
 
 ```sh
 $ git clone https://github.com/aerospike/aerospike-kubernetes-operator.git
+$ git checkout 1.0.0
 ```
 
 The deploy folder has the prerequisite files.
