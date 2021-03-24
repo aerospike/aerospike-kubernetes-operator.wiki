@@ -1,7 +1,11 @@
+
+
 ## General
+
   * The Aerospike Kubernetes Operator does not support Aerospike Community Edition (CE)
 
 ## While deploying a cluster
+
   * AerospikeCluster name cannot have char '-'
   * aerospikeConfig cannot be empty
   * aerospikeConfig.namespace cannot be nil or empty
@@ -10,6 +14,10 @@
   * Warm restart not supported yet
 
 ## While updating an already deployed cluster
+
+> BlockStorage, FileStorage, MultiPodPerHost, and Namespace storage can be adjusted using the [[workaround described here|Scaling-namespace-storage]]
+
+
   * BlockStorage config cannot be updated
   * FileStorage config cannot be updated
   * MultiPodPerHost cannot be updated
