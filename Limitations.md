@@ -15,8 +15,9 @@
 
 ## While updating an already deployed cluster
 
-> BlockStorage, FileStorage, MultiPodPerHost, and Namespace storage can be adjusted using the [[workaround described here|Scaling-namespace-storage]]
+The following restrictions apply to an already deployed cluster.
 
+> Although they can't be updated in place, BlockStorage, FileStorage, MultiPodPerHost, and Namespace storage can be adjusted using the [[workaround described here|Scaling-namespace-storage]].
 
   * BlockStorage config cannot be updated
   * FileStorage config cannot be updated
@@ -26,6 +27,9 @@
   * aerospikeConfig.namespace.replication-factor cannot be updated
   * aerospikeConfig.namespace list cannot be updated. Hence no new namespace can be added
   * Namespace storage device cannot be resized. No new storage device can be added
+
+
+
 
 These values cannot be given in aerospikeConfig in yaml config file. These are fixed or determined at runtime.
 
