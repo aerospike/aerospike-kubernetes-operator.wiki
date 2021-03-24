@@ -1,16 +1,16 @@
-Operator is able to deploy multiple Aerospike clusters within a single k8s namespace or in multiple k8s namespaces. Operator can watch all the namespaces specified in its yaml file and reconcile clusters deployed in them.
+The operator is able to deploy multiple Aerospike clusters within a single k8s namespace or in multiple k8s namespaces. The operator can watch all the namespaces specified in its yaml file and reconcile clusters deployed in them.
 
 ## Multiple Aerospike clusters in a single k8s namespace
 
-Deploying multiple clusters in a single namespace is as easy as deploying a single cluster. User has to just deploy another cluster with a cluster name (cluster object metadata name in cr.yaml file) which is not already registered in that namespace.
+Deploying multiple clusters in a single namespace is as easy as deploying a single cluster. The user has to just deploy another cluster with a cluster name (cluster object metadata name in cr.yaml file) that is not already registered in that namespace.
 
 ## Multiple Aerospike clusters in multiple k8s namespaces
 
-Deplying multiple clusters in multiple namespaces require few steps to be followed
+Deploying multiple clusters in multiple namespaces require few steps to be followed
 
 ### Step 1
 
-Add list of namespaces to be watched by Operator in `operator.yaml` file.
+Add a list of namespaces to be watched by Operator in `operator.yaml` file.
 
 ```yaml
 apiVersion: apps/v1
@@ -28,7 +28,7 @@ spec:
         - name: aerospike-kubernetes-operator
           env:
           - name: WATCH_NAMESPACE
-            # Use below value for watching multiple namespaces by operator
+            # Use below value for watching multiple namespaces by the operator
             value: aerospike,aerospike1,aerospike2
 ```
 
@@ -43,7 +43,7 @@ Add a new Service account and a new entry for this Service account in ClusterRol
 apiVersion: v1
 kind: ServiceAccount
 metadata:
-  # Do not change name, its hard-coded in operator
+  # Do not change the name, its hard-coded in the operator
   name: aerospike-cluster
   namespace: aerospike
 
@@ -101,7 +101,7 @@ subjects:
 
 ### Step 3
 
-Now deploy a new cluster in any of the watched namespace using a `cr.yaml` file.
+Now deploy a new cluster in any of the watched namespaces using a `cr.yaml` file.
 
 ## XDR setup using Multicluster feature
 
@@ -117,4 +117,4 @@ Deploy XDR source cluster using this [cr.yaml](https://github.com/aerospike/aero
 kubectl apply -f deploy/samples/xdr_src_cluster_cr.yaml
 ```
 
-Here Source and Destination clusters are deployed in single namespace. If user wants to deploy these clusters in different namespaces then user has to follow [these](#Multiple-Aeropsike-clusters-in-multiple-k8s-namespaces) steps.
+Here Source and Destination clusters are deployed in a single namespace. If the user wants to deploy these clusters in different namespaces then the user has to follow [these](#multiple-aerospike-clusters-in-multiple-k8s-namespaces) steps.
