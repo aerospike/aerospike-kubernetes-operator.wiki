@@ -121,6 +121,12 @@ use-services-alternate: false
 ```
 
 ### With asadm
+With kubectl
+```sh
+# kubectl run -it --rm --restart=Never aerospike-tool -n aerospike --image=aerospike/aerospike-tools:latest -- asadm -h <cluster-name> -U <user> -P <password>
+kubectl run -it --rm --restart=Never aerospike-tool -n aerospike --image=aerospike/aerospike-tools:latest -- asadm -h aeroclustersrc -U admin -P admin123
+```
+
 To use asadm from outside the Kubernetes network:
 ```sh
 $ asadm -h 34.70.193.192:31312 -U admin -P admin123 --services-alternate
