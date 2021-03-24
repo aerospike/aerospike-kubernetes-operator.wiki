@@ -2,18 +2,16 @@
 
 ## General
 
-  * The Aerospike Kubernetes Operator does not support Aerospike Community Edition (CE)
-
-## While deploying a cluster
+The following restrictions are currently in place and apply to any cluster managed by the operator.
 
   * AerospikeCluster name cannot have char '-'
   * aerospikeConfig cannot be empty
   * aerospikeConfig.namespace cannot be nil or empty
   * ca-path in TLS config not allowed, Only ca-file is allowed
-  * Strong consistency mode not supported yet
-  * Warm restart not supported yet
+  * Strong consistency mode not yet supported
+  * Warm restart not yet supported
 
-## While updating an already deployed cluster
+## When updating a cluster
 
 The following restrictions apply to an already deployed cluster.
 
