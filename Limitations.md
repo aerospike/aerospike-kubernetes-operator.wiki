@@ -10,7 +10,7 @@ The following restrictions are currently in place and apply to any cluster manag
   * ca-path in TLS config not allowed, Only ca-file is allowed
   * Strong consistency mode not yet supported
   * Warm restart not yet supported
-  * All Flash not yet supported
+  * All flash not yet supported
 
 ## When updating a cluster
 
