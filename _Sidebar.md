@@ -8,6 +8,7 @@
 - [Install the Operator](Install-the-Operator-on-Kubernetes)
 - [Create the Aerospike cluster](Create-Aerospike-cluster)
 - [Connect to the Aerospike cluster](Connect-to-the-Aerospike-cluster)
+- [[Troubleshooting]]
 - [[Limitations]]
 
 ### Configuration
@@ -15,6 +16,7 @@
 - [Aerospike configuration mapping](Aerospike-configuration-mapping)
 - [Rack Awareness](Rack-awareness)
 - [Multiple Aerospike clusters](Multiple-Aerospike-clusters)
+- [Monitoring](Monitoring)
 - [Enable XDR](XDR)
 
 ### Management

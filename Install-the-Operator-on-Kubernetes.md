@@ -30,6 +30,7 @@ To clone the Aerospike Github Operator repository:
 
 ```sh
 $ git clone https://github.com/aerospike/aerospike-kubernetes-operator.git
+$ cd aerospike-kubernetes-operator
 $ git checkout 1.0.0
 ```
 
@@ -61,8 +62,83 @@ $ kubectl apply -f deploy/rbac.yaml
 
 ## Deploy the Aerospike Operator
 
-Aerospike Kubernetes Operator can be deployed by applying [deploy/operator.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/operator.yaml) file. This file has a deployment object containing the operator specs. This object can be modified to change specs, e.g. the number of Pods, log level for the operator, and imagePullPolicy. This will create a deployment having the specified number of Pods for the operator. For the high availability of the operator `spec.replicas` can be set to more than 1 in `.yaml`. The Operator will automatically elect a leader among all replicas.
+### Standalone mode
+Aerospike Kubernetes Operator can be deployed standalone by applying [deploy/operator.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/operator.yaml) file. This file has a deployment object containing the operator specs. This object can be modified to change specs, e.g. log level for the operator, and imagePullPolicy.
 
+### HA mode
+For the high availability of the operator `spec.replicas` can be set to more than 1 in `.yaml`. The Operator will automatically elect a leader among all replicas. You need to add a readiness probe which ensures that the Kubernetes service uses to the currently elected leader instance of the operator. Replace deploy/operator.yaml file with the following content to run 3 replicas for the operator. Please update `pec.replicas` to the desired replica count.
+
+```yaml
+# Service for webhook
+apiVersion: v1
+kind: Service
+metadata:
+  name: aerospike-cluster-webhook
+  namespace: aerospike
+spec:
+  selector:
+    # Specified by the deployment/pod
+    name: aerospike-kubernetes-operator
+  ports:
+    - port: 443
+      # Can be the name of port 8443 of the container
+      targetPort: 8443
+---
+
+# Operator
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aerospike-kubernetes-operator
+  namespace: aerospike
+spec:
+  # Number of operator replicas to run.
+  replicas: 3
+  selector:
+    matchLabels:
+      name: aerospike-kubernetes-operator
+  template:
+    metadata:
+      labels:
+        name: aerospike-kubernetes-operator
+    spec:
+      serviceAccountName: aerospike-kubernetes-operator
+      containers:
+        - name: aerospike-kubernetes-operator
+          image: aerospike/aerospike-kubernetes-operator:1.0.0
+          command:
+          - aerospike-kubernetes-operator
+          imagePullPolicy: Always
+          ports:
+          - containerPort: 8443
+          env:
+          - name: WATCH_NAMESPACE
+            value: aerospike
+            # Use below value for watching multiple namespaces by operator
+            # value: aerospike,aerospike1,aerospike2
+          - name: POD_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.name
+          - name: OPERATOR_NAME
+            value: "aerospike-kubernetes-operator"
+          - name: LOG_LEVEL
+            value: debug
+          readinessProbe:
+            exec:
+              command:
+              - stat
+              - "/tmp/cert"
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 5
+            failureThreshold: 1
+```
+
+
+### Deploy
+
+Once you have the  deploy/operator.yaml file deploy the operator using the following commands.
 ```sh
 $ kubectl apply -f deploy/operator.yaml
 ```

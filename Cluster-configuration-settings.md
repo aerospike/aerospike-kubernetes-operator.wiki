@@ -16,7 +16,57 @@ metadata:
 
 spec:
   size: 2
-  image: aerospike/aerospike-server-enterprise:4.8.0.6
+  image: aerospike/aerospike-server-enterprise:5.5.0.3
+
+  multiPodPerHost: true
+
+  storage:
+    filesystemVolumePolicy:
+      cascadeDelete: true
+      initMethod: deleteFiles
+    volumes:
+      - storageClass: ssd
+        path: /opt/aerospike
+        volumeMode: filesystem
+        sizeInGB: 1
+      - path: /opt/aerospike/data
+        storageClass: ssd
+        volumeMode: filesystem
+        sizeInGB: 3
+
+  aerospikeConfigSecret:
+    secretName: aerospike-secret
+    mountPath:  /etc/aerospike/secret
+
+  aerospikeAccessControl:
+    users:
+      - name: admin
+        secretName: auth-secret
+        roles:
+          - sys-admin
+          - user-admin
+
+  aerospikeConfig:
+    service:
+      feature-key-file: /etc/aerospike/secret/features.conf
+    security:
+      enable-security: true
+    namespaces:
+      - name: test
+        memory-size: 3000000000
+        replication-factor: 1
+        storage-engine:
+          type: device
+          files:
+            - /opt/aerospike/data/test.dat
+          filesize: 2000000000
+          data-in-memory: true
+      - name: testMem
+        memory-size: 3000000000
+        replication-factor: 1
+        storage-engine:
+          type: memory
+
   rackConfig:
     namespaces:
       - test
@@ -52,61 +102,18 @@ spec:
           service:
             proto-fd-max: 16000
 
-  storage:
-    filesystemVolumePolicy:
-      cascadeDelete: true
-      initMethod: deleteFiles
-    volumes:
-      - storageClass: ssd
-        path: /opt/aerospike
-        volumeMode: filesystem
-        sizeInGB: 1
-      - path: /opt/aerospike/data
-        storageClass: ssd
-        volumeMode: filesystem
-        sizeInGB: 3
-
-  multiPodPerHost: true
-
-  aerospikeAccessControl:
-    users:
-      - name: admin
-        secretName: auth-secret
-        roles:
-          - sys-admin
-          - user-admin
-
-  aerospikeConfigSecret:
-    secretName: aerospike-secret
-    mountPath:  /etc/aerospike/secret
-
-  aerospikeConfig:
-    service:
-      feature-key-file: /etc/aerospike/secret/features.conf
-    security:
-      enable-security: true
-    namespaces:
-      - name: test
-        memory-size: 3000000000
-        replication-factor: 1
-        storage-engine:
-          type: device
-          files:
-            - /opt/aerospike/data/test.dat
-          filesize: 2000000000
-          data-in-memory: true
-      - name: testMem
-        memory-size: 3000000000
-        replication-factor: 1
-        storage-engine:
-          type: memory
-
   resources:
     requests:
       memory: 2Gi
       cpu: 200m
 
-
+  podSpec:
+    sidecars:
+      - name: aerospike-prometheus-exporter
+        image: "aerospike/aerospike-prometheus-exporter:1.1.6"
+        ports:
+        - containerPort: 9145
+          name: exporter
 ```
 
 Other sample Aerospike Cluster CR objects can be found [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/samples)
@@ -141,6 +148,7 @@ The fields are described below
 | aerospikeAccessControl  <br><sub>`Dynamic`</sub>| No     | Structure |         |  Required if Aerospike security is enabled. See [Access Control](#aerospike-access-control) for  details                                                                                              |
 | aerospikeConfig       <br><sub>`Dynamic` **`Rolling restart`**</sub>| Yes      | configMap |         | A free form configMap confirming to the configuration schema for the deployed Aerospike server version. See [Aerospike Config](#aerospike-config) for details.                                        |
 | rackConfig            <br><sub>`Dynamic`</sub>| No       | Structure |         | Configures the operator to deploy rack aware Aerospike cluster. Pods will be deployed in given racks based on given configuration. See [Rack Config](#rack-config) for details. |
+| podSpec            <br><sub>`Dynamic` **`Rolling restart`**</sub>| No       | Structure |         | Configures the Kubernetes pod running Aerospike server. See [Pod Spec](#pod-spec) for details. |
 
 
 ## Validation Policy
@@ -216,8 +224,10 @@ The fields are
 |-----------------------|----------|-----------|---------|----------------|
 | path | Yes     | String    |            |  The path on the pod where this block volume or filesystem volume will be attached. For block volumes, this will be the device path. For filesystem volumes, this will be the mount point.|
 | storageClass    | Yes     | String    |            |  The name of the storage class to use. |
-| volumeMode      | Yes     | Enum (filesystem. block) |         |  Specified the mode this volume should be created with. Filesystem mode creates a pre-formatted filesystem and mounts it at the specified path. Block mode creates a raw device and attaches it to the device path specified above.  |
+| volumeMode      | Yes     | Enum - filesystem, block, configMap |         |  Specified the mode this volume should be created with. Filesystem mode creates a pre-formatted filesystem and mounts it at the specified path. Block mode creates a raw device and attaches it to the device path specified above. Config Map mode mounts a [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/)).  |
 | sizeInGB        | Yes     | Integer  |             |  The size in GB (gigabytes) to provision for this device.|
+| configMap |     | String    |            |  Name of the configmap for `configmap` mode volumes. <br><sub>`Required for configMap mode`</sub>|
+
 | initMethod <br><sub>`Dynamic`</sub>| No      | Enum     | none        |  Controls how this volume is initialized when the persistent volume is attached the first time to a pod. Valid values are 'none', 'dd', 'blkdiscard', 'deleteFiles'|
 | cascadeDelete  <br><sub>`Dynamic`</sub>| No      | Boolean  | false       |  CascadeDelete determines if the persistent volume is deleted after the pod this volume binds to is terminated and removed from the cluster |
 
@@ -262,7 +272,7 @@ Configures the name of the secret to use and the mount path to mount the secret 
 
 ## Aerospike Config
 The YAML form of Aerospike server configuration.
-See [Aerospike Configuration](Aerospike-configuration) for detail.
+See [Aerospike Configuration](Aerospike-configuration) for details.
 
 ## Rack Config
 
@@ -288,6 +298,22 @@ Rack specifies single rack config
 | nodeName              | No      | String       |         | K8s Node name for setting rack affinity. Rack pods will be deployed on the given k8s Node. |
 | aerospikeConfig  <br><sub>`Dynamic` **`Rolling restart`**</sub>| No      | Structure    |         | This local [AerospikeConfig](#aerospike-config) is a patch, which will be merged recursively with common global AerospikeConfig and will be used for this Rack. See [[merging AerospikeConfig\|Rack-awareness#Merging-AerospikeConfig]]. If this AerospikeConfig is not given then global AerospikeConfig will be used. |
 | storage  <br><sub>`Dynamic`</sub>| No      | Structure     | | This local [Storage](#storage) specify persistent storage to use for the pods in this rack. If this Storage is not given then global Storage will be used.|
+
+## Pod Spec
+
+Configures the Kubernetes pod running Aerospike server.
+Sidecar containers for monitoring, or running connectors can be added to each Aerospike pod.
+
+
+| Field                 | Required | Type        | Default |  Description   |
+|-----------------------|----------|-------------|---------|----------------|
+| sidecars              | No      | List of [Container](https://pkg.go.dev/k8s.io/api/core/v1#Container) structures     |         |  List of side containers to run along with the main Aerospike server container. Volume mounts are not supported.|
+
+
+All config map volumes are attached to all sidecar containers.
+Other storage volume types are not supported for sidecar containers.
+
+See [Monitoring](Monitoring) for details.
 
 ## Next
 

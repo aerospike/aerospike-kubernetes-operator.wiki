@@ -92,6 +92,8 @@ aerocluster-0-0     1/1     Running     0          48s
 aerocluster-0-1     1/1     Running     0          48s
 ```
 
+If the Aerospike cluster pods do not switch to Running status in a few minutes, please refer to [[Troubleshooting]] guide.
+
 ## Next
 - [Cluster configuration settings](Cluster-configuration-settings)
 - [Connect to the Aerospike cluster](Connect-to-the-Aerospike-cluster)
