@@ -13,9 +13,10 @@
 ### Configuration
 - [Cluster configuration settings](Cluster-configuration-settings)
 - [Aerospike configuration mapping](Aerospike-configuration-mapping)
-- [Rack Awareness](Rack-awareness)
+- [Rack Awareness](Rack-Awareness)
 - [Multiple Aerospike clusters](Multiple-Aerospike-clusters)
 - [Enable XDR](XDR)
+- [Aerospike access control](Aerospike-access-control)
 
 ### Management
 - [Modify Aerospike cluster](Aerospike-configuration-change)
