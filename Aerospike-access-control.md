@@ -4,7 +4,13 @@ For more details, visit [Aerospike access control](https://www.aerospike.com/doc
 
 You can manage the Aerospike access control by configuring the `aerospikeAccessControl` section in the Aerospike cluster Custom Resource (CR) file.
 
+For these examples assume that cluster is deployed using a file named `aerospike-cluster.yaml`.
 
+To apply the change, after updating the `aerospikeAccessControl` section in every example, run
+
+```sh
+$ kubectl apply -f aerospike-cluster.yaml
+```
 ## Creating a role
 
 Add a role in `roles` list under `aerospikeAccessControl`.
@@ -95,8 +101,13 @@ spec:
 
 ## Creating a user with roles
 
-Add a user in `users` list under `aerospikeAccessControl`.
+Create the secret for the user and add the user in `users` list under `aerospikeAccessControl`.
 
+Create a secret containing the password for the new user by passing the password from the command line:
+
+```sh
+$ kubectl  -n aerospike create secret generic secret-name --from-literal=password='userpass'
+```
 Add `profileUser` user having `profiler` role.
 
 ```yaml
@@ -116,7 +127,7 @@ spec:
           - read
     users:
       - name: profileUser
-        secretName: someSecretForUser
+        secretName: secret-name
         roles:
           - profiler
 
@@ -150,7 +161,7 @@ spec:
           - read
     users:
       - name: profileUser
-        secretName: someSecretForUser
+        secretName: secret-name
         roles:
           - profiler
           - user-admin
@@ -186,7 +197,7 @@ spec:
           - read
     users:
       - name: profileUser
-        secretName: someSecretForUser
+        secretName: secret-name
         roles:
           - profiler
           - user-admin
@@ -203,7 +214,7 @@ spec:
 Create a secret containing the password for Aerospike cluster `profileUser` user by passing the password from the command line:
 
 ```sh
-$ kubectl  -n aerospike create secret generic new-secret --from-literal=password='newpass'
+$ kubectl  -n aerospike create secret generic new-secret --from-literal=password='newuserpass'
 ```
 Update the `secretName` for `profileUser` to the new secret name `new-secret`.
 
@@ -255,7 +266,7 @@ spec:
   aerospikeAccessControl:
     users:
       - name: profileUser
-        secretName: newSecretName
+        secretName: new-secret
         roles:
           - sys-admin
 
