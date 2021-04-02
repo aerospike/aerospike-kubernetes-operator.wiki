@@ -1,16 +1,22 @@
+
 Aerospike Access Control includes user, role, and privilege creation and maintenance. It is only available in Aerospike Server Enterprise Edition.
 
 For more details, visit [Aerospike access control](https://www.aerospike.com/docs/operations/configure/security/access-control/).
 
 You can manage the Aerospike access control by configuring the `aerospikeAccessControl` section in the Aerospike cluster Custom Resource (CR) file.
 
-For these examples assume that cluster is deployed using a file named `aerospike-cluster.yaml`.
+Following are some of the examples for access-control. For these examples assume that cluster is deployed using a file named `aerospike-cluster.yaml`.
 
-To apply the change, after updating the `aerospikeAccessControl` section in every example, run
+- [Creating a role](#creating-a-role)
+- [Adding privileges in a role](#adding-privileges-in-a-role)
+- [Removing privileges from a role](#removing-privileges-from-a-role)
+- [Creating a user with roles](#creating-a-user-with-roles)
+- [Add new roles to a user](#add-new-roles-to-a-user)
+- [Removing roles from a user](#removing-roles-from-a-user)
+- [Changing a user's password](#changing-a-user-s-password)
+- [Dropping a role](#dropping-a-role)
+- [Dropping a user](#dropping-a-user)
 
-```sh
-$ kubectl apply -f aerospike-cluster.yaml
-```
 ## Creating a role
 
 Add a role in `roles` list under `aerospikeAccessControl`.
@@ -38,6 +44,11 @@ spec:
         roles:
           - sys-admin
           - user-admin
+```
+To apply the change, run
+
+```sh
+$ kubectl apply -f aerospike-cluster.yaml
 ```
 
 ## Adding privileges in a role
@@ -69,6 +80,11 @@ spec:
           - sys-admin
           - user-admin
 ```
+To apply the change, run
+
+```sh
+$ kubectl apply -f aerospike-cluster.yaml
+```
 
 ## Removing privileges from a role
 
@@ -98,15 +114,20 @@ spec:
           - sys-admin
           - user-admin
 ```
+To apply the change, run
+
+```sh
+$ kubectl apply -f aerospike-cluster.yaml
+```
 
 ## Creating a user with roles
 
 Create the secret for the user and add the user in `users` list under `aerospikeAccessControl`.
 
-Create a secret containing the password for the new user by passing the password from the command line:
+Create a secret `profile-user-secret` containing the password for the user `profiler` by passing the password from the command line:
 
 ```sh
-$ kubectl  -n aerospike create secret generic secret-name --from-literal=password='userpass'
+$ kubectl  -n aerospike create secret generic profile-user-secret --from-literal=password='userpass'
 ```
 Add `profileUser` user having `profiler` role.
 
@@ -127,7 +148,7 @@ spec:
           - read
     users:
       - name: profileUser
-        secretName: secret-name
+        secretName: profile-user-secret
         roles:
           - profiler
 
@@ -136,6 +157,11 @@ spec:
         roles:
           - sys-admin
           - user-admin
+```
+To apply the change, run
+
+```sh
+$ kubectl apply -f aerospike-cluster.yaml
 ```
 
 ## Add new roles to a user
@@ -161,7 +187,7 @@ spec:
           - read
     users:
       - name: profileUser
-        secretName: secret-name
+        secretName: profile-user-secret
         roles:
           - profiler
           - user-admin
@@ -172,6 +198,11 @@ spec:
         roles:
           - sys-admin
           - user-admin
+```
+To apply the change, run
+
+```sh
+$ kubectl apply -f aerospike-cluster.yaml
 ```
 
 ## Removing roles from a user
@@ -197,7 +228,7 @@ spec:
           - read
     users:
       - name: profileUser
-        secretName: secret-name
+        secretName: profile-user-secret
         roles:
           - profiler
           - user-admin
@@ -208,15 +239,20 @@ spec:
           - sys-admin
           - user-admin
 ```
+To apply the change, run
+
+```sh
+$ kubectl apply -f aerospike-cluster.yaml
+```
 
 ## Changing a user's password
 
-Create a secret containing the password for Aerospike cluster `profileUser` user by passing the password from the command line:
+Create a new secret `new-profile-user-secret` containing the password for Aerospike cluster user `profileUser` by passing the password from the command line:
 
 ```sh
-$ kubectl  -n aerospike create secret generic new-secret --from-literal=password='newuserpass'
+$ kubectl  -n aerospike create secret generic new-profile-user-secret --from-literal=password='newuserpass'
 ```
-Update the `secretName` for `profileUser` to the new secret name `new-secret`.
+Update the `secretName` for `profileUser` to the new secret name `new-profile-user-secret`.
 
 ```yaml
 apiVersion: aerospike.com/v1alpha1
@@ -235,7 +271,7 @@ spec:
           - read
     users:
       - name: profileUser
-        secretName: new-secret
+        secretName: new-profile-user-secret
         roles:
           - profiler
           - user-admin
@@ -245,6 +281,11 @@ spec:
         roles:
           - sys-admin
           - user-admin
+```
+To apply the change, run
+
+```sh
+$ kubectl apply -f aerospike-cluster.yaml
 ```
 
 ## Dropping a role
@@ -266,7 +307,7 @@ spec:
   aerospikeAccessControl:
     users:
       - name: profileUser
-        secretName: new-secret
+        secretName: new-profile-user-secret
         roles:
           - sys-admin
 
@@ -275,6 +316,11 @@ spec:
         roles:
           - sys-admin
           - user-admin
+```
+To apply the change, run
+
+```sh
+$ kubectl apply -f aerospike-cluster.yaml
 ```
 
 ## Dropping a user
@@ -300,4 +346,9 @@ spec:
         roles:
           - sys-admin
           - user-admin
+```
+To apply the change, run
+
+```sh
+$ kubectl apply -f aerospike-cluster.yaml
 ```
