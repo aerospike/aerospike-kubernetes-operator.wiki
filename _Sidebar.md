@@ -37,6 +37,9 @@
 - [HDD storage with data in memory](HDD-storage-with-data-in-memory)
 - [Shadow device](Shadow-device)
 
+### Quick start with examples
+- [Workshop](workshop)
+
 ### Resources
 - [Kubernetes](https://kubernetes.io/)
 - [Google Cloud](https://cloud.google.com/kubernetes-engine/docs/how-to/creating-a-cluster)
