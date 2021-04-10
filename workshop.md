@@ -556,7 +556,6 @@ kubectl apply -f workshop/aerospike_cluster_cr.yaml
 # The pods will undergo a rolling restart.
 kubectl get pods -n aerospike -w
 
-sud@ubuntu:~/goproj/src/gospace/src/github.com/aerospike/aerospike-kubernetes-operator/aerospike-kubernetes-operator$ kubectl get pods -n aerospike -w
 NAME                                             READY   STATUS    RESTARTS   AGE
 aerocluster-0-0                                  2/2     Running   0          11m
 aerocluster-0-1                                  2/2     Running   0          11m
@@ -1027,7 +1026,7 @@ spec:
     requests:
       memory: 2Gi
       cpu: 200m
-      
+
   podSpec:
     sidecars:
       - name: aerospike-prometheus-exporter
