@@ -66,7 +66,7 @@ Possible reasons are
 
 ## Error connecting to the cluster from outside Kubernetes
 
-If the cluster runs fine as verfied by the pod status and asadm (see connecting with [asadm](Connect-to-the-Aerospike-cluster#with-asadm)), Ensure that firewall allow inbound traffic to the Kubenetes cluster for the Aerospike ports. See [Port access](Connect-to-the-Aerospike-cluster#port-access) for details.
+If the cluster runs fine as verfied by the pod status and asadm (see connecting with [asadm](Connect-to-the-Aerospike-cluster#with-asadm)), Ensure that firewall allows inbound traffic to the Kubenetes cluster for the Aerospike ports. See [Port access](Connect-to-the-Aerospike-cluster#port-access) for details.
 
 ## Troubleshooting
 ### Events
