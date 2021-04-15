@@ -1,7 +1,7 @@
 
 ## Create a Kubernetes cluster
 
-To use the Aerospike Kubernetes Operator, you will need a working Kubernetes cluster with version 1.16, 1.17 or 1.18.
+To use the Aerospike Kubernetes Operator, you will need a working Kubernetes cluster with version 1.16, 1.17, or 1.18.
 
 ### Production Kubernetes Cluster
 
@@ -15,7 +15,7 @@ There are specific guides for:
 
 ### Development/test Cluster
 
-For prototyping and testing it is useful to use a local Kubernetes deployment.
+For prototyping and testing, it is useful to use a local Kubernetes deployment.
 
 The ones we have used include:
 
@@ -24,14 +24,14 @@ The ones we have used include:
 
 ## Obtain the prerequisite files
 
-Download the Aerospike Operator package [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.1/deploy/), and unpack it on the same computer where you normally run kubectl. The Operator package contains contains the CRDs and other resource files necessary to deploy the operator along with sample Aerospike cluster deployment resource files.
+Download the Aerospike Operator package [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.1/deploy/), and unpack it on the same computer where you normally run kubectl. The Operator package contains the CRDs and other resource files necessary to deploy the operator along with sample Aerospike cluster deployment resource files.
 
 To clone the Aerospike Github Operator repository:
 
 ```sh
 $ git clone https://github.com/aerospike/aerospike-kubernetes-operator.git
 $ cd aerospike-kubernetes-operator
-$ git checkout 1.0.0
+$ git checkout 1.0.1
 ```
 
 The deploy folder has the prerequisite files.
