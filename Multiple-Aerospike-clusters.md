@@ -105,13 +105,13 @@ Now deploy a new cluster in any of the watched namespaces using a `cr.yaml` file
 
 ## XDR setup using Multicluster feature
 
-Deploy XDR destination cluster using this [cr.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/samples/xdr_dst_cluster_cr.yaml).
+Deploy XDR destination cluster using this [cr.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.1/deploy/samples/xdr_dst_cluster_cr.yaml).
 
 ```sh
 kubectl apply -f deploy/samples/xdr_dst_cluster_cr.yaml
 ```
 
-Deploy XDR source cluster using this [cr.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/samples/xdr_src_cluster_cr.yaml).
+Deploy XDR source cluster using this [cr.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.1/deploy/samples/xdr_src_cluster_cr.yaml).
 
 ```sh
 kubectl apply -f deploy/samples/xdr_src_cluster_cr.yaml

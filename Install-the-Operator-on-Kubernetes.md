@@ -24,7 +24,7 @@ The ones we have used include:
 
 ## Obtain the prerequisite files
 
-Download the Aerospike Operator package [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/), and unpack it on the same computer where you normally run kubectl. The Operator package contains contains the CRDs and other resource files necessary to deploy the operator along with sample Aerospike cluster deployment resource files.
+Download the Aerospike Operator package [here](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.1/deploy/), and unpack it on the same computer where you normally run kubectl. The Operator package contains contains the CRDs and other resource files necessary to deploy the operator along with sample Aerospike cluster deployment resource files.
 
 To clone the Aerospike Github Operator repository:
 
@@ -46,7 +46,7 @@ $ kubectl create namespace aerospike
 
 ## Register Aerospike CRDs
 
-Use the [aerospike.com_aerospikeclusters_crd.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/crds/aerospike.com_aerospikeclusters_crd.yaml) file to register the operator's CRDs.
+Use the [aerospike.com_aerospikeclusters_crd.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.1/deploy/crds/aerospike.com_aerospikeclusters_crd.yaml) file to register the operator's CRDs.
 
 ```sh
 $ kubectl apply -f deploy/crds/aerospike.com_aerospikeclusters_crd.yaml
@@ -63,7 +63,7 @@ $ kubectl apply -f deploy/rbac.yaml
 ## Deploy the Aerospike Operator
 
 ### Standalone mode
-Aerospike Kubernetes Operator can be deployed standalone by applying [deploy/operator.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.0/deploy/operator.yaml) file. This file has a deployment object containing the operator specs. This object can be modified to change specs, e.g. log level for the operator, and imagePullPolicy.
+Aerospike Kubernetes Operator can be deployed standalone by applying [deploy/operator.yaml](https://github.com/aerospike/aerospike-kubernetes-operator/tree/1.0.1/deploy/operator.yaml) file. This file has a deployment object containing the operator specs. This object can be modified to change specs, e.g. log level for the operator, and imagePullPolicy.
 
 ### HA mode
 For the high availability of the operator `spec.replicas` can be set to more than 1 in `.yaml`. The Operator will automatically elect a leader among all replicas. You need to add a readiness probe which ensures that the Kubernetes service uses to the currently elected leader instance of the operator. Replace deploy/operator.yaml file with the following content to run 3 replicas for the operator. Please update `pec.replicas` to the desired replica count.
